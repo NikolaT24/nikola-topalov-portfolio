@@ -1,0 +1,24 @@
+# Dependencies and generated output
+node_modules/
+dist/
+projects/geometry-engine/target/
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+
+# Test artifacts
+playwright-report/
+test-results/
+coverage/
+
+# Local deployment and development settings
+.openai/
+.sites-runtime/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.DS_Store
+Thumbs.db
