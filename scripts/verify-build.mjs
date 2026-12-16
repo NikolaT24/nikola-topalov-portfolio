@@ -735,6 +735,12 @@ assert.deepEqual(
   new Set(sourceArchives.keys()),
   "Archive checks must cover each listed project",
 );
+const rights = new Map();
+for (const path of ["LICENSE", "NOTICE"]) {
+  const contents = await readFile(new URL("../" + path, import.meta.url));
+  assert.ok(contents.length, path + " must not be empty");
+  rights.set(path, new Uint8Array(contents));
+}
 for (const [name, required] of sourceArchives) {
   const archive = await fetchPath("/downloads/" + name);
   const bytes = new Uint8Array(await archive.arrayBuffer());
@@ -744,6 +750,12 @@ for (const [name, required] of sourceArchives) {
     name,
   );
   const files = unzipSync(bytes);
+  for (const [path, expected] of rights)
+    assert.deepEqual(
+      files[path],
+      expected,
+      name + " must include the current " + path,
+    );
   if (name === "geometry-engine.zip") {
     const algorithms =
       "src/main/java/com/nikolat24/geometry/algorithms/GeometryAlgorithms.java";

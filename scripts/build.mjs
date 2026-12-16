@@ -442,9 +442,14 @@ asset(
   types[".xml"],
 );
 
+// The scope notice travels with the license, even in a standalone project.
+const rights = {
+  LICENSE: await from("LICENSE"),
+  NOTICE: await from("NOTICE"),
+};
 // ZIP timestamps are fixed so an identical checkout produces identical downloadable sources and ETags.
 async function packed(files, extra = {}, storeVerbatim = new Set()) {
-  const entries = {};
+  const entries = { ...rights };
   for (const file of files) {
     const bytes = new Uint8Array(await from(file));
     entries[file] = storeVerbatim.has(file) ? [bytes, { level: 0 }] : bytes;

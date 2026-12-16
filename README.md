@@ -1,6 +1,6 @@
 # Nikola Topalov · Engineering portfolio
 
-[Live portfolio](https://nikolatopalov.com/) · [Deutsch](https://nikolatopalov.com/de/) · [Résumé](https://nikolatopalov.com/resume/) · [Source downloads](https://nikolatopalov.com/files/) · [Build and tests](https://github.com/NikolaT24/nikola-topalov-portfolio/actions/workflows/ci.yml)
+[Live portfolio](https://nikolatopalov.com/) · [Deutsch](https://nikolatopalov.com/de/) · [Résumé](https://nikolatopalov.com/resume/) · [Source downloads](https://nikolatopalov.com/files/) · [Build and tests](https://github.com/NikolaT24/nikola-topalov-portfolio/actions/workflows/ci.yml) · [License and reuse](#license-and-reuse)
 
 [![Nikola Topalov’s portfolio with a bilingual search example and interactive portrait](https://raw.githubusercontent.com/NikolaT24/nikola-topalov-portfolio/main/docs/portfolio.jpg)](https://nikolatopalov.com/)
 
@@ -87,6 +87,14 @@ npm run test:e2e
 ```
 
 Run these commands after building. The download checks require Python 3.10 or later. The [workflow](.github/workflows/ci.yml) also runs the Java 17 and C++ checks and compares the case studies against pinned project revisions. The browser suite covers desktop, tablet and mobile layouts in both languages.
+
+## License and reuse
+
+I license my original code and technical documentation under the [MIT License](LICENSE). Keep the copyright and permission notice with copies or substantial portions of the software.
+
+I reserve all rights in my photographs, biography, résumés, original artwork, screenshots and branding. For example, you can reuse the portrait animation code under MIT. Use your own photograph or ask permission to reuse mine.
+
+The [NOTICE](NOTICE) explains these boundaries, including for material embedded in source files. Third-party fonts, icons, data and dependencies retain their own terms.
 
 ## Engineering notes
 

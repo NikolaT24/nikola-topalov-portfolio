@@ -1,0 +1,61 @@
+Nikola Topalov · Engineering portfolio
+Copyright (c) 2026 Nikola Topalov
+https://github.com/NikolaT24/nikola-topalov-portfolio
+
+Scope of the MIT License
+------------------------
+The Software covered by LICENSE consists of Nikola Topalov's original
+source code and accompanying technical documentation in this portfolio
+and its source archives. It includes the implementation of the algorithms,
+UI components, stylesheets, scripts, tests and build configuration.
+
+Personal and creative material
+------------------------------
+All rights reserved in Nikola Topalov's personal and creative materials.
+The MIT grant excludes the following, wherever they appear, including in
+templates, source strings, translations, generated pages and screenshots.
+
+- Personal photographs, portraits, biography and personal profile text
+- Résumés in every language and format, including PDF files and SVG previews
+- Original artwork, illustrations, social cards, logos and visual branding
+- Portfolio screenshots and the personal or creative material they depict
+
+For example, the portrait renderer is covered by MIT. The portrait it
+renders is excluded. Replace personal materials and branding with your
+own before publishing a version of the site, or obtain separate permission.
+Nothing here limits rights available under applicable law.
+
+Third-party material
+--------------------
+Third-party code, data, fonts, icons and other materials retain their own
+terms. The MIT grant covers only the rights Nikola Topalov holds in the
+Software. It does not grant trademark rights or imply endorsement.
+The following credits apply where the corresponding materials are present.
+
+Fonts
+- Portfolio Math is a renamed subset of Latin Modern Math 1.959 under the
+  GUST Font License. See public/licenses/portfolio-math.txt for the full
+  notice, credits and changes. https://ctan.org/pkg/lm-math
+- Inter (2016 The Inter Project Authors), IBM Plex Mono (2017 IBM Corp.)
+  and Instrument Serif (2022 The Instrument Serif Project Authors) use the
+  SIL Open Font License 1.1. The build copies the Fontsource packages'
+  notices to /licenses/inter.txt, /licenses/plex-mono.txt and
+  /licenses/instrument-italic.txt respectively.
+
+Icons
+- The monochrome icons in public/media/icons/ come from Simple Icons
+  under CC0 1.0. The respective owners retain their brand and trademark
+  rights. https://github.com/simple-icons/simple-icons
+  https://creativecommons.org/publicdomain/zero/1.0/
+
+Data
+- UK Cabinet Office, Contracts Finder, via the Open Contracting Partnership
+  Data Registry. Contains public sector information licensed under the
+  Open Government Licence v3.0.
+  https://data.open-contracting.org/en/publication/128
+  https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+- D. Chen, Online Retail (2015), UCI Machine Learning Repository, CC BY 4.0.
+  The repeat-purchase study aggregates transaction records into customer
+  features and reports model and baseline results.
+  https://doi.org/10.24432/C5BW33
+  https://creativecommons.org/licenses/by/4.0/
