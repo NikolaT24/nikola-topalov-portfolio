@@ -447,6 +447,8 @@ const rights = {
   LICENSE: await from("LICENSE"),
   NOTICE: await from("NOTICE"),
 };
+asset("/licenses/code.txt", rights.LICENSE, types[".txt"]);
+asset("/licenses/notice.txt", rights.NOTICE, types[".txt"]);
 // ZIP timestamps are fixed so an identical checkout produces identical downloadable sources and ETags.
 async function packed(files, extra = {}, storeVerbatim = new Set()) {
   const entries = { ...rights };

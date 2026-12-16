@@ -1,36 +1,30 @@
-Nikola Topalov · Engineering portfolio
-Copyright (c) 2026 Nikola Topalov
+Paper Trail and Nikola Topalov's engineering portfolio
+Copyright (c) 2026 Nikola Topalov. All rights reserved.
+
+https://github.com/NikolaT24/Paper-Trail
 https://github.com/NikolaT24/nikola-topalov-portfolio
 
-Scope of the MIT License
-------------------------
-The Software covered by LICENSE consists of Nikola Topalov's original
-source code and accompanying technical documentation in this portfolio
-and its source archives. It includes the implementation of the algorithms,
-UI components, stylesheets, scripts, tests and build configuration.
+The Personal Portfolio Review License in LICENSE governs the author's
+original material in this distribution. It includes the source code,
+tests, algorithms as implemented, scripts and technical documentation.
+The personal photographs, biography, résumés and previews, original
+illustrations, social cards, screenshots and branding are reserved,
+including when embedded in templates, translations or generated pages.
 
-Personal and creative material
-------------------------------
-All rights reserved in Nikola Topalov's personal and creative materials.
-The MIT grant excludes the following, wherever they appear, including in
-templates, source strings, translations, generated pages and screenshots.
+Earlier release
 
-- Personal photographs, portraits, biography and personal profile text
-- Résumés in every language and format, including PDF files and SVG previews
-- Original artwork, illustrations, social cards, logos and visual branding
-- Portfolio screenshots and the personal or creative material they depict
-
-For example, the portrait renderer is covered by MIT. The portrait it
-renders is excluded. Replace personal materials and branding with your
-own before publishing a version of the site, or obtain separate permission.
-Nothing here limits rights available under applicable law.
+The following earlier portfolio revision included Paper Trail code.
+Its MIT grant for original software and technical documentation remains
+applicable to the material it covered. That grant excluded personal and
+creative materials. The original license and scope notice are preserved at
+https://github.com/NikolaT24/nikola-topalov-portfolio/blob/2e4d0d6a1824a2c0ab2509effed0b6a3053b28db/LICENSE
+https://github.com/NikolaT24/nikola-topalov-portfolio/blob/2e4d0d6a1824a2c0ab2509effed0b6a3053b28db/NOTICE
 
 Third-party material
---------------------
+
 Third-party code, data, fonts, icons and other materials retain their own
-terms. The MIT grant covers only the rights Nikola Topalov holds in the
-Software. It does not grant trademark rights or imply endorsement.
-The following credits apply where the corresponding materials are present.
+terms. No trademark rights or endorsement are implied. The following
+credits apply where the corresponding materials are present.
 
 Fonts
 - Portfolio Math is a renamed subset of Latin Modern Math 1.959 under the

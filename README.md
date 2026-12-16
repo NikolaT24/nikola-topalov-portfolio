@@ -90,11 +90,9 @@ Run these commands after building. The download checks require Python 3.10 or la
 
 ## License and reuse
 
-I license my original code and technical documentation under the [MIT License](LICENSE). Keep the copyright and permission notice with copies or substantial portions of the software.
+**Copyright © 2026 Nikola Topalov. All rights reserved.** You may inspect and test this project privately to evaluate my work. The [Personal Portfolio Review License](LICENSE) permits only the temporary copies needed for that review. Please delete them when you finish.
 
-I reserve all rights in my photographs, biography, résumés, original artwork, screenshots and branding. For example, you can reuse the portrait animation code under MIT. Use your own photograph or ask permission to reuse mine.
-
-The [NOTICE](NOTICE) explains these boundaries, including for material embedded in source files. Third-party fonts, icons, data and dependencies retain their own terms.
+Copying the code into another project, adapting it, publishing it or deploying your own version requires my prior written permission, even for noncommercial use. The [notice](NOTICE) lists third-party terms and explains the rights that remain in force for earlier releases.
 
 ## Engineering notes
 

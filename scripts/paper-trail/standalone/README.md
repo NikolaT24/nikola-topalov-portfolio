@@ -2,7 +2,7 @@
 
 **Can you trace a procurement decision back to the right document?** I built a search benchmark on UK public awards and a bilingual invoice investigator that shows when the evidence is insufficient.
 
-[Try the award search examples](https://nikolatopalov.com/work/paper-trail/#contracts) · [Reproduce the search benchmark](benchmark/) · [Investigate an invoice](https://nikolatopalov.com/work/paper-trail/#demo) · [Deutsch](https://nikolatopalov.com/de/work/paper-trail/#contracts)
+[Try the award search examples](https://nikolatopalov.com/work/paper-trail/#contracts) · [Reproduce the search benchmark](benchmark/) · [Investigate an invoice](https://nikolatopalov.com/work/paper-trail/#demo) · [Deutsch](https://nikolatopalov.com/de/work/paper-trail/#contracts) · [License and reuse](#license-and-reuse)
 
 ## Finding a public award from a tender title
 
@@ -81,6 +81,12 @@ The [answer key](src/evidence/evaluation.ts) covers **five questions with two re
 
 - [Invoice decisions](src/evidence/decision.ts) compare all 16 combinations of an order, invoice, signed receipt and hypothetical credit note. The explorer shows the fewest record changes needed to alter a finding.
 - [Buyer references](src/reference-check.ts) compare two e-invoicing rules on 24 small XML examples. A [Python implementation](public/downloads/reference_check.py) independently reconstructs the fixtures. These examples cover only the two named rules.
+
+## License and reuse
+
+**Copyright © 2026 Nikola Topalov. All rights reserved.** You may inspect and test this project privately to evaluate my work. The [Personal Portfolio Review License](LICENSE) permits only the temporary copies needed for that review. Please delete them when you finish.
+
+Copying the code into another project, adapting it, publishing it or deploying your own version requires my prior written permission, even for noncommercial use. The [notice](NOTICE) lists third-party terms and explains the rights that remain in force for earlier releases.
 
 ## Data credits
 

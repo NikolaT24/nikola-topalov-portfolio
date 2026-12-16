@@ -123,7 +123,7 @@ function fileRow([filename, label], locale, id) {
 export function filesPage(locale) {
   const title = "Project files — Nikola Topalov";
   const description =
-    "Read the project guides and source files in your browser, or download a copy.";
+    "You may inspect and test my code privately. Reuse requires my written permission.";
   const sections = groups
     .map(
       ([id, title, files, repository]) =>
@@ -140,7 +140,7 @@ export function filesPage(locale) {
     <title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${origin}/files/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/files.css"><link rel="stylesheet" href="/contact-icons.css">
     <script type="module" src="/js/entries/files.js"></script></head><body>
     <a class="skip" href="#main">Skip to content</a><header><div class="rail"><a class="brand" href="/" aria-label="Nikola Topalov, home">${mark}<span>Topalov.</span></a><div class="header-tools"></div></div></header>
-    <main id="main"><div class="intro"><h1>Project files</h1><p>${description}</p><div class="intro-links"><a ${externalHref(github)}>${escape(github.replace("https://", ""))}</a><a href="#github">More projects</a></div></div>
+    <main id="main"><div class="intro"><h1>Project files</h1><p>${description}</p><div class="intro-links"><a href="/licenses/code.txt">Code license</a><a href="/licenses/notice.txt">Rights and credits</a><a ${externalHref(github)}>${escape(github.replace("https://", ""))}</a><a href="#github">More projects</a></div></div>
       ${sections}
       <section id="github" aria-labelledby="github-title"><h2 id="github-title">More on GitHub</h2><ul class="repository-list">${directory}</ul></section>
     </main></body></html>`;

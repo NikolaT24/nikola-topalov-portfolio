@@ -741,6 +741,30 @@ for (const path of ["LICENSE", "NOTICE"]) {
   assert.ok(contents.length, path + " must not be empty");
   rights.set(path, new Uint8Array(contents));
 }
+for (const [file, route] of [
+  ["LICENSE", "/licenses/code.txt"],
+  ["NOTICE", "/licenses/notice.txt"],
+]) {
+  const served = await fetchPath(route);
+  assert.equal(served.status, 200);
+  assert.deepEqual(
+    new Uint8Array(await served.arrayBuffer()),
+    rights.get(file),
+  );
+  for (const prefix of ["", "/de"])
+    assert.ok(
+      documents.get(prefix + "/files/").includes('href="' + route + '"'),
+    );
+  assert.deepEqual(
+    new Uint8Array(
+      await readFile(
+        new URL("../scripts/paper-trail/standalone/" + file, import.meta.url),
+      ),
+    ),
+    rights.get(file),
+    "Paper Trail must carry the same " + file,
+  );
+}
 for (const [name, required] of sourceArchives) {
   const archive = await fetchPath("/downloads/" + name);
   const bytes = new Uint8Array(await archive.arrayBuffer());
