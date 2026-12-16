@@ -1,0 +1,335 @@
+/* The calibration sheet and top view use the same camera model. */
+.print-well {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+}
+.print-well.can-turn {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.print-well.turning {
+  cursor: grabbing;
+}
+.camera-print {
+  position: relative;
+  transform-origin: center;
+  transform: perspective(var(--eye-distance, 800px))
+    rotateY(var(--print-angle, 0deg));
+  backface-visibility: hidden;
+}
+#tilt-output {
+  min-width: 2.3em;
+  text-align: center;
+  font: 400 0.75rem/1 var(--mono);
+}
+.level-print {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.level-print:disabled {
+  opacity: 0.43;
+}
+#camera-plan {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.plan-axis {
+  stroke: #9faf9e;
+  stroke-width: 0.8;
+  stroke-dasharray: 1.2 4.2;
+}
+.plan-plane {
+  stroke: #bdcfc0;
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.plan-rays {
+  stroke: #d5e0d3;
+  stroke-width: 1.3;
+}
+.plan-image {
+  stroke: var(--folio-lime);
+  stroke-width: 3.3;
+}
+.plan-print {
+  stroke: #fff;
+  stroke-width: 3.1;
+}
+.plan-eye {
+  fill: #fff;
+  stroke: white;
+}
+.plan-legend {
+  fill: #e4eee1;
+  font: 400 12.7px var(--mono);
+}
+@media print {
+  .photograph-dialog,
+  .math-supplement {
+    display: none !important;
+  }
+}
+
+.photograph-dialog {
+  color-scheme: dark;
+  color: var(--folio-paper);
+  background: transparent;
+  border: 0;
+  margin: auto;
+  padding: 0;
+  max-width: 100%;
+  max-height: 100%;
+}
+.photograph-dialog::backdrop {
+  background: #101c17ed;
+}
+.full-print-mat {
+  padding: 0.45rem;
+  background: var(--folio-green);
+  color: var(--folio-paper);
+  border: 1px solid #678577;
+}
+.full-print-mat img {
+  display: block;
+  margin-inline: auto;
+  height: auto;
+  width: auto;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 5.4rem);
+  max-height: calc(100svh - 5.4rem);
+}
+.full-print-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  min-height: 2.5rem;
+  padding: 0 0.35rem;
+  font-size: 0.91rem;
+}
+.full-print-foot button {
+  min-height: 2.45rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+}
+.full-print-foot button:focus-visible {
+  outline-offset: -2px;
+  outline-color: var(--folio-lime);
+}
+.math-supplement {
+  margin-top: clamp(1.8rem, 3.8vw, 4rem);
+  border-top: 1px solid #48505a;
+}
+.math-supplement > details {
+  border-bottom: 1px solid #48505a;
+}
+.math-supplement > details > summary {
+  display: flex;
+  align-items: center;
+  min-height: 3.6rem;
+  list-style: none;
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  font: 500 1.04rem/1.4 var(--sans);
+  color: #e7eaf0;
+  letter-spacing: -0.025em;
+}
+.math-supplement > details > summary::-webkit-details-marker {
+  display: none;
+}
+.math-supplement > details > summary::after {
+  content: "+";
+  margin-left: auto;
+  font: 400 1.35rem/1 var(--mono);
+  color: #c2ccff;
+}
+.math-supplement > details[open] > summary::after {
+  content: "−";
+}
+.surface-study summary span {
+  color: #bdc5d3;
+  font: 400 0.87rem/1.4 var(--mono);
+}
+.surface-content {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding: 0.75rem 0 2rem;
+}
+.surface-content h3,
+.camera-derivation-body h3 {
+  font: 500 clamp(1.5rem, 2.4vw, 2.4rem)/1.12 var(--sans);
+  letter-spacing: -0.045em;
+}
+.surface-content p,
+.camera-derivation-body p {
+  font: 400 1rem/1.65 var(--sans);
+  color: #c4cbd3;
+  max-width: 66ch;
+  margin-top: 0.8rem;
+}
+.camera-derivation-body {
+  padding: 0.75rem 0 1.8rem;
+  max-width: 50rem;
+}
+.camera-equation {
+  margin: 1.25rem 0;
+  width: fit-content;
+  max-width: 100%;
+  color: #f6f7ff;
+  font-size: clamp(1.16rem, 2.2vw, 1.72rem);
+}
+.camera-note-links {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  color: #d3d9ff;
+}
+.camera-note-links a {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  padding: 0.35rem 0;
+}
+
+/* The desktop print carries the project caption. Small screens keep the result with its link. */
+.row-stack,
+.row-outcome {
+  display: none;
+}
+@media (max-width: 735px) {
+  .index-thumb {
+    align-self: start;
+    margin-top: 0.2rem;
+    width: clamp(4.5rem, 20vw, 7rem);
+  }
+  .index-link {
+    align-items: start;
+    gap: clamp(0.65rem, 2.7vw, 1.25rem);
+    padding-block: 1rem;
+  }
+  .index-summary {
+    min-width: 0;
+  }
+  .row-stack {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: #405c7a;
+    font: 400 0.78rem/1.3 var(--mono);
+  }
+  .row-outcome {
+    display: block;
+    color: #465769;
+    font: 400 0.9rem/1.4 var(--sans);
+    margin-top: 0.32rem;
+    max-width: 43ch;
+  }
+  .index-language,
+  .index-category {
+    display: none;
+  }
+}
+
+.math-camera-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  padding-block: 0.6rem 1.8rem;
+}
+.math-camera-layout .camera-derivation-body {
+  padding: 0;
+}
+.math-camera {
+  margin: 0;
+  min-width: 0;
+  color: #e5eeec;
+  background: #19333b;
+  border: 1px solid #36535a;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+.math-camera-views {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+.math-camera-view {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 1rem;
+  align-items: center;
+  min-width: 0;
+  padding: clamp(0.7rem, 1.5vw, 1.3rem);
+}
+.math-camera-view > span {
+  color: #d3e2e4;
+  font: 400 0.78rem/1.3 var(--mono);
+}
+.math-camera-plan {
+  border-inline-start: 1px solid #456169;
+}
+.math-camera-plan #camera-plan {
+  max-height: 10.5rem;
+}
+.math-camera-views .math-camera-stage {
+  padding: 0.35rem;
+}
+.math-camera-views .math-camera-sheet {
+  box-shadow: 0 0.45rem 0.85rem #0d2028;
+}
+.math-camera-sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.math-camera-controls > .tilt-control:not([hidden]) {
+  display: flex;
+  gap: 0.6rem;
+  border-top: 1px solid #456169;
+  padding: 0.35rem 0.8rem;
+  align-items: center;
+  color: #edf4f2;
+  font: 500 0.82rem/1.3 var(--sans);
+}
+.math-camera-controls label {
+  white-space: nowrap;
+}
+.math-camera-controls input {
+  flex: 1;
+  min-width: 2rem;
+  height: 2.4rem;
+  accent-color: #b7dbe3;
+}
+.math-camera-controls #tilt-output,
+.math-camera-controls button {
+  color: #edf4f2;
+}
+.math-camera-controls button {
+  min-height: 2.5rem;
+  min-width: 2.5rem;
+  background: transparent;
+  border: 0;
+}
+.math-camera-controls .icon {
+  width: 1rem;
+  height: 1rem;
+}
+@media (max-width: 800px) {
+  .math-camera-layout {
+    grid-template-columns: 1fr;
+  }
+  .math-camera {
+    grid-row: 1;
+    width: min(100%, 33rem);
+  }
+}

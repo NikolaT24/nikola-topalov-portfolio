@@ -1,0 +1,171 @@
+.forecast {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 1.5rem clamp(2rem, 4vw, 4rem);
+}
+.forecast-intro h2 {
+  hyphens: manual;
+  font-size: clamp(2.3rem, 3.65vw, 3.85rem);
+  line-height: 1.07;
+  text-wrap: balance;
+}
+.forecast .section-copy + .section-copy {
+  margin-top: 0.8rem;
+}
+.forecast-card {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(0.9rem, 2vw, 1.7rem);
+  border-radius: 0.65rem;
+  border: 1px solid var(--line);
+  background: var(--night, var(--ink));
+}
+.forecast-card > p,
+.forecast-result p {
+  color: var(--muted);
+  font: 500 0.9rem/1.4 var(--sans);
+}
+.forecast-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.3rem;
+  margin-top: 0.7rem;
+}
+.forecast-grid label {
+  display: grid;
+  place-content: center;
+  min-height: 2.75rem;
+  font: 0.86rem/1 var(--mono);
+  border-radius: 0.32rem;
+  border: 1px solid #807595;
+  cursor: pointer;
+}
+.forecast-grid label:hover {
+  background: var(--panel-raised);
+  border-color: var(--lilac);
+}
+.forecast-grid input:checked + label {
+  background: var(--lilac);
+  border-color: var(--lilac);
+  color: var(--night);
+  font-weight: bold;
+}
+.forecast-grid input:focus-visible + label {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+.forecast-result {
+  display: none;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  padding-top: 1.2rem;
+}
+.forecast-grid input:checked + label + .forecast-result {
+  display: block;
+}
+.forecast-result p {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.65rem;
+}
+.forecast-result p strong {
+  color: var(--panel-text);
+}
+.forecast-row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 1rem;
+  margin-top: 0.95rem;
+  padding-bottom: 0.9rem;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+.forecast-row dd {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.forecast-row strong {
+  font: 0.93rem/1.45 var(--mono);
+}
+.forecast-row strong + strong {
+  min-width: 5.2rem;
+  text-align: right;
+}
+.forecast-track {
+  position: absolute;
+  inset: auto 0 0;
+  background: var(--panel-raised);
+  height: 0.48rem;
+  border-radius: 1rem;
+}
+.forecast-track span {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  border-radius: inherit;
+}
+.forecast-best {
+  color: var(--lilac);
+}
+.forecast-best dt {
+  font-weight: 640;
+}
+.forecast-notes {
+  grid-column: 1 / -1;
+}
+.forecast-notes .proof p {
+  color: var(--muted);
+  margin: 0.7rem 0;
+  max-width: 78ch;
+}
+.forecast-links {
+  display: flex;
+  gap: 0.7rem 1.5rem;
+  flex-wrap: wrap;
+}
+.forecast-links a {
+  min-width: 0;
+}
+@media (max-width: 1150px) {
+  .forecast-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .forecast-result {
+    grid-row: 3;
+  }
+}
+@media (max-width: 870px) {
+  .forecast {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .forecast .section-copy {
+    max-width: 72ch;
+  }
+}
+@media (min-width: 610px) and (max-width: 870px) {
+  .forecast-grid {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+  .forecast-result {
+    grid-row: 2;
+  }
+}
+@media (max-width: 420px) {
+  .forecast-row dd {
+    width: 100%;
+  }
+}
+@media (forced-colors: active), print {
+  .forecast-grid input:checked + label {
+    text-decoration: underline;
+    border: 2px solid currentColor;
+  }
+  .forecast-grid input:focus-visible + label {
+    outline-color: Highlight;
+  }
+}

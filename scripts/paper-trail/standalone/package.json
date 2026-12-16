@@ -1,0 +1,16 @@
+{
+  "name": "paper-trail",
+  "description": "UK procurement search, learned reranking and bilingual invoice evidence checks.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.3.0"
+  },
+  "scripts": {
+    "start": "node scripts/paper-trail/serve.mjs",
+    "demo": "node scripts/paper-trail/demo.mjs",
+    "cli": "node scripts/paper-trail/cli.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:python": "python3 -B tests/native/test_reference_check.py"
+  }
+}

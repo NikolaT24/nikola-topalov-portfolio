@@ -1,0 +1,41 @@
+{
+  "descriptions": 18760,
+  "train": 9187,
+  "validation": 1908,
+  "test": 7665,
+  "bm25": {
+    "exact": 4679,
+    "top1": 0.610437,
+    "top5": 0.76047,
+    "top20": 0.835747
+  },
+  "reranked": {
+    "exact": 4786,
+    "top1": 0.624397,
+    "top5": 0.778082,
+    "top20": 0.835747
+  },
+  "difference": {
+    "gained": 126,
+    "lost": 19,
+    "delta": 0.01396,
+    "paired_bootstrap_95": [
+      0.010959,
+      0.017091
+    ]
+  },
+  "triage": {
+    "margin": 0.6863357191065483,
+    "validation": {
+      "accepted": 765,
+      "exact": 727,
+      "precision": 0.950327
+    },
+    "test": {
+      "accepted": 3084,
+      "exact": 2929,
+      "precision": 0.949741
+    },
+    "sent_to_review": 4581
+  }
+}

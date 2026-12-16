@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="318" viewBox="0 0 960 318" role="img" aria-labelledby="title desc">
+  <title id="title">Two convex hulls</title>
+  <desc id="desc">The five demo points form a pentagon of area 18. The custom input produces a triangle of area 6, with the point (1, 1) strictly inside it.</desc>
+  <rect x="1" y="1" width="958" height="316" rx="16" fill="#f8f6fa" stroke="#ddd3e5"/>
+  <path d="M480 26V292" stroke="#ddd3e5"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#302538">
+    <g font-size="17" font-weight="bold">
+      <text x="30" y="37">Five boundary points</text>
+      <text x="510" y="37">One interior point</text>
+    </g>
+    <g font-size="16" fill="#65427a">
+      <text x="378" y="37">Area 18</text>
+      <text x="865" y="37">Area 6</text>
+    </g>
+    <g fill="#e1d3eb" stroke="#65427a" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M123 179L157 247H293V145L191 77Z"/>
+      <path d="M614 247H818L614 94Z"/>
+    </g>
+    <g fill="#65427a">
+      <circle cx="123" cy="179" r="5"/><circle cx="157" cy="247" r="5"/>
+      <circle cx="293" cy="247" r="5"/><circle cx="293" cy="145" r="5"/>
+      <circle cx="191" cy="77" r="5"/><circle cx="614" cy="247" r="5"/>
+      <circle cx="818" cy="247" r="5"/><circle cx="614" cy="94" r="5"/>
+    </g>
+    <g font-size="16">
+      <text x="56" y="185">(−1, 2)</text><text x="135" y="276">(0, 0)</text>
+      <text x="271" y="276">(4, 0)</text><text x="307" y="151">(4, 3)</text>
+      <text x="207" y="81">(1, 5)</text>
+      <text x="592" y="276">(0, 0)</text><text x="796" y="276">(4, 0)</text>
+      <text x="556" y="100">(0, 3)</text>
+      <path d="M614 233H628V247" fill="none" stroke="#65427a" stroke-width="1.5"/>
+      <circle cx="665" cy="196" r="5" fill="#086855"/>
+      <text x="677" y="207" fill="#074d40">(1, 1)</text>
+    </g>
+  </g>
+</svg>

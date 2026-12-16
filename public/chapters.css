@@ -1,0 +1,740 @@
+/* Each chapter keeps the same paper, ink and typesetting as the cover. The
+   instruments keep their own high-contrast palette and semantic plot colors. */
+:is(#bench, #lab, #profile, #map) {
+  --chapter-ink: #182823;
+  --chapter-green: #153e34;
+  --chapter-rule: #c9cfc1;
+  --chapter-muted: #42564b;
+  --chapter-lime: #dffa86;
+  --chapter-serif: "Instrument Serif", Georgia, serif;
+  padding-block: clamp(3.75rem, 7.6vw, 8rem);
+  scroll-margin-top: var(--nav-height);
+}
+
+:is(#lab, #profile, #map) h2,
+#bench .bench-banner .eyebrow,
+#bench .study-nav a {
+  white-space: normal;
+}
+#bench .study-nav {
+  min-width: 0;
+  max-width: 100%;
+}
+#bench .bench-spread > * {
+  min-width: 0;
+}
+#bench :is(.scope-toolbar, .scope-toggle, .scope-heading, .trace-legend) {
+  flex-wrap: wrap;
+}
+#bench .scope-stats {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr));
+}
+#bench .bench-intro h2 {
+  overflow-wrap: anywhere;
+  margin-top: 0;
+  font: 550 clamp(2.8rem, 5.2vw, 5.85rem) / 0.99 var(--sans);
+  letter-spacing: -0.07em;
+  text-wrap: balance;
+}
+
+:is(#lab, #profile, #bench) :focus-visible {
+  outline-color: #34664e;
+}
+
+/* The map reads as a single instrument. The station marks and branching
+   tracks retain the independent colors used by the switchboard. */
+#map.atlas-section {
+  --text: #faf8f3;
+  --muted: #d5e0d5;
+  --atlas-field: #162f28;
+  --atlas-frame: #28443a;
+  color: var(--text);
+  background: #153e34;
+  border-color: #244c40;
+}
+
+#map .atlas-heading {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  margin-bottom: clamp(1.7rem, 3.2vw, 3.25rem);
+}
+
+#map .atlas-heading h2 {
+  overflow-wrap: anywhere;
+  color: #faf8f3;
+}
+
+#map .atlas-heading p {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.16vw, 1.17rem);
+  line-height: 1.55;
+}
+
+#map .atlas-instrument {
+  border: 1px solid #5b7767;
+  border-radius: 0.9rem;
+  background: var(--atlas-field);
+}
+
+#map .atlas-switchboard,
+#map .atlas-inspector {
+  background: var(--atlas-frame);
+  border-color: #496555;
+}
+
+#map .atlas-switchboard button {
+  color: #e5ece3;
+  border-radius: 0.4rem;
+}
+
+#map .atlas-switchboard button[aria-pressed="true"] {
+  background: #364f41;
+  border-color: #a4b8a5;
+  color: white;
+}
+
+#map .atlas-switchboard button:hover {
+  background: #395747;
+}
+
+#map .atlas-view {
+  background-color: var(--atlas-field);
+  background-image: radial-gradient(circle, #84a18b55 0.85px, transparent 1px);
+}
+
+#map .atlas-label,
+#map .atlas-node[aria-pressed="false"] .atlas-pin:not(.transfer-pin) {
+  background-color: var(--atlas-field);
+}
+
+#map .atlas-node {
+  color: #d4dfd6;
+}
+
+#map .atlas-node[data-on-line="true"] {
+  color: #f3f6eb;
+}
+
+#map .atlas-inspector [data-station-detail],
+#map .atlas-mobile-switch {
+  color: #e1e9de;
+}
+
+#map :is(.atlas-mobile-switch input, .atlas-mobile-switch input:checked) {
+  accent-color: var(--chapter-lime);
+}
+
+#map .atlas-directory a,
+#map .atlas-evidence {
+  color: #f7fae8;
+}
+
+#map :focus-visible,
+#map .atlas-instrument :is(a, button, input):focus-visible:not(.atlas-node),
+#map .atlas-node:focus-visible .atlas-label {
+  outline-color: var(--chapter-lime);
+}
+
+/* The testing bench uses the existing live readout as its visual anchor. */
+#bench {
+  --sheet: #f4f1e8;
+  --sheet-ink: var(--chapter-ink);
+  --sheet-muted: var(--chapter-muted);
+  --rule: var(--chapter-rule);
+  background: var(--sheet);
+  border-block: 1px solid var(--rule);
+}
+
+#bench .bench-banner {
+  align-items: center;
+  border-color: var(--rule);
+  margin-bottom: clamp(1.8rem, 3.4vw, 3.8rem);
+}
+
+#bench .eyebrow {
+  color: var(--chapter-green);
+}
+
+#bench .eyebrow > span:first-child {
+  background: var(--chapter-green);
+}
+
+#bench .study-nav a {
+  color: var(--chapter-muted);
+  border-radius: 100vw;
+}
+
+#bench .study-nav a[aria-current] {
+  background: var(--chapter-green);
+  color: #fff;
+}
+
+#bench .study-nav a:hover {
+  border-color: #64826b;
+}
+
+#bench .bench-intro h2 {
+  color: var(--chapter-ink);
+  font-size: clamp(2.8rem, 4.7vw, 5.2rem);
+}
+
+#bench .bench-intro h2 em {
+  color: var(--chapter-green);
+  font: italic 400 1.15em / 0.95 var(--chapter-serif);
+  letter-spacing: -0.044em;
+}
+
+#bench .bench-intro > p {
+  color: var(--chapter-muted);
+  line-height: 1.65;
+}
+
+#bench .bench-link {
+  color: var(--chapter-green);
+  border-color: #7d9781;
+}
+
+#bench .home-scope {
+  color: #f1f5ed;
+  background: #192b25;
+  border: 1px solid #536a59;
+  border-radius: 0.85rem;
+  box-shadow: none;
+}
+
+#bench .scope-toolbar {
+  background: #283e33;
+  border-color: #526656;
+}
+
+#bench .code-file,
+#bench .scope-toggle button {
+  color: #e0e8da;
+}
+
+#bench .scope-toggle button[aria-pressed="true"] {
+  background: var(--chapter-lime);
+  color: #182823;
+  border-color: var(--chapter-lime);
+}
+
+#bench .home-scope :focus-visible,
+#lab .lab-instrument :focus-visible {
+  outline-color: var(--chapter-lime);
+}
+
+/* The profile is a reading spread, with dates and language levels set in
+   tabular figures and separated by a single consistent hairline. */
+#profile {
+  color: var(--chapter-ink);
+  background: #faf8f3;
+  border-color: var(--chapter-rule);
+}
+
+#profile .bio h2 {
+  margin-bottom: clamp(1.35rem, 2.4vw, 2.4rem);
+}
+
+#profile .bio p:not(.eyebrow),
+#profile .timeline p,
+#profile .timeline li div > span {
+  color: var(--chapter-muted);
+}
+
+#profile .bio h2 + p {
+  color: var(--chapter-ink);
+  font-size: clamp(1.18rem, 1.45vw, 1.45rem);
+  line-height: 1.5;
+  letter-spacing: -0.026em;
+}
+
+#profile .bio a,
+#profile .timeline a {
+  color: var(--chapter-green);
+  text-decoration-color: #859984;
+  text-underline-offset: 0.25em;
+}
+
+#profile .bio a:hover,
+#profile .timeline a:hover {
+  text-decoration-color: currentColor;
+}
+
+#profile .profile-languages div,
+#profile .timeline li {
+  border-color: var(--chapter-rule);
+}
+
+#profile .profile-languages dd,
+#profile .timeline time,
+#profile .timeline-date {
+  color: #415a49;
+  font-variant-numeric: tabular-nums;
+}
+
+#profile .timeline li {
+  padding-block: clamp(1.1rem, 1.9vw, 1.9rem);
+}
+
+#profile .timeline h3 {
+  color: var(--chapter-ink);
+  font-weight: 580;
+  letter-spacing: -0.03em;
+}
+
+/* A light sage page frames the typeset proofs. Computed formula widths,
+   plot dimensions and all input styles that carry meaning remain native. */
+#lab {
+  --text: var(--chapter-ink);
+  --muted: var(--chapter-muted);
+  --line: #b7c5b3;
+  --paper: var(--chapter-green);
+  --accent: #315d43;
+  color: var(--text);
+  background: #ecf0e5;
+  border-block: 1px solid var(--line);
+}
+
+#lab .section-title {
+  margin-bottom: clamp(1.6rem, 3.2vw, 3.5rem);
+}
+
+#lab .lab-tabs {
+  background: #f9faf3;
+  border: 1px solid #bdc9b8;
+  border-radius: 100vw;
+}
+
+#lab .lab-tabs button {
+  color: var(--chapter-muted);
+  border-radius: 100vw;
+}
+
+#lab .lab-tabs button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--chapter-green);
+}
+
+#lab .lab-tabs button:hover:not([aria-pressed="true"]) {
+  color: var(--chapter-green);
+  background: #e2e8da;
+}
+
+#lab .lab-text h3 {
+  color: var(--chapter-green);
+  font: italic 400 clamp(2.15rem, 3.45vw, 3.9rem) / 1.04 var(--chapter-serif);
+  letter-spacing: -0.038em;
+}
+
+#lab .equation,
+#lab .camera-equation {
+  color: var(--chapter-green);
+}
+
+#lab .lab-instrument {
+  --text: #f4f7ed;
+  --muted: #d0ddca;
+  --line: #435c4b;
+  --accent: var(--chapter-lime);
+  --hot: #f0f9c9;
+  color: var(--text);
+  background: #192e26;
+  border-color: #48604d;
+  border-radius: 0.85rem;
+}
+
+#lab .lab-instrument .instrument-head {
+  color: #f2f5e9;
+  background: #294034;
+  border-color: #48604d;
+}
+
+#lab .lab-instrument > :is(svg, .torus-poster) {
+  background-color: #1c2f27;
+  background-image:
+    linear-gradient(#546b552b 1px, transparent 1px),
+    linear-gradient(90deg, #546b552b 1px, transparent 1px);
+}
+
+#lab .lab-controls label {
+  color: #e5ecdc;
+}
+
+#lab .lab-controls input[type="range"] {
+  accent-color: var(--chapter-lime);
+}
+
+#lab :is(.proof, .math-supplement) summary:hover {
+  color: #315d43;
+}
+
+/* The available measure shrinks when readers enlarge text independently of the viewport. */
+#lab > .wrap {
+  container: math-chapter / inline-size;
+}
+#lab .lab-text,
+#lab .surface-content > div,
+#lab .camera-derivation-body {
+  min-width: 0;
+}
+#lab .print-figure figcaption {
+  flex-wrap: wrap;
+}
+@container math-chapter (max-width: 30rem) {
+  #lab .lab-layout,
+  #lab .surface-content,
+  #lab .math-camera-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #lab .lab-controls {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  }
+  #lab .math-supplement > details > summary {
+    flex-wrap: wrap;
+  }
+}
+@container math-chapter (max-width: 16rem) {
+  #lab h2 {
+    font-size: 2rem;
+    hyphens: auto;
+  }
+  #lab .section-title,
+  #lab .lab-text,
+  #lab .lab-instrument,
+  #lab .math-supplement {
+    overflow-wrap: anywhere;
+  }
+  #lab .lab-tabs {
+    max-width: 100%;
+    flex-wrap: wrap;
+    border-radius: 0.8rem;
+  }
+  #lab .lab-tabs button {
+    flex: 1 1 auto;
+  }
+  #lab :is(.equation, .camera-equation) {
+    overflow-x: auto;
+  }
+  #lab :is(.equation, .camera-equation) .tex-display {
+    width: max-content;
+    max-width: none;
+  }
+  #lab .surface-content .tex-inline {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    vertical-align: middle;
+  }
+  #lab .math-camera-views {
+    grid-template-columns: 1fr;
+  }
+  #lab .math-camera-plan {
+    border-inline-start: 0;
+    border-top: 1px solid #456169;
+  }
+  #lab .math-camera-controls > .tilt-control:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 0.1rem 0.3rem;
+  }
+  #lab .math-camera-controls label {
+    white-space: normal;
+  }
+  #lab .math-camera-controls input {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  #lab .print-figure figcaption > div:first-child {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 43.75rem) {
+  :is(#bench, #lab, #profile, #map) {
+    padding-block: clamp(3rem, 10vw, 4.4rem);
+  }
+
+  #bench .bench-banner {
+    align-items: start;
+  }
+
+  #map .atlas-heading {
+    gap: 0.85rem;
+  }
+
+  #map .atlas-instrument:not(.atlas-expanded) .atlas-label {
+    max-width: 100%;
+    white-space: normal;
+    background: transparent;
+  }
+}
+
+#profile {
+  background: #edf0e7;
+}
+
+#profile .profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  grid-template-rows: auto 1fr;
+  gap: clamp(2rem, 3.2vw, 3.1rem) clamp(2.5rem, 8vw, 8rem);
+  align-items: start;
+}
+
+#profile .profile-history {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+#profile .bio {
+  grid-column: 1;
+  grid-row: 1;
+  position: static;
+}
+
+#profile .bio h2 {
+  overflow-wrap: anywhere;
+  margin-bottom: 1.15rem;
+}
+
+#profile .bio h2 + p {
+  max-width: 35ch;
+  margin-block: 0;
+  font-size: clamp(1.13rem, 1.5vw, 1.45rem);
+  line-height: 1.5;
+}
+
+#profile .actions {
+  gap: 0.8rem 1.4rem;
+  margin: 1.25rem 0 0;
+}
+
+#profile .actions a {
+  margin: 0;
+}
+
+#profile .profile-evidence {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+#profile .profile-evidence h3 {
+  margin: 0 0 0.65rem;
+  font-size: 1.04rem;
+  font-weight: 630;
+  letter-spacing: -0.035em;
+}
+
+#profile .profile-evidence #profile-languages {
+  margin-top: 0;
+}
+
+#profile .profile-languages {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+}
+
+/* Keep long proficiency labels such as the German Muttersprache together. */
+html[lang="de"] #profile .profile-languages {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  max-width: 27rem;
+}
+
+#profile .profile-evidence,
+#profile .profile-academic,
+#profile .profile-history {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#profile .evidence-links,
+#profile .profile-academic {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#profile .evidence-links li {
+  padding: 0.28rem 0;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+#profile .evidence-links a,
+#profile .profile-academic a {
+  color: var(--chapter-green);
+  text-decoration: underline;
+  text-decoration-color: #839a87;
+  text-underline-offset: 0.24em;
+}
+
+#profile .evidence-links a:hover,
+#profile .profile-academic a:hover {
+  text-decoration-color: currentColor;
+}
+
+#profile .timeline {
+  margin: 0;
+}
+
+#profile .timeline li {
+  grid-template-columns: clamp(5.8rem, 8.5vw, 8rem) minmax(0, 1fr);
+  padding-block: 1rem 1.12rem;
+}
+
+#profile .timeline h3 {
+  font-size: clamp(1.12rem, 1.45vw, 1.36rem);
+  line-height: 1.2;
+}
+
+#profile .timeline li div > span {
+  margin-top: 0.27rem;
+  color: var(--chapter-ink);
+  line-height: 1.45;
+}
+
+#profile .timeline li div > p {
+  max-width: 55ch;
+  margin: 0.33rem 0 0;
+}
+
+#profile .profile-academic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.35rem;
+}
+
+#profile .profile-academic h3 {
+  margin: 0;
+  color: var(--chapter-ink);
+  font-size: 1rem;
+  font-weight: 640;
+}
+
+#profile .profile-academic p,
+#profile .profile-academic a {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+#profile .profile-academic p {
+  color: var(--chapter-muted);
+}
+
+#profile .profile-academic a {
+  display: inline-block;
+}
+
+@media (max-width: 49rem) {
+  #profile .profile-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.8rem;
+  }
+
+  #profile .profile-academic {
+    margin-top: 1.3rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  #profile .timeline li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.33rem;
+  }
+
+  #profile .profile-academic {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.15rem;
+  }
+}
+
+/* These chapters open individually, including from a shared deep link. */
+.notebook {
+  background: var(--sheet-white, #faf9fc);
+  color: var(--sheet-text, #201d2b);
+  padding-block: clamp(2.75rem, 5vw, 5rem);
+  scroll-margin-top: var(--nav-height);
+}
+#profile .actions .text-link {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.notebook h2#notebook-title {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  color: inherit;
+  font: 550 clamp(2.2rem, 4vw, 3.8rem) / 1.05 var(--sans);
+  letter-spacing: -0.06em;
+  margin: 0 0 1.35rem;
+}
+.notebook > details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.notebook > details > summary::-webkit-details-marker {
+  display: none;
+}
+.notebook > details > summary:focus-visible {
+  outline: 2px solid var(--iris, #543c97);
+  outline-offset: -3px;
+}
+.notebook-row {
+  border-top: 1px solid var(--sheet-rule, #cbc7d6);
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) minmax(0, 1.6fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.1rem;
+}
+.notebook-row strong {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  font-size: clamp(1.05rem, 1.45vw, 1.3rem);
+  font-weight: 580;
+}
+.notebook-row > span {
+  color: var(--sheet-muted, #514d61);
+  line-height: 1.5;
+}
+.notebook-row i {
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  color: var(--iris, #543c97);
+}
+.notebook-row i::before,
+.notebook-row i::after {
+  content: "";
+  background: currentColor;
+  grid-area: 1 / 1;
+  width: 0.86rem;
+  height: 1.5px;
+}
+.notebook-row i::after {
+  transform: rotate(90deg);
+}
+.notebook > details[open] > summary i::after {
+  display: none;
+}
+.notebook > details > summary:hover strong {
+  color: var(--iris, #543c97);
+}
+@media (max-width: 39rem) {
+  .notebook-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.3rem 0.8rem;
+  }
+  .notebook-row > span {
+    grid-column: 1;
+    font-size: 0.92rem;
+  }
+  .notebook-row i {
+    grid-area: 1 / 2 / span 2;
+  }
+}

@@ -1,0 +1,69 @@
+/* All content has a fully visible resting state. The browser owns scrolling and focus. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes editorial-arrive {
+    from {
+      opacity: var(--entrance-opacity, 0.7);
+      translate: 0 var(--entrance-travel, 16px);
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  .recruiter-intro
+    > :is(
+      .recruiter-role,
+      h1,
+      .recruiter-lead,
+      .recruiter-example,
+      .recruiter-actions,
+      .recruiter-place
+    ) {
+    --entrance-travel: 10px;
+    --entrance-opacity: 0.75;
+    animation: editorial-arrive 650ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: var(--entrance-delay, 0ms);
+  }
+  .recruiter-intro > h1 {
+    --entrance-delay: 35ms;
+    --entrance-travel: 18px;
+  }
+  .recruiter-intro > .recruiter-lead {
+    --entrance-delay: 78ms;
+  }
+  .recruiter-intro > .recruiter-example {
+    --entrance-delay: 105ms;
+  }
+  .recruiter-intro > .recruiter-actions {
+    --entrance-delay: 135ms;
+    --entrance-opacity: 1;
+  }
+  .recruiter-intro > .recruiter-place {
+    --entrance-delay: 150ms;
+  }
+
+  .editorial-enter {
+    animation: editorial-arrive 580ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .editorial-enter:focus-within,
+  .recruiter-intro > .recruiter-actions:focus-within {
+    animation: none;
+  }
+
+  #work #feature-link .index-art {
+    transform: translateX(0.6%) scale(1.025);
+    transition:
+      opacity 290ms ease-in-out,
+      transform 530ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #work #feature-link .index-art[data-current] {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #work #feature-link .index-art {
+    transition: none;
+  }
+}

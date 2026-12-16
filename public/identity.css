@@ -1,0 +1,290 @@
+/* Shared identity for the cover, case studies and résumé. */
+:root {
+  --folio-ink: #182823;
+  --folio-green: #153e34;
+  --folio-paper: #faf8f3;
+  --folio-lime: #dffa86;
+  --folio-rule: #cfcec3;
+}
+::selection {
+  color: #132d24;
+  background: #dffa86;
+}
+html {
+  scrollbar-color: #78887e #faf8f3;
+}
+.mast {
+  container: masthead / inline-size;
+  color-scheme: light;
+  color: var(--folio-ink);
+  background: var(--folio-paper);
+  border-color: var(--folio-rule);
+}
+.mast .brand {
+  color: var(--folio-green);
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+.mast .brand .mark {
+  box-sizing: border-box;
+  width: 2.45rem;
+  height: 2.45rem;
+  padding: 0.43rem;
+  border-radius: 0.55rem;
+  background: var(--folio-green);
+  color: var(--folio-lime);
+}
+.mast .brand-period {
+  color: #4a6546;
+}
+.mast .desktop-nav a {
+  color: #46564b;
+}
+.mast .desktop-nav a:hover,
+.mast .desktop-nav a[aria-current] {
+  color: #14392e;
+}
+.mast .desktop-nav a::after {
+  inset-block-end: 0.45rem;
+  background: #315b46;
+  height: 2px;
+}
+.mast .nav-resume,
+.mast .command-trigger,
+.mast .mobile-nav summary {
+  border-radius: 3rem;
+}
+.mast .nav-resume {
+  border-color: var(--folio-green);
+  background: var(--folio-green);
+  color: #fff;
+  padding-inline: 0.9rem;
+  font-weight: 580;
+}
+.mast .nav-resume:hover,
+.mast .nav-resume:focus-visible {
+  background: #215441;
+  border-color: #215441;
+}
+.mast .command-trigger,
+.mast .mobile-nav summary {
+  color: var(--folio-green);
+  background: transparent;
+  border-color: #bac0b5;
+}
+.mast .command-trigger:hover,
+.mast .mobile-nav summary:hover {
+  background: #e9eee1;
+}
+.mast .key-symbol {
+  color: var(--folio-ink);
+}
+.mast .mobile-nav nav {
+  max-block-size: calc(100dvh - var(--nav-height) - 0.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--folio-paper);
+  border-color: #c4c6b8;
+}
+.mast .mobile-nav nav a,
+.mast .mobile-nav nav button {
+  color: var(--folio-ink);
+  border-color: #dbdcd1;
+}
+.mast .mobile-nav nav a[aria-current] {
+  color: var(--folio-green);
+  background: #e8efdf;
+}
+.mast :focus-visible,
+.mast .mobile-nav nav :focus-visible {
+  outline-color: #336d40;
+}
+#contact {
+  container: contact-area / inline-size;
+  color-scheme: dark;
+  color: var(--folio-paper);
+  background: #12392e;
+  padding-block: clamp(3.75rem, 8vw, 8rem) 1.7rem;
+  border-top: 1px solid #335347;
+}
+#contact .contact-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.7rem, 5vw, 5rem);
+}
+#contact .contact-grid > * {
+  min-width: 0;
+}
+#contact .contact-grid h2 {
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: var(--folio-lime);
+  font: italic 400 clamp(4.5rem, 9.5vw, 9.5rem)/0.99 var(--serif);
+  letter-spacing: -0.045em;
+}
+#contact .contact-prompt {
+  color: #e2e8dd;
+  font-size: 1.05rem;
+}
+#contact .contact-info {
+  width: min(100%, 33rem);
+}
+.contact-email {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.85rem;
+  width: 100%;
+}
+#contact .mail-link {
+  color: var(--folio-paper);
+  font-size: clamp(1.18rem, 2.05vw, 2.2rem);
+  text-decoration-color: #9eb29c;
+  text-underline-offset: 0.19em;
+}
+#contact .phone-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  font: 500 clamp(1.05rem, 1.4vw, 1.4rem)/1.35 var(--sans);
+  color: #edf2e4;
+  text-decoration: underline;
+  text-underline-offset: 0.26em;
+  text-decoration-color: #92ae9a;
+  white-space: normal;
+}
+#contact .contact-topics {
+  gap: 0.5rem 1.2rem;
+}
+#contact .contact-topics a,
+#contact .foot-brand .mark {
+  color: var(--folio-lime);
+}
+#contact .contact-topics a:hover,
+#contact .phone-link:hover {
+  color: white;
+}
+#contact .colophon,
+#contact .colophon nav {
+  flex-wrap: wrap;
+}
+#contact .foot-brand {
+  white-space: normal;
+}
+#contact .colophon {
+  border-color: #48665a;
+}
+#contact .foot-brand,
+#contact .colophon nav,
+#contact .colophon nav button,
+#contact .foot-brand .muted,
+#contact .copy-email {
+  color: #d6e2d5;
+}
+#contact :focus-visible {
+  outline-color: var(--folio-lime);
+}
+#palette,
+#terminal {
+  color-scheme: dark;
+  --text: #f3f5e9;
+  --muted: #becac1;
+  --line: #405b4d;
+  --accent: #dffa86;
+  --hot: #dffa86;
+  background: #172f25;
+  border-color: #647d67;
+  border-radius: 1rem;
+}
+#palette #palette-list li[aria-selected="true"],
+#palette #palette-list li[role="option"]:hover,
+#palette .x-button:hover,
+#terminal .x-button:hover {
+  background: #2d4d3a;
+  color: var(--text);
+}
+#palette #palette-list small,
+#palette .dialog-hints {
+  color: #c5d5c3;
+}
+#palette kbd {
+  background: #2d4d3a;
+  border-color: #708772;
+  color: var(--text);
+}
+#palette-input::placeholder {
+  color: var(--muted);
+}
+#palette-feedback:not(:empty) {
+  padding: 0.6rem 1.15rem 1rem;
+}
+#palette :focus-visible,
+#terminal :focus-visible {
+  outline-color: #dffa86;
+}
+@media (max-width: 46rem) {
+  #contact .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #contact .contact-info {
+    width: 100%;
+    justify-self: start;
+  }
+}
+@media (max-width: 25rem) {
+  .mast .brand {
+    gap: 0.34rem;
+    font-size: 1.03rem;
+  }
+  .mast .brand .mark {
+    width: 2rem;
+    height: 2rem;
+    padding: 0.35rem;
+  }
+  .mast .nav-resume {
+    padding-inline: 0.6rem;
+  }
+}
+
+/* A large reading font can leave less room than a typical phone. Search
+   stays in the navigation menu when its separate button would crowd the bar. */
+@container masthead (width < 23rem) {
+  .mast .mast-inner {
+    padding-inline: min(2.5cqw, 1rem);
+    gap: min(1.3cqw, 1rem);
+  }
+  .mast .header-tools {
+    gap: min(1.3cqw, 1rem);
+  }
+}
+@container masthead (width < 17rem) {
+  .mast .brand > span,
+  .mast .command-trigger,
+  .mast .nav-resume .icon {
+    display: none;
+  }
+  .mast .brand .mark {
+    width: clamp(36px, 12cqw, 2rem);
+    height: auto;
+  }
+  .mast .nav-resume {
+    padding-inline: 0.4rem;
+  }
+  .mast .mobile-nav nav {
+    width: min(13rem, calc(100cqw - 16px));
+    min-width: 0;
+    right: 8px;
+  }
+}
+
+@container contact-area (width < 18rem) {
+  #contact .contact-grid > div:first-child {
+    display: contents;
+  }
+  #contact .contact-grid h2 {
+    font-size: clamp(2rem, 24cqw, 4.5rem);
+  }
+  #contact .contact-info {
+    grid-row: 2;
+  }
+}

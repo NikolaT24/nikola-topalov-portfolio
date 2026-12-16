@@ -1,0 +1,67 @@
+:root {
+  --sans: system-ui, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --pt-muted: #595347;
+  --pt-accent: #573d61;
+  --pt-rule: #c9c0ad;
+  color-scheme: light;
+  color: #322f2c;
+  background: #fcf9f2;
+  font: normal 100%/1.55 var(--sans);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button,
+select {
+  font: inherit;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid #9a5d19;
+  outline-offset: 3px;
+}
+main {
+  width: min(100% - 2rem, 72rem);
+  margin: auto;
+}
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  padding-top: clamp(1.25rem, 4vw, 3rem);
+}
+.masthead h1 {
+  font: 600 1.4rem/1.2 var(--serif);
+}
+.masthead nav {
+  display: flex;
+  gap: 1rem;
+}
+.masthead a {
+  color: var(--pt-muted);
+  text-underline-offset: 0.2em;
+}
+.masthead a[aria-current] {
+  color: #322f2c;
+  font-weight: 650;
+}
+.decision-panel {
+  margin-top: 1rem;
+}

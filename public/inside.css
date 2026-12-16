@@ -1,0 +1,229 @@
+/* Interior pages use paper for context and dark surfaces for running experiments. */
+:is(.case-page, .engineering-page, .ds-page, .cv-sheet) {
+  --inside-ink: #182823;
+  --inside-green: #153e34;
+  --inside-stock: #faf8f3;
+  --inside-paper: #f4f1e8;
+  --inside-rule: #c5cbbe;
+  --inside-muted: #495c52;
+  --inside-lime: #dffa86;
+}
+
+.case-page,
+.engineering-page {
+  --line: #405349;
+  --muted: #becac1;
+  background: #182621;
+  color: #faf8f3;
+}
+
+.case-cap,
+.study-cap,
+.ds-page .ds-head {
+  color: var(--inside-ink);
+  background: var(--inside-stock);
+}
+.case-cap .case-head h1,
+.study-cap .engineering-head h1,
+.ds-page .ds-intro h1 {
+  color: var(--inside-ink);
+}
+.study-cap .engineering-head h1 em,
+.ds-page .ds-intro h1 em {
+  color: var(--inside-green);
+}
+.case-cap
+  :is(.case-bread, .case-blurb, .project-meta, .case-facts p, .case-type),
+.study-cap :is(.case-bread, .eyebrow, .lab-lede) {
+  color: var(--inside-muted);
+}
+:is(.case-cap, .study-cap, .ds-head) .case-bread a {
+  color: var(--inside-green);
+  text-decoration-color: #839a88;
+  text-underline-offset: 0.22em;
+}
+.case-cap .case-facts {
+  border-color: var(--inside-rule);
+}
+.case-cap .button,
+.cv-sheet .cv-download {
+  border-radius: 100vmax;
+  min-height: 2.85rem;
+  padding-inline: 1.15rem;
+}
+.case-cap .button.primary,
+.cv-sheet .cv-download {
+  background: var(--inside-green);
+  border-color: var(--inside-green);
+  color: #fff;
+}
+.case-cap .button.primary:hover,
+.cv-sheet .cv-download:hover {
+  background: #235544;
+  color: #fff;
+}
+.case-cap .button.secondary {
+  color: var(--inside-green);
+  border-color: #889b8b;
+}
+.case-cap .button.secondary:hover {
+  background: #e8ecdf;
+  border-color: var(--inside-green);
+}
+.case-cap .case-result {
+  --case-rule: #496458;
+  --case-secondary: #dbe5d8;
+  border-color: #183c31;
+  background: #153e34;
+  border-radius: 0.65rem;
+}
+.case-cap .case-result-link:is(:hover, :focus-visible) {
+  background: #235544;
+}
+.case-page .source-code {
+  color: #ecf1dc;
+}
+.case-page .evidence .text-link,
+.case-page .text-link,
+.case-followthrough a,
+.engineering-page .lab-editorial .text-link {
+  color: #d5efae;
+}
+
+:is(.case-page, .engineering-page, .ds-page) .chapter-nav {
+  background: var(--inside-paper);
+  color: var(--inside-muted);
+  border-color: var(--inside-rule);
+}
+:is(.case-page, .engineering-page, .ds-page)
+  .chapter-nav
+  a:is(:hover, [aria-current]) {
+  color: var(--inside-green);
+  text-decoration-thickness: 2px;
+}
+.study-cap .contract-note {
+  background: #e6ecda;
+  border-color: #b7c5a5;
+  border-left: 3px solid #728852;
+  border-radius: 0 0.55rem 0.55rem 0;
+  color: var(--inside-green);
+}
+.study-cap .contract-note :is(.code-file, p) {
+  color: #415641;
+}
+.engineering-page .instrument-bay {
+  --sheet: var(--inside-paper);
+  --sheet-ink: var(--inside-ink);
+  --sheet-muted: var(--inside-muted);
+  --rule: var(--inside-rule);
+}
+.instrument-bay .console-form > p {
+  color: var(--inside-muted);
+}
+.instrument-bay .lab-segment {
+  background: #e9ebdf;
+  border-color: var(--inside-rule);
+}
+.instrument-bay .lab-segment button {
+  color: var(--inside-green);
+}
+.instrument-bay .lab-segment button[aria-pressed="true"],
+.instrument-bay .paper-button {
+  color: white;
+  background: var(--inside-green);
+}
+.engineering-page .verification-panel {
+  background: #1b3028;
+  border-color: #455b4d;
+  border-top-color: var(--inside-lime);
+}
+.ds-page {
+  --ds-stroke: var(--inside-rule);
+  --ds-ink: var(--inside-ink);
+  --ds-muted: var(--inside-muted);
+  --ds-strong: var(--inside-green);
+  background: var(--inside-paper);
+}
+.ds-page .ds-lab#tree {
+  background: var(--inside-stock);
+}
+.ds-page .ds-player {
+  border-color: #99ac9e;
+  border-radius: 0.65rem;
+}
+.ds-page .ds-board {
+  background: #19392f;
+}
+.ds-page .ds-board-head {
+  border-color: #40614f;
+}
+.ds-page :is(.ds-board-head, .ds-visits) strong {
+  color: var(--inside-lime);
+}
+.ds-page .ds-foot {
+  background: #e8ecdf;
+}
+.ds-page .ds-check-evidence dt {
+  color: var(--inside-muted);
+}
+.ds-page .ds-check-evidence dl > div {
+  border-color: #acb7a5;
+}
+
+.cv-sheet {
+  background: var(--inside-stock);
+  color: var(--inside-ink);
+}
+.cv-sheet .cv-header {
+  border-top: 3px solid var(--inside-green);
+}
+.cv-sheet h1 {
+  font: 575 clamp(3rem, 7.1vw, 6.7rem)/0.97 var(--sans);
+  letter-spacing: -0.075em;
+  color: var(--inside-ink);
+}
+.cv-sheet h2,
+.cv-sheet .cv-role,
+.cv-sheet a,
+.cv-sheet .cv-skills dt,
+.cv-sheet .cv-languages dd {
+  color: var(--inside-green);
+}
+.cv-sheet .cv-rail {
+  background: #e9ecdf;
+  border-top: 3px solid #799574;
+}
+.cv-sheet :is(.cv-rail h2, .cv-entry) {
+  border-color: var(--inside-rule);
+}
+.cv-sheet :is(.cv-summary, .cv-meta) {
+  color: var(--inside-muted);
+}
+.cv-sheet a:hover {
+  color: #33704c;
+}
+:is(.case-cap, .study-cap, .instrument-bay, .chapter-nav, .ds-page, .cv-sheet)
+  :focus-visible {
+  outline-color: #336941;
+}
+:is(.case-cap .case-result, .instrument-bay .deep-scope, .ds-page .ds-board)
+  :focus-visible {
+  outline-color: var(--inside-lime);
+}
+
+/* Allow narrow translated text columns to shrink to the available space. */
+:is(.case-head, .case-story, .demo-layout, .lab-chapter, .instrument-layout)
+  > * {
+  min-width: 0;
+}
+:is(.case-page, .engineering-page) :is(h1, h2, h3, p, a, dt, dd) {
+  overflow-wrap: anywhere;
+}
+
+@media print {
+  .cv-sheet,
+  .cv-sheet .cv-rail {
+    background: white;
+    color: #182823;
+  }
+}

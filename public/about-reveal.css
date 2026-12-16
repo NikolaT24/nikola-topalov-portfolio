@@ -1,0 +1,367 @@
+.about-reveal {
+  --about-paper: #f7f3ff;
+  --about-accent: #d3baff;
+  --about-progress: 0%;
+  width: min(100%, clamp(19rem, 34vw, 31.5rem));
+  justify-self: center;
+  min-width: 0;
+  color: var(--about-paper);
+}
+.about-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color-scheme: dark;
+  background: #1c1827;
+  border: 1px solid #6c607d;
+  border-radius: 0.2rem;
+}
+.about-reveal .cover-portrait {
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  border: 0;
+  padding: 0;
+}
+.about-reveal .cover-photo-link {
+  position: relative;
+  display: block;
+  color: #fff;
+}
+.about-reveal .cover-photo-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  background: #252529;
+  filter: saturate(0.72) contrast(1.035);
+  border-radius: 0;
+}
+/* A few cells at the frame edge foreshadow the portrait's sampled pixels. */
+.about-reveal .cover-photo-link::after {
+  --edge-light: #ddc4f364;
+  --edge-low: #a38bba4d;
+  content: "";
+  position: absolute;
+  top: 31%;
+  right: 0;
+  width: 1em;
+  height: 1em;
+  font-size: clamp(3px, 0.32vw, 4.5px);
+  pointer-events: none;
+  background: var(--edge-low);
+  box-shadow:
+    -1em 2em var(--edge-low),
+    0 3em var(--edge-light),
+    -2em 5em var(--edge-low),
+    0 7em var(--edge-low),
+    -1em 7em var(--edge-light),
+    -3em 8em var(--edge-low),
+    -1em 9em var(--edge-low),
+    -5em 10em var(--edge-light),
+    -2em 11em var(--edge-light),
+    0 11em var(--edge-low),
+    -4em 12em var(--edge-low),
+    -7em 13em var(--edge-low),
+    -3em 13em var(--edge-light),
+    -1em 13em var(--edge-low),
+    -5em 14em var(--edge-low),
+    -1em 15em var(--edge-light),
+    0 15em var(--edge-low),
+    -3em 17em var(--edge-light),
+    -2em 18em var(--edge-low),
+    0 18em var(--edge-light),
+    -4em 20em var(--edge-low),
+    -1em 21em var(--edge-low),
+    0 23em var(--edge-low),
+    -1em 25em var(--edge-light),
+    0 28em var(--edge-low);
+}
+.about-reveal .cover-photo-expand {
+  position: absolute;
+  inset: auto 0.65rem 0.65rem auto;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #24202cde;
+  border: 1px solid #b4a9be;
+  border-radius: 50%;
+  pointer-events: none;
+  width: 2.45rem;
+  height: 2.45rem;
+  z-index: 1;
+}
+.about-reveal .cover-photo-expand svg {
+  display: block;
+  width: 1.04rem;
+  height: 1.04rem;
+}
+.about-reveal .cover-photo-link:hover .cover-photo-expand {
+  color: #1b1426;
+  background: #e3cdff;
+}
+.about-sheet > summary {
+  min-height: 3rem;
+  padding: 0.8rem 1rem;
+  font: 550 1rem/1.35 var(--sans);
+  color: var(--about-paper);
+  cursor: pointer;
+}
+.about-biography {
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  width: 100%;
+  padding: clamp(1.1rem, 3.4vw, 2.55rem);
+  background: #241e31;
+  color: var(--about-paper);
+}
+.about-biography h2 {
+  color: var(--about-paper);
+  font: 520 clamp(1.85rem, 3.4vw, 3.3rem)/1.02 var(--sans);
+  letter-spacing: -0.056em;
+  margin: 0 0 0.45rem;
+}
+.about-biography h2::before {
+  content: "";
+  display: block;
+  width: 2rem;
+  border-top: 3px solid var(--about-accent);
+  margin: 0 0 clamp(1rem, 2.3vw, 1.65rem);
+}
+.about-biography p {
+  margin: 0.55rem 0 0;
+  max-width: 36ch;
+  color: #e1dbe8;
+  font: 430 clamp(1rem, 1.05vw, 1.06rem)/1.48 var(--sans);
+  letter-spacing: -0.012em;
+}
+.about-experience {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.55rem;
+  color: var(--about-accent);
+  font: 590 0.95rem/1.35 var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+.about-reveal[data-enhanced] .about-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.about-reveal[data-enhanced] .about-stage::before {
+  content: "";
+  grid-area: 1/1;
+  width: 100%;
+  aspect-ratio: 4/5;
+  pointer-events: none;
+}
+.about-reveal[data-enhanced] .cover-portrait,
+.about-reveal[data-enhanced] .about-sheet {
+  grid-area: 1/1;
+  min-width: 0;
+  align-self: stretch;
+}
+.about-reveal[data-enhanced] .about-sheet > summary {
+  display: none;
+}
+.about-reveal[data-enhanced] .about-sheet {
+  align-content: center;
+  position: relative;
+  background: #241e31;
+}
+.about-reveal[data-enhanced] .about-biography {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.about-reveal[data-enhanced] .about-biography > * {
+  opacity: var(--line-in, 0);
+}
+.about-biography h2 {
+  --line-in: var(--about-title-in);
+}
+.about-biography p:first-of-type {
+  --line-in: var(--about-first-in);
+}
+.about-biography p:nth-of-type(2) {
+  --line-in: var(--about-second-in);
+}
+.about-biography .about-experience {
+  --line-in: var(--about-link-in);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .about-reveal[data-enhanced] .about-biography > * {
+    transform: translateY(calc((1 - var(--line-in, 1)) * 0.5rem));
+  }
+}
+.about-reveal[data-enhanced] .cover-portrait {
+  position: relative;
+  z-index: 1;
+  opacity: var(--about-photo-opacity, 1);
+}
+.about-reveal[data-enhanced] .cover-photo-link {
+  position: absolute;
+  inset: 0;
+}
+.about-reveal[data-enhanced] .cover-photo-link img {
+  object-fit: cover;
+  height: 100%;
+}
+.about-reveal .about-grains {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  filter: saturate(0.72) contrast(1.035);
+}
+.about-reveal .about-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(0.55rem, 1.2vw, 0.95rem);
+  padding-bottom: 0.45rem;
+}
+.about-reveal [hidden] {
+  display: none !important;
+}
+.about-track {
+  flex: 1 1 5rem;
+  min-width: 2.6rem;
+}
+#about-progress {
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--about-paper);
+}
+#about-progress::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--about-accent) var(--about-progress),
+    #6f657d var(--about-progress)
+  );
+}
+#about-progress::-moz-range-track {
+  height: 5px;
+  background: #6f657d;
+  border-radius: 5px;
+}
+#about-progress::-moz-range-progress {
+  height: 5px;
+  background: var(--about-accent);
+  border-radius: 5px;
+}
+#about-progress::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 30px;
+  height: 22px;
+  margin-top: -8.5px;
+  border: 1px solid #e8dfff;
+  border-radius: 6px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 37%,
+      #553d6b 37% 42%,
+      transparent 42% 56%,
+      #553d6b 56% 61%,
+      transparent 61%
+    ),
+    #dabfff;
+}
+#about-progress::-moz-range-thumb {
+  width: 28px;
+  height: 20px;
+  border: 1px solid #e8dfff;
+  border-radius: 6px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 37%,
+      #553d6b 37% 42%,
+      transparent 42% 56%,
+      #553d6b 56% 61%,
+      transparent 61%
+    ),
+    #dabfff;
+}
+#about-toggle {
+  flex: 0 0 auto;
+  display: inline-grid;
+  grid-template-columns: minmax(0, max-content) auto;
+  max-width: 100%;
+  gap: 0.48rem;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.1rem;
+  border: 0;
+  background: transparent;
+  color: var(--about-paper);
+  cursor: pointer;
+  font: 560 0.94rem/1.2 var(--sans);
+}
+/* Both labels reserve the same track so the slider stays under the finger. */
+#about-toggle > span {
+  grid-area: 1 / 1;
+  text-align: start;
+}
+#about-toggle > span[hidden] {
+  display: block !important;
+  visibility: hidden;
+}
+#about-toggle svg {
+  width: 0.92em;
+  height: 0.92em;
+  color: var(--about-accent);
+}
+#about-toggle[aria-expanded="true"] svg {
+  transform: rotate(45deg);
+}
+#about-toggle:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+.about-reveal :focus-visible {
+  outline: 2px solid #e1caff;
+  outline-offset: 3px;
+}
+.about-reveal .cover-photo-link:focus-visible {
+  outline-offset: -5px;
+}
+@media (max-width: 650px) {
+  .about-reveal {
+    width: min(100%, 27rem);
+  }
+}
+@media (forced-colors: active) {
+  #about-progress {
+    appearance: auto;
+  }
+  .about-stage {
+    border-color: CanvasText;
+  }
+}
+.about-reveal .cover-portrait[data-unavailable] {
+  pointer-events: none;
+}
+.about-reveal .cover-portrait[data-unavailable] .cover-photo-expand {
+  visibility: hidden;
+}
+.about-reveal[data-enhanced] .about-experience:is(:focus-visible, :hover) {
+  opacity: 1;
+}

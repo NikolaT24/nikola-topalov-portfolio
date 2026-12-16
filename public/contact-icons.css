@@ -1,0 +1,31 @@
+/* Each mark accompanies a readable contact link. Masks inherit its theme and hover color. */
+a[href^="https://github.com/"] {
+  --contact-mark: url("/media/icons/github.svg");
+}
+a[href^="https://www.linkedin.com/"] {
+  --contact-mark: url("/media/icons/linkedin.svg");
+}
+a[href^="mailto:"][href$="@gmail.com"] {
+  --contact-mark: url("/media/icons/gmail.svg");
+}
+
+@supports ((mask-image: none) or (-webkit-mask-image: none)) {
+  :where(.colophon, .cv-social, .contact-links, .intro)
+    a:is(
+      [href^="https://github.com/"],
+      [href^="https://www.linkedin.com/"]
+    )::before,
+  :where(.contact-email, .cv-contact, .links, .contact-links)
+    > a[href^="mailto:"][href$="@gmail.com"]::before {
+    content: "";
+    display: inline-block;
+    inline-size: min(1.05em, 1.3rem);
+    block-size: min(1.05em, 1.3rem);
+    flex: none;
+    margin-inline-end: 0.45em;
+    vertical-align: -0.13em;
+    background-color: currentColor;
+    -webkit-mask: var(--contact-mark) center / contain no-repeat;
+    mask: var(--contact-mark) center / contain no-repeat;
+  }
+}

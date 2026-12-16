@@ -1,0 +1,348 @@
+[
+  ["Notebook", "Записки", "Notizbuch"],
+  ["Skip to content", "Към основното съдържание", "Zum Inhalt springen"],
+  [
+    "Nikola Topalov, home",
+    "Никола Топалов, начална страница",
+    "Nikola Topalov, Startseite"
+  ],
+  ["Topalov.", "Топалов.", "Topalov."],
+  ["Topalov", "Топалов", "Topalov"],
+  ["Nikola Topalov", "Никола Топалов", "Nikola Topalov"],
+  ["Nikola", "Никола", "Nikola"],
+  ["Primary", "Основна навигация", "Hauptnavigation"],
+  ["Projects", "Проекти", "Projekte"],
+  ["All projects", "Всички проекти", "Alle Projekte"],
+  ["Next project", "Следващ проект", "Nächstes Projekt"],
+  ["Experience", "Опит", "Erfahrung"],
+  ["Engineering lab", "Инженерна лаборатория", "Entwicklungslabor"],
+  ["Technical map", "Карта на знанията", "Themenkarte"],
+  ["Mathematics", "Математика", "Mathematik"],
+  ["Contact", "Контакт", "Kontakt"],
+  ["Résumé", "Автобиография", "Lebenslauf"],
+  [
+    "Search projects and commands",
+    "Търсене на проекти и команди",
+    "Projekte und Befehle durchsuchen"
+  ],
+  [
+    "Open command palette",
+    "Отваряне на палитрата с команди",
+    "Befehlspalette öffnen"
+  ],
+  ["Command palette", "Палитра с команди", "Befehlspalette"],
+  ["Navigation menu", "Навигационно меню", "Navigationsmenü"],
+  ["Mobile", "Мобилна навигация", "Mobile Navigation"],
+  ["Ctrl K", "Ctrl K", "Strg K"],
+  [
+    "Hiring or planning an integration? I can walk you through the code behind any of these projects.",
+    "Търсите софтуерен инженер или планирате интеграция? С удоволствие ще ви покажа как работи кодът на всеки от тези проекти.",
+    "Sie suchen Verstärkung oder planen eine Integration? Ich zeige Ihnen gern, wie der Code hinter einem dieser Projekte funktioniert."
+  ],
+  ["Copy email", "Копиране на имейл адреса", "E-Mail-Adresse kopieren"],
+  ["Email copied", "Адресът е копиран", "Adresse kopiert"],
+  [
+    "Email address copied.",
+    "Имейл адресът е копиран.",
+    "E-Mail-Adresse kopiert."
+  ],
+  ["Email selected", "Адресът е маркиран", "Adresse markiert"],
+  [
+    "Email address selected for copying.",
+    "Имейл адресът е маркиран за копиране.",
+    "E-Mail-Adresse zum Kopieren markiert."
+  ],
+  ["Discuss a role", "За свободна позиция", "Über eine Stelle sprechen"],
+  ["Discuss a project", "За съвместен проект", "Ein Projekt besprechen"],
+  ["· Sofia, Bulgaria", "· София, България", "· Sofia, Bulgarien"],
+  ["Sofia, Bulgaria", "София, България", "Sofia, Bulgarien"],
+  [
+    "Professional links",
+    "Професионални профили и ресурси",
+    "Profile und weitere Links"
+  ],
+  ["Project files", "Файлове към проектите", "Projektdateien"],
+  ["View project files", "Преглед на файловете", "Projektdateien ansehen"],
+  ["Terminal", "Терминал", "Terminal"],
+  [
+    "Close command palette",
+    "Затваряне на палитрата с команди",
+    "Befehlspalette schließen"
+  ],
+  [
+    "Search pages, projects, and actions",
+    "Търсене на страници, проекти и действия",
+    "Seiten, Projekte und Aktionen durchsuchen"
+  ],
+  [
+    "Search pages, projects, actions…",
+    "Търсене на страници, проекти, действия…",
+    "Seiten, Projekte, Aktionen suchen …"
+  ],
+  ["Commands", "Команди", "Befehle"],
+  ["Navigate", "Навигация", "Navigation"],
+  ["Open", "Отваряне", "Öffnen"],
+  ["Close", "Затваряне", "Schließen"],
+  ["Portfolio terminal", "Терминал на портфолиото", "Portfolio-Terminal"],
+  ["Close terminal", "Затваряне на терминала", "Terminal schließen"],
+  ["Terminal output", "Изход от терминала", "Terminalausgabe"],
+  ["Terminal command", "Команда за терминала", "Terminalbefehl"],
+  ["Run", "Изпълнение", "Ausführen"],
+  [
+    "No matching commands.",
+    "Няма намерени команди.",
+    "Keine passenden Befehle gefunden."
+  ],
+  ["Overview", "Общ преглед", "Übersicht"],
+  [
+    "Paper Trail · RAG and vector search",
+    "Paper Trail · RAG и векторно търсене",
+    "Paper Trail · RAG und Vektorsuche"
+  ],
+  ["Selected work", "Избрани проекти", "Ausgewählte Projekte"],
+  [
+    "Invoice review · buyer and REST client",
+    "Проверка на фактура · купувач и REST клиент",
+    "Rechnungsprüfung · Einkauf und REST-Client"
+  ],
+  [
+    "Concurrency lab · model checker",
+    "Конкурентно програмиране · проверка на модели",
+    "Nebenläufigkeit · Model Checking"
+  ],
+  [
+    "Precision lab · exact orientation",
+    "Числена точност · точен тест за ориентация",
+    "Numerische Präzision · exakter Orientierungstest"
+  ],
+  [
+    "Data structures · linked list cycle detection · Floyd and Brent",
+    "Структури от данни · откриване на цикъл в свързан списък · Флойд и Брент",
+    "Datenstrukturen · Zykluserkennung in verketteten Listen · Floyd und Brent"
+  ],
+  [
+    "Data structures · persistent segment tree · versioned seats",
+    "Структури от данни · персистентно сегментно дърво · версии на резервациите",
+    "Datenstrukturen · persistenter Segmentbaum · versionierte Sitzplatzbelegung"
+  ],
+  [
+    "Data structures · reverse a linked list",
+    "Структури от данни · обръщане на свързан списък",
+    "Datenstrukturen · verkettete Liste umkehren"
+  ],
+  [
+    "Data structures · binary search trees",
+    "Структури от данни · двоични дървета за търсене",
+    "Datenstrukturen · binäre Suchbäume"
+  ],
+  ["Math lab", "Математическа лаборатория", "Mathematiklabor"],
+  [
+    "Technical knowledge graph",
+    "Граф на техническите знания",
+    "Wissensgraph zur Softwareentwicklung"
+  ],
+  [
+    "UI / Frameworks · Java Swing",
+    "Потребителски интерфейси и работни рамки · Java Swing",
+    "Benutzeroberflächen und Frameworks · Java Swing"
+  ],
+  ["Spoken languages", "Езици", "Sprachkenntnisse"],
+  ["Profile and experience", "Профил и опит", "Profil und Erfahrung"],
+  ["Contact Nikola", "Свържете се с Никола", "Kontakt zu Nikola"],
+  ["View résumé", "Преглед на автобиографията", "Lebenslauf ansehen"],
+  [
+    "Download résumé",
+    "Изтегляне на автобиографията",
+    "Lebenslauf herunterladen"
+  ],
+  ["Open terminal", "Отваряне на терминала", "Terminal öffnen"],
+  ["Email Nikola", "Имейл до Никола", "E-Mail an Nikola"],
+  ["Engineering", "Софтуерно инженерство", "Softwareentwicklung"],
+  ["Profile", "Профил", "Profil"],
+  ["Action", "Действие", "Aktion"],
+  ["Project", "Проект", "Projekt"],
+  ["Data structures", "Структури от данни", "Datenstrukturen"],
+  ["English", "Английски", "Englisch"],
+  ["German", "Немски", "Deutsch"],
+  ["French", "Френски", "Französisch"],
+  ["Russian", "Руски", "Russisch"],
+  ["Spanish", "Испански", "Spanisch"],
+  ["Bulgarian", "Български", "Bulgarisch"],
+  ["Native", "Роден език", "Muttersprache"],
+  [
+    "Portfolio shell · Type help to list commands.",
+    "Терминал на портфолиото · Въведете help за списъка с команди.",
+    "Portfolio-Shell · Mit help sehen Sie alle Befehle."
+  ],
+  [
+    "Try: intersect 1 1 -3 1 -1 -1   or   api PO-1042",
+    "Опитайте intersect 1 1 -3 1 -1 -1 или api PO-1042",
+    "Probieren Sie intersect 1 1 -3 1 -1 -1 oder api PO-1042"
+  ],
+  [
+    "whoami · ls · open <project|github|linkedin> · intersect a b c d e f · orient ax ay bx by cx cy · race 2|3|4 · structures cycle|versions|list|tree · api <order-id> · contact · resume · date · pwd · clear",
+    "whoami · ls · open <проект|github|linkedin> · intersect a b c d e f · orient ax ay bx by cx cy · race 2|3|4 · structures cycle|versions|list|tree · api <номер-на-поръчка> · contact · resume · date · pwd · clear",
+    "whoami · ls · open <Projekt|github|linkedin> · intersect a b c d e f · orient ax ay bx by cx cy · race 2|3|4 · structures cycle|versions|list|tree · api <Bestellnummer> · contact · resume · date · pwd · clear"
+  ],
+  [
+    "Nikola Topalov. Software engineering student at Sofia University. I build REST APIs and client tools, and have experience with SAP Business Network support workflows.",
+    "Никола Топалов. Студент по софтуерно инженерство в Софийския университет. Разработвам REST API и клиентски приложения и имам опит с процесите по поддръжка на SAP Business Network.",
+    "Nikola Topalov. Ich studiere Software Engineering an der Universität Sofia. Ich entwickle REST-APIs und Client-Anwendungen und habe Erfahrung mit den Supportabläufen von SAP Business Network."
+  ],
+  [
+    "Use ls to see the project names.",
+    "Въведете ls, за да видите имената на проектите.",
+    "Mit ls sehen Sie die Projektnamen."
+  ],
+  [
+    "Usage: intersect a b c d e f  (ax + by + c = 0 and dx + ey + f = 0)",
+    "Синтаксис: intersect a b c d e f  (ax + by + c = 0 и dx + ey + f = 0)",
+    "Syntax: intersect a b c d e f  (ax + by + c = 0 und dx + ey + f = 0)"
+  ],
+  [
+    "Usage: structures cycle|versions|list|tree",
+    "Синтаксис: structures cycle|versions|list|tree",
+    "Syntax: structures cycle|versions|list|tree"
+  ],
+  ["Usage: race 2|3|4", "Синтаксис: race 2|3|4", "Syntax: race 2|3|4"],
+  [
+    "The schedule check could not finish.",
+    "Проверката на възможните наредби на операциите не завърши.",
+    "Die Prüfung der möglichen Ausführungsreihenfolgen konnte nicht abgeschlossen werden."
+  ],
+  [
+    "Usage: orient ax ay bx by cx cy",
+    "Синтаксис: orient ax ay bx by cx cy",
+    "Syntax: orient ax ay bx by cx cy"
+  ],
+  [
+    "Enter six integers between −10⁹ and 10⁹.",
+    "Въведете шест цели числа между −10⁹ и 10⁹.",
+    "Geben Sie sechs ganze Zahlen zwischen −10⁹ und 10⁹ ein."
+  ],
+  ["Usage: api PO-1042", "Синтаксис: api PO-1042", "Syntax: api PO-1042"],
+  [
+    "The order service could not be reached.",
+    "Услугата за поръчки е недостъпна.",
+    "Der Bestelldienst ist nicht erreichbar."
+  ],
+  [
+    "Unknown command. Type help to see available commands.",
+    "Непозната команда. Въведете help, за да видите наличните команди.",
+    "Unbekannter Befehl. Mit help sehen Sie die verfügbaren Befehle."
+  ],
+  ["parallel", "Успоредни прави", "Parallele Geraden"],
+  ["coincident", "Съвпадащи прави", "Identische Geraden"],
+  [
+    "A line needs finite coefficients and a nonzero normal.",
+    "Коефициентите на правата трябва да са крайни числа, а нормалният вектор — ненулев.",
+    "Eine Gerade benötigt endliche Koeffizienten und einen Normalenvektor ungleich null."
+  ],
+  [
+    "The lines intersect, but a coordinate is outside the nonzero finite range of binary64.",
+    "Правите се пресичат, но една от координатите не може да се представи като крайна ненулева стойност във формат binary64.",
+    "Die Geraden schneiden sich, doch eine Koordinate liegt außerhalb des darstellbaren Bereichs für endliche, von null verschiedene binary64-Werte."
+  ],
+  [
+    "Page not found — Nikola Topalov",
+    "Страницата не е намерена — Никола Топалов",
+    "Seite nicht gefunden — Nikola Topalov"
+  ],
+  [
+    "Return to Nikola Topalov’s project index.",
+    "Към проектите на Никола Топалов.",
+    "Zur Projektübersicht von Nikola Topalov."
+  ],
+  ["Page not found.", "Страницата не е намерена.", "Seite nicht gefunden."],
+  [
+    "The address does not match a page in the portfolio.",
+    "В портфолиото няма страница с този адрес.",
+    "Unter dieser Adresse gibt es keine Seite im Portfolio."
+  ],
+  ["Explore projects", "Разгледайте проектите", "Projekte ansehen"],
+  [
+    "Nikola Topalov, software engineering student building APIs and client tools",
+    "Никола Топалов, студент по софтуерно инженерство и разработчик на API и клиентски приложения",
+    "Nikola Topalov, Student der Softwaretechnik und Entwickler von APIs und Client-Anwendungen"
+  ],
+  ["Client applications", "Клиентски приложения", "Client-Anwendungen"],
+  [
+    "C++ concurrency",
+    "Конкурентно програмиране на C++",
+    "Nebenläufigkeit in C++"
+  ],
+  [
+    "Data structures and algorithms",
+    "Структури от данни и алгоритми",
+    "Datenstrukturen und Algorithmen"
+  ],
+  [
+    "Computational geometry",
+    "Изчислителна геометрия",
+    "Algorithmische Geometrie"
+  ],
+  [
+    {
+      "pattern": "^Intersection = \\(([^ ]+), ([^)]+)\\)$"
+    },
+    "Пресечна точка = ($1; $2)",
+    "Schnittpunkt = ($1; $2)"
+  ],
+  [
+    {
+      "pattern": "^(\\d+) legal schedules · split violations (\\d+) · compare-exchange violations (\\d+)$"
+    },
+    "Допустими наредби: $1 · Нарушения при отделна проверка и запис: $2 · Нарушения при атомарна операция compare-exchange: $3",
+    "Zulässige Reihenfolgen: $1 · Verletzungen bei getrennter Prüfung und Zuweisung: $2 · Verletzungen bei atomarem Compare-and-Exchange: $3"
+  ],
+  [
+    {
+      "pattern": "^Left turn · raw binary64 (\\S+) · exact path$"
+    },
+    "Ляв завой · детерминанта в binary64: $1 · точно изчисление",
+    "Linksdrehung · Determinante in binary64: $1 · exakte Berechnung"
+  ],
+  [
+    {
+      "pattern": "^Left turn · raw binary64 (\\S+) · filtered path$"
+    },
+    "Ляв завой · детерминанта в binary64: $1 · изчисление с филтър",
+    "Linksdrehung · Determinante in binary64: $1 · gefilterte Berechnung"
+  ],
+  [
+    {
+      "pattern": "^Right turn · raw binary64 (\\S+) · exact path$"
+    },
+    "Десен завой · детерминанта в binary64: $1 · точно изчисление",
+    "Rechtsdrehung · Determinante in binary64: $1 · exakte Berechnung"
+  ],
+  [
+    {
+      "pattern": "^Right turn · raw binary64 (\\S+) · filtered path$"
+    },
+    "Десен завой · детерминанта в binary64: $1 · изчисление с филтър",
+    "Rechtsdrehung · Determinante in binary64: $1 · gefilterte Berechnung"
+  ],
+  [
+    {
+      "pattern": "^Collinear · raw binary64 (\\S+) · exact path$"
+    },
+    "Точките са колинеарни · детерминанта в binary64: $1 · точно изчисление",
+    "Punkte kollinear · Determinante in binary64: $1 · exakte Berechnung"
+  ],
+  [
+    {
+      "pattern": "^Collinear · raw binary64 (\\S+) · filtered path$"
+    },
+    "Точките са колинеарни · детерминанта в binary64: $1 · изчисление с филтър",
+    "Punkte kollinear · Determinante in binary64: $1 · gefilterte Berechnung"
+  ],
+  ["The lost reply · API retries and idempotency", "Изгубеният отговор · повторни заявки и идемпотентност", "Die verlorene Antwort · Wiederholungen und Idempotenz bei APIs"],
+  ["Test two e-invoicing rules", "Проверете две правила за електронни фактури", "Zwei Regeln für E-Rechnungen testen"],
+  ["Information retrieval", "Извличане на информация", "Informationsabruf"],
+  ["Electronic invoicing", "Електронно фактуриране", "Elektronische Rechnungsstellung"],
+  ["Peppol · E-invoicing rules and Python tests", "Peppol · Правила за електронни фактури и тестове на Python", "Peppol · Regeln für E-Rechnungen und Python-Tests"],
+  ["LLM tool calling · Check citations", "Инструменти на езиков модел · Проверка на цитати", "LLM-Toolaufrufe · Zitate prüfen"],
+  ["Paper Trail · Compare English and German queries", "", "Paper Trail · Englische und deutsche Suchanfragen vergleichen"],
+  ["Paper Trail · Anatomy of a decision", "", "Paper Trail · Anatomie einer Entscheidung"]
+]

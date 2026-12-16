@@ -1,0 +1,539 @@
+/* A heap address keeps its position while either detector walks the links. */
+#cycle {
+  --cy-ink: #153a30;
+  --cy-board: #14392f;
+  --cy-lime: #ddfa86;
+  --cy-rule: #c1cbbd;
+  background: #f7f6ef;
+  color: #172d25;
+  border-block-end: 1px solid var(--cy-rule);
+  padding-block: clamp(2.8rem, 6vw, 6rem);
+}
+#cycle .cy-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.77fr);
+  align-items: end;
+  gap: clamp(1.2rem, 5vw, 5rem);
+  margin-bottom: clamp(1.8rem, 4vw, 3.5rem);
+}
+#cycle .cy-kicker {
+  margin: 0 0 0.65rem;
+  color: #3e594b;
+  font: 500 0.875rem/1.45 var(--mono);
+}
+#cycle h2 {
+  margin: 0;
+  font: 560 clamp(2.85rem, 5.2vw, 5.6rem)/0.99 var(--sans);
+  letter-spacing: -0.075em;
+}
+#cycle h2 em {
+  color: var(--cy-ink);
+  font: italic 400 1.12em/0.87 var(--serif);
+  letter-spacing: -0.045em;
+}
+#cycle .cy-heading > p,
+#cycle .cy-predict label,
+#cycle .cy-results p {
+  margin: 0;
+  color: #45574b;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+#cycle .cy-heading > p {
+  max-width: 46ch;
+}
+#cycle .cy-layout {
+  display: grid;
+  grid-template-columns: minmax(13rem, 0.42fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4.7rem);
+  align-items: start;
+}
+#cycle .cy-controls {
+  min-width: 0;
+}
+#cycle .cy-fields {
+  margin: 0;
+  padding: 0 0 1.2rem;
+  border: 0;
+  min-width: 0;
+}
+#cycle :is(legend, .cy-predict h3, .cy-top h3, .cy-stat-panel h4) {
+  font: 610 1.04rem/1.35 var(--sans);
+  letter-spacing: -0.025em;
+  margin: 0;
+  padding: 0;
+}
+#cycle .cy-setting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+  gap: 0.55rem;
+  align-items: center;
+  margin-top: 0.6rem;
+}
+#cycle .cy-setting label,
+#cycle .cy-source,
+#cycle summary {
+  font-size: 0.94rem;
+  font-weight: 550;
+}
+#cycle select {
+  font: inherit;
+  font-size: 1rem;
+  min-height: 2.6rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.3rem;
+  border: 1px solid #879a88;
+  background: #fafaf4;
+  color: #173a2e;
+}
+#cycle .cy-predict {
+  border-block: 1px solid var(--cy-rule);
+  padding: 1rem 0;
+}
+#cycle .cy-predict label {
+  display: block;
+  margin: 0.45rem 0 0.8rem;
+}
+#cycle button {
+  min-height: 2.65rem;
+  font: 570 0.91rem/1.25 var(--sans);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+#cycle #cy-check {
+  display: block;
+  background: var(--cy-ink);
+  color: white;
+  padding: 0.52rem 0.88rem;
+  border-radius: 0.35rem;
+  margin-top: 0.55rem;
+}
+#cycle #cy-check:enabled:hover {
+  background: #29503d;
+}
+#cycle #cy-check:disabled {
+  background: #dbe0d4;
+  color: #4e594d;
+  cursor: default;
+}
+#cycle #cy-feedback {
+  margin: 0.65rem 0 0;
+  color: var(--cy-ink);
+  line-height: 1.45;
+}
+#cycle #cy-feedback:empty {
+  display: none;
+}
+#cycle .cy-results {
+  padding-block: 0.9rem;
+}
+#cycle .cy-results summary {
+  cursor: pointer;
+}
+#cycle .cy-results p {
+  margin: 0.6rem 0 0;
+}
+#cycle .cy-source {
+  display: inline-block;
+  color: #21503d;
+  text-underline-offset: 0.2em;
+}
+#cycle .cy-instrument {
+  min-width: 0;
+  border: 1px solid #1d4739;
+  border-radius: 0.6rem;
+  background: var(--cy-board);
+  color: #f8faef;
+  container-type: inline-size;
+}
+#cycle .cy-top,
+#cycle .cy-timeline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem 0.85rem;
+  padding: 0.85rem clamp(0.8rem, 2vw, 1.55rem);
+}
+#cycle .cy-top {
+  border-bottom: 1px solid #50715e;
+}
+#cycle .cy-top h3 {
+  font-size: 1.12rem;
+}
+#cycle .cy-tabs {
+  display: flex;
+  border: 1px solid #647c6b;
+  border-radius: 3rem;
+  padding: 0.15rem;
+}
+#cycle .cy-tabs button {
+  min-height: 2.1rem;
+  padding: 0.3rem 0.78rem;
+  border-radius: 3rem;
+  color: #f7faec;
+  background: transparent;
+}
+#cycle .cy-tabs button[aria-pressed="true"] {
+  background: var(--cy-lime);
+  color: #172d20;
+}
+#cycle .cy-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
+  align-items: center;
+}
+#cycle .cy-map-area {
+  min-width: 0;
+}
+#cycle [data-cy-map] {
+  margin: auto;
+  max-width: 31rem;
+}
+#cycle [data-cy-map] svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+#cycle .cy-edge {
+  stroke-width: 1.7;
+  fill: none;
+}
+#cycle .cy-edge-base {
+  stroke: #85a18f;
+}
+#cycle .cy-edge-tail {
+  stroke: #c5d5bd;
+  stroke-dasharray: 4 3;
+}
+#cycle .cy-edge-hot {
+  stroke: var(--cy-lime);
+  stroke-width: 3;
+}
+#cycle .cy-arrow-base {
+  fill: #85a18f;
+}
+#cycle .cy-arrow-tail {
+  fill: #c5d5bd;
+}
+#cycle .cy-arrow-hot {
+  fill: var(--cy-lime);
+}
+#cycle .cy-disc {
+  fill: #244b3e;
+  stroke: #8ba393;
+  stroke-width: 1.2;
+}
+#cycle .cy-ring {
+  fill: none;
+  stroke: #fcf9eb;
+  stroke-width: 2.25;
+}
+#cycle .cy-cell text,
+#cycle .cy-null {
+  text-anchor: middle;
+  font-family: var(--mono);
+}
+#cycle .cy-address {
+  color: #fffafa;
+  text-align: center;
+  font-size: 17px;
+  line-height: 20px;
+}
+#cycle .cy-address math {
+  font-size: 1em;
+}
+#cycle .cy-payload {
+  font-size: 10px;
+  fill: #e0e9d8;
+}
+#cycle .cy-second .cy-disc {
+  fill: var(--cy-lime);
+  stroke: var(--cy-lime);
+}
+#cycle .cy-second .cy-address {
+  color: #163329;
+}
+#cycle .cy-second text {
+  fill: #163329;
+}
+#cycle .cy-null {
+  font-size: 16px;
+  fill: #e3e9dc;
+}
+#cycle .cy-caption {
+  margin: 0 1rem 1rem;
+  text-align: center;
+  color: #d5dfd1;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+#cycle .cy-caption > span {
+  display: block;
+  color: #f3f6e8;
+  font: 500 0.84rem/1.5 var(--mono);
+}
+#cycle .cy-stat-panel {
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.05rem clamp(0.9rem, 2vw, 1.6rem) 1.05rem 0;
+}
+#cycle .cy-stat-panel h4 {
+  color: #f7faee;
+}
+#cycle .cy-meter-row {
+  margin-top: 0.85rem;
+}
+#cycle .cy-meter-row > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+#cycle .cy-meter-row span {
+  flex: 1;
+  font-size: 0.93rem;
+}
+#cycle .cy-meter-row strong {
+  font: 500 1.3rem/1 var(--mono);
+  color: var(--cy-lime);
+}
+#cycle .cy-meter-row small,
+#cycle .cy-cost-note {
+  font-size: 0.84rem;
+  color: #d5dfd1;
+}
+#cycle progress {
+  display: block;
+  appearance: none;
+  border: 0;
+  width: 100%;
+  height: 0.28rem;
+  border-radius: 0;
+  background: #456852;
+  margin-top: 0.38rem;
+}
+#cycle progress::-webkit-progress-bar {
+  background: #456852;
+}
+#cycle progress::-webkit-progress-value {
+  background: var(--cy-lime);
+}
+#cycle progress::-moz-progress-bar {
+  background: var(--cy-lime);
+}
+#cycle .cy-cost-note {
+  line-height: 1.5;
+  margin: 0.75rem 0 1rem;
+}
+#cycle .cy-cost-note code {
+  font: inherit;
+  font-family: var(--mono);
+}
+#cycle .cy-focus {
+  border-top: 1px solid #56715f;
+  padding-top: 0.82rem;
+}
+#cycle .cy-registers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.7rem;
+}
+#cycle .cy-registers > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  color: #f1f5e9;
+  font-size: 0.84rem;
+}
+#cycle .cy-registers b {
+  font: inherit;
+  font-family: var(--mono);
+}
+#cycle .cy-registers i {
+  width: 0.68rem;
+  height: 0.68rem;
+  border-radius: 50%;
+}
+#cycle .cy-key-ring {
+  border: 2px solid #f8f6e9;
+}
+#cycle .cy-key-fill {
+  background: var(--cy-lime);
+}
+#cycle [data-cy-action] {
+  font-size: 0.91rem;
+  line-height: 1.45;
+  color: #f4f7ed;
+  margin: 0.5rem 0 0;
+  min-height: 3em;
+}
+#cycle [data-cy-rule] {
+  margin: 0.55rem 0 0;
+  color: #d5dfd1;
+  font-size: 0.84rem;
+  line-height: 1.47;
+}
+#cycle .cy-timeline {
+  border-top: 1px solid #50715e;
+}
+#cycle .cy-scrub {
+  display: flex;
+  flex: 1 1 11rem;
+  align-items: center;
+  gap: 0.65rem;
+}
+#cycle .cy-scrub label {
+  white-space: nowrap;
+  font-size: 0.85rem;
+  color: #e4ebdf;
+}
+#cycle .cy-scrub b {
+  font: 500 0.82rem/1.2 var(--mono);
+}
+#cycle input[type="range"] {
+  flex: 1;
+  width: 100%;
+  min-width: 2.5rem;
+  accent-color: var(--cy-lime);
+  cursor: pointer;
+}
+#cycle .cy-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+#cycle .cy-steps button {
+  min-height: 2.3rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.28rem;
+  color: #f9fbef;
+  border: 1px solid #8da78f;
+  background: transparent;
+}
+#cycle .cy-steps button:enabled:hover {
+  background: #335846;
+}
+#cycle .cy-steps button:disabled {
+  color: #b9cbb9;
+  border-color: #647f69;
+  cursor: default;
+}
+#cycle .cy-instrument :focus-visible {
+  outline: 3px solid var(--cy-lime);
+  outline-offset: 3px;
+}
+@media (max-width: 61rem) {
+  #cycle .cy-layout {
+    grid-template-columns: minmax(12rem, 0.5fr) minmax(0, 1fr);
+    gap: 1.4rem;
+  }
+}
+@media (max-width: 48rem) {
+  #cycle .cy-heading,
+  #cycle .cy-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #cycle .cy-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem 1.5rem;
+    align-items: start;
+  }
+  #cycle .cy-predict {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    border: 0;
+    padding: 0;
+  }
+  #cycle .cy-fields,
+  #cycle .cy-results {
+    padding: 0;
+  }
+}
+@media (max-width: 32rem) {
+  #cycle .cy-controls {
+    display: block;
+  }
+  #cycle .cy-predict {
+    margin-block: 0.9rem;
+    padding-block: 0.8rem;
+    border-block: 1px solid var(--cy-rule);
+  }
+  #cycle .cy-source {
+    margin-top: 0.7rem;
+  }
+}
+@container (max-width: 29rem) {
+  #cycle .cy-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #cycle [data-cy-map] {
+    max-width: 24rem;
+  }
+  #cycle .cy-stat-panel {
+    border-top: 1px solid #50715e;
+    padding: 0.9rem;
+  }
+  #cycle .cy-stat-panel h4 {
+    font-size: 1rem;
+  }
+  #cycle .cy-meter-row {
+    margin-top: 0.55rem;
+  }
+  #cycle .cy-cost-note {
+    margin-bottom: 0.65rem;
+  }
+  #cycle [data-cy-action] {
+    min-height: 1.5em;
+  }
+}
+@media (scripting: none) {
+  #cycle .js-only {
+    display: none;
+  }
+}
+
+/* Both faces of a mathematical select use the same pre-rendered TeX label. */
+:is(#cycle, #versions) select.cy-math-picker,
+:is(#cycle, #versions) .cy-math-picker::picker(select) {
+  appearance: base-select;
+}
+:is(#cycle, #versions) select.cy-math-picker {
+  align-items: center;
+  font-family: var(--sans);
+}
+:is(#cycle, #versions) .cy-math-picker::picker(select) {
+  max-block-size: min(22rem, 55dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #879a88;
+  border-radius: 0.45rem;
+  padding: 0.2rem;
+  background: #fafaf4;
+  color: #173a2e;
+  box-shadow: 0 0.45rem 1.25rem #173a2e25;
+}
+:is(#cycle, #versions) .cy-math-picker option {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.2rem;
+  align-items: center;
+}
+:is(#cycle, #versions) .cy-math-picker option:checked {
+  background: #e4ecd5;
+}
+:is(#cycle, #versions) .cy-math-picker option:is(:focus, :hover) {
+  background: #204535;
+  color: #fff;
+}
+:is(#cycle, #versions) .cy-math-picker .tex-inline math {
+  font-size: 1.24em;
+}
+:is(#cycle, #versions) .cy-math-picker .cy-selected {
+  all: unset;
+}

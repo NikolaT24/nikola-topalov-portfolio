@@ -1,0 +1,380 @@
+.retry-study {
+  --retry-dark: #211d30;
+  --retry-rule: #c8c0ce;
+  --retry-ink: #271f32;
+  --retry-muted: #5e5268;
+  --retry-violet: #543c97;
+  --retry-apricot: #ffcd83;
+  max-width: 77rem;
+}
+.retry-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1fr);
+  column-gap: clamp(2rem, 6vw, 8rem);
+  align-items: end;
+  margin-bottom: clamp(1.25rem, 2.8vw, 2.5rem);
+}
+.retry-kicker {
+  grid-column: 1 / -1;
+  color: #d7c8f2;
+  font: 500 0.78rem/1.5 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.retry-intro h2 {
+  margin: 0.35rem 0 0;
+  color: #fbf8ff;
+}
+.retry-intro p:last-child {
+  max-width: 58ch;
+  font: 420 clamp(1rem, 1.24vw, 1.17rem)/1.52 var(--sans);
+  color: #ded8e8;
+}
+.retry-desk {
+  color-scheme: light;
+  overflow: hidden;
+  border: 1px solid #777083;
+  border-radius: 0.6rem;
+  background: #f9f7f5;
+  color: var(--retry-ink);
+}
+.retry-desk :focus-visible {
+  outline: 3px solid var(--retry-violet);
+  outline-offset: 3px;
+}
+.retry-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem clamp(0.9rem, 2.6vw, 2.3rem);
+  align-items: end;
+  padding: clamp(1.1rem, 2.4vw, 2rem);
+  color: #f7f4fd;
+  background: var(--retry-dark);
+}
+.retry-controls label {
+  display: grid;
+  gap: 0.35rem;
+  color: #dad3e8;
+  font-size: 0.87rem;
+  font-weight: 500;
+}
+.retry-controls select {
+  max-width: 100%;
+  min-height: 2.65rem;
+  padding: 0.4rem 1.5rem 0.4rem 0.75rem;
+  border: 1px solid #8a7f9e;
+  border-radius: 0.25rem;
+  color: #faf8fe;
+  color-scheme: dark;
+  background: #302939;
+  font: 500 0.95rem/1.4 var(--sans);
+}
+.retry-controls .retry-run {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.65rem;
+  margin-left: auto;
+  padding: 0.5rem 1.2rem;
+  border-radius: 0.25rem;
+  background: var(--retry-apricot);
+  color: #2a1e13;
+  font: 650 0.96rem/1.4 var(--sans);
+}
+.retry-controls :focus-visible {
+  outline-color: #ffdcaa;
+}
+.retry-controls .retry-run:enabled:hover {
+  background: #ffddb1;
+}
+.retry-trace {
+  padding: clamp(1.1rem, 2.4vw, 2rem);
+}
+.retry-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.retry-steps li {
+  position: relative;
+  min-width: 0;
+}
+.retry-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 0.91rem;
+  left: 50%;
+  right: -50%;
+  height: 2px;
+  pointer-events: none;
+  background: var(--retry-rule);
+}
+.retry-steps li:has([data-past])::after {
+  background: #716078;
+}
+.retry-steps button {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.44rem 0.04rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--retry-muted);
+  font: 500 clamp(0.74rem, 1.2vw, 0.88rem)/1.25 var(--sans);
+  overflow-wrap: anywhere;
+}
+.retry-steps button:hover,
+.retry-steps button[aria-current] {
+  color: var(--retry-violet);
+}
+.retry-steps button[aria-current] {
+  font-weight: 750;
+}
+.retry-tick {
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  border: 2px solid #908197;
+  background: #f9f7f5;
+}
+[data-past] .retry-tick {
+  border-color: #6a5b74;
+  background: #6a5b74;
+}
+[aria-current] .retry-tick {
+  border: 4px solid var(--retry-violet);
+  box-shadow: 0 0 0 2px #f9f7f5;
+}
+.retry-caption {
+  margin: clamp(0.7rem, 1.6vw, 1.2rem) auto clamp(1rem, 2vw, 1.7rem);
+  text-align: center;
+  color: var(--retry-muted);
+  max-width: 78ch;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+.retry-lanes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.8rem, 2vw, 1.6rem);
+}
+.retry-lane {
+  --lane-color: #98613e;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1rem, 2vw, 1.7rem);
+  border: 1px solid #d3c6b7;
+  border-top: 4px solid var(--lane-color);
+  background: #f5efe7;
+  min-width: 0;
+}
+.retry-lane[data-retry-lane="keyed"] {
+  --lane-color: var(--retry-violet);
+  background: #efebf5;
+  border-color: #ccc2d7;
+  border-top-color: var(--lane-color);
+}
+.retry-lane-head h3 {
+  color: var(--retry-ink);
+  font: 590 clamp(1.35rem, 2.3vw, 2.1rem)/1.1 var(--sans);
+  letter-spacing: -0.045em;
+}
+.retry-lane-head p,
+.retry-lane code,
+.retry-receipt dt,
+.retry-ledger li,
+.retry-empty {
+  font: 400 clamp(0.75rem, 1.1vw, 0.86rem)/1.45 var(--mono);
+}
+.retry-lane-head p {
+  margin-top: 0.35rem;
+  color: var(--retry-muted);
+}
+.retry-lane code {
+  white-space: nowrap;
+}
+.retry-receipt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 0.7rem;
+  padding: 0.8rem 0;
+  margin-top: 0.6rem;
+  border-block: 1px solid #baafbb;
+}
+.retry-receipt dt,
+.retry-empty {
+  color: var(--retry-muted);
+}
+.retry-receipt dd {
+  font: 600 0.95rem/1.4 var(--sans);
+}
+.retry-receipt code {
+  font-size: 0.85em;
+}
+.retry-ledger {
+  margin-top: 0.8rem;
+}
+.retry-count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  color: var(--retry-ink);
+  font: 500 0.92rem/1.4 var(--sans);
+}
+.retry-count [data-retry-count] {
+  font: 470 clamp(2.4rem, 4vw, 3.8rem)/1 var(--sans);
+  letter-spacing: -0.08em;
+  font-variant-numeric: tabular-nums;
+}
+.retry-ledger ul {
+  padding: 0;
+  margin: 0.7rem 0 0;
+  list-style: none;
+}
+.retry-ledger li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.32rem;
+  border-top: 1px dashed #b6a9b5;
+}
+.retry-ledger li + li {
+  margin-top: 0.35rem;
+}
+.retry-empty {
+  padding-top: 0.55rem;
+}
+.retry-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+  padding: 0.55rem clamp(1.1rem, 2.4vw, 2rem);
+  border-top: 1px solid var(--retry-rule);
+  background: #efebed;
+}
+.retry-tools,
+.retry-foot a,
+.retry-tools button {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.retry-tools {
+  column-gap: 1.35rem;
+}
+.retry-foot a,
+.retry-tools button {
+  min-height: 2.5rem;
+  padding: 0;
+  color: var(--retry-violet);
+  font: 550 0.88rem/1.4 var(--sans);
+}
+.retry-foot a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.retry-foot a:hover,
+.retry-tools button:enabled:hover {
+  color: #331e6b;
+  text-decoration: underline;
+}
+.retry-foot .icon {
+  width: 1rem;
+  height: 1rem;
+}
+#retry-manual {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+#retry-manual label {
+  display: block;
+  font-size: 0.85rem;
+}
+#retry-manual input {
+  width: 100%;
+  padding: 0.4rem;
+  border: 1px solid #8d7e96;
+  color: var(--retry-ink);
+  background: white;
+}
+.retry-fallback {
+  padding: 1rem clamp(1.1rem, 2.4vw, 2rem);
+}
+@media (max-width: 49rem) {
+  .retry-intro {
+    display: block;
+  }
+  .retry-intro h2 {
+    margin-bottom: 0.7rem;
+  }
+  .retry-controls .retry-run {
+    margin-left: 0;
+  }
+}
+@media (max-width: 41rem) {
+  .retry-controls label {
+    flex: 1 1 14rem;
+    min-width: 0;
+  }
+  .retry-controls .retry-run {
+    flex: 1 1 100%;
+  }
+  .retry-lanes {
+    grid-template-columns: 1fr;
+  }
+  .retry-caption {
+    text-align: left;
+  }
+  .retry-foot {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-block: 0.65rem;
+  }
+}
+@media print {
+  .retry-intro h2,
+  .retry-intro p {
+    color: #201d26;
+  }
+  .retry-tools,
+  .retry-controls,
+  #retry-manual {
+    display: none !important;
+  }
+  .retry-lane {
+    break-inside: avoid;
+  }
+}
+.retry-ledger-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem 0.75rem;
+}
+.retry-total {
+  color: var(--retry-muted);
+  font: 400 0.84rem/1.4 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.retry-total strong {
+  color: var(--retry-ink);
+}
+.retry-source-note {
+  flex: 1 1 100%;
+  margin: 0.3rem 0 0;
+  color: var(--retry-muted);
+  font: 400 0.89rem/1.5 var(--sans);
+}

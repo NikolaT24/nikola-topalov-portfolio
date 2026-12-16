@@ -1,0 +1,29 @@
+html,
+* {
+  scroll-behavior: auto !important;
+}
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+}
+.js-only,
+.console-form fieldset:not(.coord-row),
+.console-form select,
+.coord-grid,
+.result-head label {
+  display: none !important;
+}
+.command-trigger,
+.filters,
+.lab-tabs,
+.lab-controls,
+.copy-email,
+[data-open],
+.network {
+  display: none !important;
+}
+.network-fallback {
+  display: block;
+}

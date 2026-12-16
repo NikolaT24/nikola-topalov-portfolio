@@ -1,0 +1,53 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 246" width="960" height="246" role="img" aria-labelledby="title desc">
+  <title id="title">Paper Trail at 10:00 UTC</title>
+  <desc id="desc">Purchase order PO-1042 authorizes twelve units. Invoice INV-204 bills fourteen for PO-1042. Signed receipt GR-117 records fourteen for PO-1041.</desc>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1">
+      <stop stop-color="#211d39"/><stop offset="1" stop-color="#141424"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="0.9" fill="#ece4ff" opacity=".14"/>
+    </pattern>
+    <g id="arrow" fill="none" stroke="#a8a1c6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 0h29m-8-8 8 8-8 8"/>
+    </g>
+  </defs>
+  <rect width="960" height="246" rx="19" fill="url(#surface)"/>
+  <rect width="960" height="246" rx="19" fill="url(#dots)"/>
+  <g font-family="Arial, Liberation Sans, sans-serif">
+    <g fill="#ede9ff" font-size="19" font-weight="bold" letter-spacing="2">
+      <text x="31" y="37">PAPER TRAIL</text>
+      <text x="928" y="37" text-anchor="end" font-size="18" letter-spacing="1">10:00 UTC</text>
+    </g>
+    <path d="M191 30H775" stroke="#5f5675" stroke-width="1.5"/>
+    <circle cx="798" cy="30" r="9.5" fill="none" stroke="#cac1e8" stroke-width="2"/>
+    <path d="M798 24v6l4 2" fill="none" stroke="#cac1e8" stroke-width="2" stroke-linecap="round"/>
+    <use xlink:href="#arrow" x="309" y="140"/><use xlink:href="#arrow" x="622" y="140"/>
+    <g transform="translate(30 57)">
+      <rect width="272" height="163" rx="12" fill="#342f50" stroke="#716596" stroke-width="1.4"/>
+      <path d="M24 23h19v21H24zM29 19h9v7h-9zM29 32h9m-9 6h6" fill="#342f50" stroke="#cfb8ff" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+      <text x="55" y="40" font-size="22" fill="#dac8ff" font-weight="bold">Ordered</text>
+      <text x="22" y="96" font-size="51" font-weight="bold" fill="#fff">12<tspan dx="10" font-size="25" font-weight="normal" fill="#e5e0fa">units</tspan></text>
+      <path d="M23 112H248" stroke="#635881"/>
+      <text x="23" y="143" font-size="23" font-weight="bold" fill="#fff">PO-1042</text>
+    </g>
+    <g transform="translate(344 57)">
+      <rect width="272" height="163" rx="12" fill="#303650" stroke="#6479a2" stroke-width="1.4"/>
+      <path d="M25 20h13l6 6v18H25zM38 20v7h6M30 32h9m-9 6h6" fill="none" stroke="#aacbff" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+      <text x="55" y="40" font-size="22" fill="#bfd8ff" font-weight="bold">Billed</text>
+      <text x="22" y="96" font-size="51" font-weight="bold" fill="#fff">14<tspan dx="10" font-size="25" font-weight="normal" fill="#e1ebff">units</tspan></text>
+      <path d="M23 112H248" stroke="#526380"/>
+      <text x="23" y="143" font-size="23" font-weight="bold" fill="#fff">PO-1042</text>
+      <text x="249" y="142" text-anchor="end" font-size="19" fill="#cedbf5">INV-204</text>
+    </g>
+    <g transform="translate(658 57)">
+      <path d="M12 0H260Q272 0 272 12V106a8 8 0 0 0 0 16v29q0 12-12 12H12Q0 163 0 151v-29a8 8 0 0 0 0-16V12Q0 0 12 0Z" fill="#fcf1d7"/>
+      <path d="M23 39l1-6 14-14 5 5-14 14zm12-17 5 5m-7 15h12" fill="none" stroke="#775113" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <text x="55" y="40" font-size="22" fill="#764d12" font-weight="bold">Signed for</text>
+      <text x="22" y="96" font-size="51" font-weight="bold" fill="#2d2130">14<tspan dx="10" font-size="25" font-weight="normal" fill="#544455">units</tspan></text>
+      <path d="M20 113H252" stroke="#ad9369" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <text x="23" y="143" font-size="23" font-weight="bold" fill="#2d2130">PO-1041</text>
+      <text x="249" y="142" text-anchor="end" font-size="19" fill="#675435">GR-117</text>
+    </g>
+  </g>
+</svg>

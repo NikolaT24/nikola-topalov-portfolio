@@ -1,0 +1,591 @@
+/* Screen identity. Keep the résumé's independent print palette and each
+   experiment's categorical, success and error signals intact. */
+@media screen {
+  :root {
+    --night: #12111b;
+    --panel: #201d32;
+    --panel-raised: #2b273f;
+    --panel-rule: #514a66;
+    --panel-text: #f8f6ff;
+    --panel-muted: #cbc6db;
+    --sheet-white: #faf9fc;
+    --sheet-iris: #eeedf5;
+    --sheet-rule: #cbc7d6;
+    --sheet-text: #201d2b;
+    --sheet-muted: #514d61;
+    --iris: #543c97;
+    --lilac: #cabaff;
+    --amber: #ffcd83;
+  }
+  ::selection {
+    color: var(--night);
+    background: var(--lilac);
+  }
+  html {
+    scrollbar-color: #9188a5 var(--sheet-white);
+  }
+
+  .mast {
+    --folio-ink: var(--panel-text);
+    --folio-green: var(--panel-text);
+    color-scheme: dark;
+    color: var(--panel-text);
+    background-color: var(--night);
+    border-color: #363241;
+  }
+  .mast .brand .mark {
+    color: var(--night);
+    background: var(--lilac);
+  }
+  .mast .brand-period {
+    color: var(--lilac);
+  }
+  .mast .desktop-nav a {
+    color: var(--panel-muted);
+  }
+  .mast .desktop-nav a:is(:hover, [aria-current]) {
+    color: #fff;
+  }
+  .mast .desktop-nav a::after {
+    background: var(--lilac);
+  }
+  .mast .nav-resume {
+    border-color: var(--lilac);
+    background: var(--lilac);
+    color: var(--night);
+  }
+  .mast .nav-resume:is(:hover, :focus-visible) {
+    background: #e0d5ff;
+    border-color: #e0d5ff;
+    color: var(--night);
+  }
+  .mast :is(.command-trigger, .mobile-nav summary, .language-menu summary) {
+    background: transparent;
+    border-color: #655e75;
+    color: var(--panel-text);
+  }
+  .mast
+    :is(
+      .command-trigger:hover,
+      .mobile-nav summary:hover,
+      .language-menu summary:hover,
+      .language-menu[open] summary
+    ) {
+    background: var(--panel-raised);
+  }
+  .mast :is(.mobile-nav nav, .language-options) {
+    background: var(--panel);
+    border-color: var(--panel-rule);
+    color: var(--panel-text);
+  }
+  .mast .mobile-nav nav :is(a, button) {
+    color: var(--panel-text);
+    border-color: var(--panel-rule);
+  }
+  .mast .language-options p {
+    color: var(--panel-muted);
+  }
+  .mast .mobile-nav nav a[aria-current],
+  .mast .language-options a:is(:hover, :focus-visible, [aria-current]) {
+    background: #3a3150;
+    color: var(--panel-text);
+  }
+  .mast .language-options a[aria-current]::after {
+    color: var(--lilac);
+  }
+  .mast :focus-visible,
+  .mast .mobile-nav nav :focus-visible {
+    outline-color: var(--amber);
+  }
+
+  #work {
+    --index-ink: var(--sheet-text);
+    --index-rule: var(--sheet-rule);
+    --index-muted: var(--sheet-muted);
+    background: var(--sheet-white);
+  }
+  #work .index-head h2 em {
+    color: var(--iris);
+  }
+  #work .filters button:hover {
+    background: #e9e4f4;
+  }
+  #work .filters button[aria-pressed="true"] {
+    background: var(--panel);
+  }
+  #work .work-detail-link {
+    color: var(--iris);
+  }
+  #work .work-arrow {
+    border-color: #afa7bf;
+  }
+  #work .index-row:is([data-current], :focus-within) .work-arrow {
+    color: #fff;
+    background: var(--iris);
+    border-color: var(--iris);
+  }
+  #work #feature-link {
+    background: #e8e4ef;
+    border-color: var(--sheet-rule);
+  }
+
+  :is(#bench, #lab, #profile, #map) {
+    --chapter-ink: var(--sheet-text);
+    --chapter-green: var(--iris);
+    --chapter-rule: var(--sheet-rule);
+    --chapter-muted: var(--sheet-muted);
+    --chapter-lime: var(--lilac);
+  }
+  #bench {
+    --sheet: var(--sheet-iris);
+  }
+  #bench .study-nav a:hover,
+  #bench .bench-link {
+    border-color: #9184ae;
+  }
+  #bench .home-scope,
+  .engineering-page .deep-scope {
+    color: var(--panel-text);
+    background: var(--panel);
+    border-color: var(--panel-rule);
+  }
+  #bench .scope-toolbar,
+  .engineering-page .scope-toolbar {
+    color: var(--panel-text);
+    background: var(--panel-raised);
+    border-color: var(--panel-rule);
+  }
+  #bench .code-file,
+  #bench .scope-toggle button {
+    color: var(--panel-text);
+  }
+  #bench .scope-toggle button[aria-pressed="true"] {
+    color: var(--night);
+  }
+  :is(#bench, .engineering-page)
+    :is(
+      .scope-heading span + span,
+      .trace-legend,
+      .scope-stats div > span,
+      .delta-pair div > span
+    ) {
+    color: var(--panel-muted);
+  }
+  :is(#bench, .engineering-page)
+    :is(
+      .scope-stats,
+      .delta-pair,
+      .scope-stats > div + div,
+      .delta-pair > div + div
+    ) {
+    border-color: var(--panel-rule);
+  }
+  :is(#bench, .engineering-page) .trace-index path {
+    stroke: #575066;
+  }
+  :is(#bench, .engineering-page) .trace-lane path {
+    stroke: #82798f;
+  }
+  :is(#bench, .engineering-page) .trace-svg text {
+    fill: var(--panel-muted);
+  }
+
+  #map.atlas-section {
+    --text: var(--panel-text);
+    --muted: var(--panel-muted);
+    --atlas-field: #191624;
+    --atlas-frame: #2b263c;
+    background: #30234d;
+    border-color: #483663;
+  }
+  #map .atlas-heading h2 {
+    color: var(--panel-text);
+  }
+  #map .atlas-heading h2 em {
+    color: var(--lilac);
+  }
+  #map .atlas-instrument,
+  #map .atlas-switchboard,
+  #map .atlas-inspector {
+    border-color: #574e6a;
+  }
+  #map .atlas-switchboard button {
+    color: var(--panel-text);
+  }
+  #map .atlas-switchboard button:hover {
+    background: #3d3451;
+  }
+  #map .atlas-switchboard button[aria-pressed="true"] {
+    background: #44375c;
+    border-color: #a898c0;
+  }
+  #map .atlas-view {
+    background-image: radial-gradient(
+      circle,
+      #aaa1c33b 0.85px,
+      transparent 1px
+    );
+  }
+  #map .atlas-node {
+    color: var(--panel-muted);
+  }
+  #map .atlas-node[data-on-line="true"],
+  #map .atlas-directory a {
+    color: var(--panel-text);
+  }
+  #map .atlas-inspector [data-station-detail],
+  #map .atlas-mobile-switch {
+    color: var(--panel-muted);
+  }
+  #map .atlas-evidence {
+    color: var(--amber);
+  }
+
+  #lab {
+    --line: var(--sheet-rule);
+    --accent: var(--iris);
+    background: var(--sheet-white);
+  }
+  #lab .lab-tabs {
+    background: #fff;
+    border-color: var(--sheet-rule);
+  }
+  #lab .lab-tabs button:hover:not([aria-pressed="true"]) {
+    background: #e9e4f4;
+  }
+  #lab :is(.proof, .math-supplement) summary:hover {
+    color: var(--iris);
+  }
+  #lab .lab-instrument {
+    --text: var(--panel-text);
+    --muted: var(--panel-muted);
+    --line: var(--panel-rule);
+    --hot: var(--amber);
+    background: var(--panel);
+    border-color: var(--panel-rule);
+  }
+  #lab .lab-instrument .instrument-head {
+    color: var(--panel-text);
+    background: var(--panel-raised);
+    border-color: var(--panel-rule);
+  }
+  #lab .lab-instrument > :is(svg, .torus-poster) {
+    background-color: var(--panel);
+    background-image:
+      linear-gradient(#aba2c51c 1px, transparent 1px),
+      linear-gradient(90deg, #aba2c51c 1px, transparent 1px);
+  }
+  #lab .lab-controls label {
+    color: var(--panel-muted);
+  }
+  #profile {
+    background: var(--sheet-iris);
+  }
+  #profile .bio a,
+  #profile .timeline a {
+    text-decoration-color: #9c8ab9;
+  }
+  #profile :is(.profile-languages dd, .timeline time, .timeline-date) {
+    color: var(--iris);
+  }
+
+  #contact {
+    --folio-paper: var(--panel-text);
+    --folio-lime: var(--lilac);
+    background: var(--night);
+    border-color: var(--panel-rule);
+  }
+  #contact .contact-prompt,
+  #contact .phone-link {
+    color: var(--panel-text);
+  }
+  #contact :is(.phone-link, .mail-link) {
+    text-decoration-color: #887a99;
+  }
+  #contact .colophon {
+    border-color: var(--panel-rule);
+  }
+  #contact
+    :is(
+      .foot-brand,
+      .colophon nav,
+      .colophon nav button,
+      .foot-brand .muted,
+      .copy-email
+    ) {
+    color: var(--panel-muted);
+  }
+  #contact .foot-brand .mark {
+    color: var(--lilac);
+  }
+  #palette,
+  #terminal {
+    --text: var(--panel-text);
+    --muted: var(--panel-muted);
+    --line: var(--panel-rule);
+    --accent: var(--lilac);
+    --hot: var(--amber);
+    background: var(--panel);
+    border-color: #766b89;
+  }
+  #palette #palette-list li[aria-selected="true"],
+  #palette #palette-list li[role="option"]:hover,
+  #palette .x-button:hover,
+  #terminal .x-button:hover,
+  #palette kbd {
+    background: #41354f;
+    color: var(--panel-text);
+    border-color: #837392;
+  }
+  #palette #palette-list small,
+  #palette .dialog-hints {
+    color: var(--panel-muted);
+  }
+
+  :is(.case-page, .engineering-page, .ds-page, .cv-sheet) {
+    --inside-ink: var(--sheet-text);
+    --inside-green: var(--iris);
+    --inside-stock: var(--sheet-white);
+    --inside-paper: var(--sheet-iris);
+    --inside-rule: var(--sheet-rule);
+    --inside-muted: var(--sheet-muted);
+    --inside-lime: var(--lilac);
+  }
+  .case-page,
+  .engineering-page {
+    --line: var(--panel-rule);
+    --muted: var(--panel-muted);
+    background: var(--panel);
+    color: var(--panel-text);
+  }
+  :is(.case-cap, .study-cap, .ds-head) .case-bread a {
+    text-decoration-color: #9b8cb0;
+  }
+  .case-cap .button.primary:hover,
+  .cv-sheet .cv-download:hover {
+    background: #442d83;
+  }
+  .case-cap .button.secondary {
+    border-color: #9a8dab;
+  }
+  .case-cap .button.secondary:hover {
+    background: #eae5f5;
+  }
+  .case-cap .case-result {
+    --case-rule: var(--panel-rule);
+    --case-secondary: var(--panel-muted);
+    background: var(--panel);
+    border-color: var(--panel-rule);
+  }
+  .case-cap .case-result-link:is(:hover, :focus-visible) {
+    background: var(--panel-raised);
+  }
+  .case-page .source-code {
+    color: var(--panel-text);
+  }
+  .case-page .evidence .text-link,
+  .case-page .text-link,
+  .case-followthrough a,
+  .engineering-page .lab-editorial .text-link {
+    color: var(--lilac);
+  }
+  .study-cap .contract-note {
+    background: #eee8f8;
+    border-color: #cfbfdc;
+    border-left-color: var(--iris);
+  }
+  .study-cap .contract-note :is(.code-file, p) {
+    color: var(--sheet-muted);
+  }
+  .instrument-bay .lab-segment {
+    background: #e6e1ef;
+  }
+  .engineering-page .verification-panel {
+    background: var(--panel-raised);
+    border-color: var(--panel-rule);
+    border-top-color: var(--amber);
+  }
+  .ds-page .ds-player,
+  .ds-page .ds-board-head {
+    border-color: #776d89;
+  }
+  .ds-page .ds-board {
+    background: var(--panel);
+  }
+  .ds-page .ds-foot,
+  .cv-sheet .cv-rail {
+    background: #eae6f2;
+  }
+  .ds-page .ds-check-evidence dl > div {
+    border-color: var(--sheet-rule);
+  }
+  .cv-sheet .cv-rail {
+    border-top-color: var(--iris);
+  }
+  .cv-sheet a:hover {
+    color: #432b86;
+  }
+
+  .ds-page .ds-head.pointer-cover {
+    background: #261e39;
+    color: var(--panel-text);
+  }
+  .ds-page .pointer-cover .case-bread,
+  .ds-page .pointer-cover .case-bread a,
+  .pointer-lede {
+    color: var(--panel-muted);
+  }
+  .pointer-cover h1 em {
+    color: var(--lilac);
+  }
+  .pointer-choices a {
+    color: var(--panel-text);
+    border-color: #9990ab;
+  }
+  .pointer-choices a:is(:first-child, :hover) {
+    background: var(--lilac);
+    color: var(--night);
+    border-color: var(--lilac);
+  }
+  .read-atlas {
+    background: var(--sheet-white);
+    color: var(--sheet-text);
+    border-color: var(--sheet-rule);
+  }
+  .read-atlas figcaption p,
+  .read-atlas th {
+    color: var(--sheet-muted);
+  }
+  .read-atlas [data-tone="1"] {
+    background: #e2d9f3;
+  }
+  .read-atlas [data-tone="2"] {
+    background: #c5b3e4;
+  }
+  .read-atlas [data-tone="3"] {
+    background: #72579d;
+    color: white;
+  }
+  .read-atlas [data-tone="4"] {
+    background: #44325e;
+    color: white;
+  }
+  .read-atlas td button[aria-pressed="true"] {
+    outline-color: var(--night);
+    box-shadow: inset 0 0 0 1px #fff;
+  }
+  .read-bottom {
+    border-color: var(--sheet-rule);
+  }
+  .read-bottom a {
+    color: var(--iris);
+  }
+  #cycle {
+    --cy-ink: var(--iris);
+    --cy-board: var(--panel);
+    --cy-lime: var(--lilac);
+    --cy-rule: var(--sheet-rule);
+    color: var(--sheet-text);
+    background: var(--sheet-white);
+  }
+  #versions {
+    --pt-ink: var(--sheet-text);
+    --pt-green: var(--iris);
+    --pt-paper: var(--sheet-white);
+    --pt-rule: var(--sheet-rule);
+    --pt-lime: var(--lilac);
+    background: var(--sheet-iris);
+  }
+  #cycle .cy-source,
+  #versions .pt-source {
+    color: var(--iris);
+  }
+  #cycle .cy-kicker,
+  #versions .pt-kicker {
+    color: var(--sheet-muted);
+  }
+  #versions button:hover,
+  #cycle #cy-check:enabled:hover {
+    background: #463176;
+  }
+  #versions [data-seat-board] {
+    background: var(--panel);
+    color: var(--panel-text);
+  }
+  #cycle .cy-instrument,
+  #cycle .cy-top,
+  #cycle .cy-tabs,
+  #versions .pt-plot-head,
+  #versions .pt-counters {
+    border-color: var(--panel-rule);
+  }
+  #cycle .cy-disc,
+  #versions .pt-shared .pt-node {
+    fill: #443b58;
+    stroke: #b4a9c5;
+  }
+  #cycle .cy-edge-base,
+  #versions .pt-edge {
+    stroke: #968ca7;
+  }
+  #cycle .cy-arrow-base {
+    fill: #968ca7;
+  }
+  #cycle .cy-edge-tail {
+    stroke: #d3cadf;
+  }
+  #cycle .cy-arrow-tail {
+    fill: #d3cadf;
+  }
+  #versions .pt-key-shared {
+    background: #443b58;
+    border-color: #b4a9c5;
+  }
+  #versions .pt-edge-diff {
+    stroke: var(--lilac);
+  }
+  #cycle .cy-steps button:enabled:hover {
+    background: #41354f;
+  }
+  #cycle progress,
+  #cycle progress::-webkit-progress-bar {
+    background: var(--panel-rule);
+  }
+  :is(#cycle, #versions) .cy-math-picker option:checked {
+    background: #eae3f5;
+  }
+  :is(#cycle, #versions) .cy-math-picker option:is(:focus, :hover) {
+    background: var(--iris);
+    color: white;
+  }
+
+  #work :focus-visible,
+  #work .index-link h3 a:focus-visible::after,
+  :is(#lab, #profile, #bench) :focus-visible,
+  :is(.case-cap, .study-cap, .instrument-bay, .chapter-nav, .ds-page, .cv-sheet)
+    :focus-visible,
+  #cycle :is(a, button, select):focus-visible,
+  #versions :is(a, button, select):focus-visible {
+    outline-color: var(--iris);
+  }
+  #palette :focus-visible,
+  #terminal :focus-visible,
+  #bench .home-scope :focus-visible,
+  #lab .lab-instrument :focus-visible,
+  .ds-page .pointer-choices a:focus-visible,
+  #cycle .cy-instrument :focus-visible {
+    outline-color: var(--amber);
+  }
+}
+
+@media screen {
+  .mast {
+    --lilac: #ffc597;
+    --night: #18151f;
+    border-color: #3a333f;
+  }
+  .mast .nav-resume:is(:hover, :focus-visible) {
+    background: #ffe0c5;
+    border-color: #ffe0c5;
+  }
+}

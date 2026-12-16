@@ -1,0 +1,207 @@
+[
+  [
+    "The disputed delivery",
+    "Спорната доставка",
+    "Die strittige Lieferung"
+  ],
+  [
+    "Invoice INV-204 bills for fourteen units. Signed receipt GR-118 records twelve for the same order. Two outlined boxes mark the €49 discrepancy.",
+    "Във фактура INV-204 са начислени четиринадесет броя. В подписаната разписка GR-118 са вписани дванадесет по същата поръчка. Двете кутии с прекъснат контур отбелязват разликата от 49 евро.",
+    "Die Rechnung INV-204 führt vierzehn Stück auf. Der unterschriebene Wareneingangsbeleg GR-118 bestätigt zwölf Stück für dieselbe Bestellung. Zwei gestrichelt gezeichnete Kartons markieren die Differenz von 49 Euro."
+  ],
+  [
+    "Billed",
+    "Фактурирани",
+    "Berechnet"
+  ],
+  [
+    "Received",
+    "Получени",
+    "Erhalten"
+  ],
+  [
+    "Signed warehouse receipt",
+    "Подписана складова разписка",
+    "Unterzeichneter Wareneingangsbeleg"
+  ],
+  [
+    "Convex hull of four points",
+    "",
+    "Konvexe Hülle von vier Punkten"
+  ],
+  [
+    "The point (1, 1) lies inside a right triangle with legs 3 and 4. The convex hull has three vertices and area 6.",
+    "",
+    "Der Punkt (1, 1) liegt im Inneren eines rechtwinkligen Dreiecks mit den Katheten 3 und 4. Die konvexe Hülle hat drei Eckpunkte und den Flächeninhalt 6."
+  ],
+  [
+    "Area",
+    "Лице",
+    "Flächeninhalt"
+  ],
+  [
+    "square units",
+    "квадратни единици",
+    "Flächeneinheiten"
+  ],
+  [
+    "All seats or none",
+    "Или всички места, или нито едно",
+    "Alle Plätze oder keiner"
+  ],
+  [
+    "A request for A1 and C3 fails because C3 is occupied. A1 stays free. A separate local benchmark compares two validators for a batch of 4,096 seats.",
+    "Заявката за A1 и C3 е отхвърлена, защото C3 е заето. A1 остава свободно. Отделен локален тест сравнява два начина за проверка на заявка за 4096 места.",
+    "Eine Anfrage für A1 und C3 scheitert, weil C3 belegt ist. A1 bleibt frei. Ein separater lokaler Benchmark vergleicht zwei Prüfverfahren für eine Anfrage mit 4.096 Plätzen."
+  ],
+  [
+    "C3 occupied. A1 stays free.",
+    "C3 е заето. A1 остава свободно.",
+    "C3 ist belegt. A1 bleibt frei."
+  ],
+  [
+    "4,096-seat benchmark",
+    "Тест с 4096 места",
+    "Test mit 4.096 Plätzen"
+  ],
+  [
+    "Repeated scans",
+    "Многократно обхождане",
+    "Wiederholte Durchläufe"
+  ],
+  [
+    "Sort and search",
+    "Сортиране и търсене",
+    "Sortieren und Suchen"
+  ],
+  [
+    "Group reservation",
+    "Групова резервация",
+    "Gruppenbuchung"
+  ],
+  [
+    "Local median · GCC 14.2",
+    "Локална медиана · GCC 14.2",
+    "Lokaler Median · GCC 14.2"
+  ],
+  [
+    "One retry, two ledgers",
+    "Повторна заявка в два регистъра",
+    "Eine Wiederholung, zwei Bestellbücher"
+  ],
+  [
+    "After a lost reply, retrying a 12-unit order creates two orders without a key. Reusing the key returns the original order and leaves 12 units on the ledger.",
+    "След изгубен отговор повторна заявка за 12 броя създава втора поръчка, ако липсва ключ. Със същия ключ се връща първоначалната поръчка и в регистъра остават 12 броя.",
+    "Nach einer verlorenen Antwort entstehen bei einem erneuten Bestellversuch ohne Schlüssel zwei Bestellungen. Mit demselben Schlüssel erhält der Client die ursprüngliche Bestellung und es bleiben zwölf Stück gebucht."
+  ],
+  [
+    "Without a key",
+    "Без ключ",
+    "Ohne Schlüssel"
+  ],
+  [
+    "Reuse the key",
+    "Със същия ключ",
+    "Mit demselben Schlüssel"
+  ],
+  [
+    "units",
+    "броя",
+    "Stück"
+  ],
+  [
+    "Reply lost after commit",
+    "Отговорът се губи след записа",
+    "Antwort nach dem Commit verloren"
+  ],
+  [
+    "1 retry",
+    "1 повторение",
+    "1 Wiederholung"
+  ],
+  [
+    "Repeat buyers in each list",
+    "",
+    "Wiederkäufer pro Liste"
+  ],
+  [
+    "Each list includes 511 customers. Purchase frequency identifies 396 repeat buyers, gradient boosting 375 and recency 282.",
+    "",
+    "Jede Liste umfasst 511 Kunden. Die Sortierung nach Kaufhäufigkeit findet 396 Wiederkäufer, Gradient Boosting 375 und die Sortierung nach dem Zeitpunkt des letzten Kaufs 282."
+  ],
+  [
+    "511 customers per list",
+    "",
+    "511 Kunden pro Liste"
+  ],
+  [
+    "2,559 customers",
+    "",
+    "2.559 Kunden"
+  ],
+  [
+    "30-day forecast",
+    "",
+    "30-Tage-Prognose"
+  ],
+  [
+    "Repeat buyers",
+    "",
+    "Wiederkäufer"
+  ],
+  [
+    "Logistic regression",
+    "Логистична регресия",
+    "Logistische Regression"
+  ],
+  [
+    "21.91 ms",
+    "21,91 ms",
+    "21,91 ms"
+  ],
+  [
+    "0.232 ms",
+    "0,232 ms",
+    "0,232 ms"
+  ],
+  [
+    "Purchase order",
+    "Поръчка",
+    "Bestellung"
+  ],
+  [
+    "Line total",
+    "Общо за реда",
+    "Positionsbetrag"
+  ],
+  [
+    "Item",
+    "Артикул",
+    "Artikel"
+  ],
+  [
+    "Unit price",
+    "Единична цена",
+    "Stückpreis"
+  ],
+  [
+    "Invoice",
+    "Фактура",
+    "Rechnung"
+  ],
+  [
+    "print",
+    "лист",
+    "Blatt"
+  ],
+  [
+    "image",
+    "образ",
+    "Bild"
+  ],
+  [
+    "eye",
+    "око",
+    "Auge"
+  ]
+]

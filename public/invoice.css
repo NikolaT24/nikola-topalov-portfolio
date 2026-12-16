@@ -1,0 +1,299 @@
+/* The buyer's worksheet and the engineer's request console share one transaction. */
+.desktop-study {
+  display: grid;
+  grid-template-columns: minmax(0, 0.79fr) minmax(0, 1.21fr);
+  gap: clamp(1.75rem, 4vw, 4rem);
+  align-items: start;
+  margin-top: clamp(1.2rem, 2.8vw, 2.5rem);
+}
+.desktop-notes p {
+  max-width: 46ch;
+  margin: 0 0 1rem;
+  line-height: 1.6;
+}
+.desktop-notes .desktop-run {
+  margin: 0.8rem 0;
+  font-size: 0.95rem;
+}
+.desktop-notes code {
+  font-family: var(--mono);
+}
+.desktop-study figure {
+  min-width: 0;
+  margin: 0;
+}
+.desktop-study figure a {
+  display: block;
+  border-radius: 0.5rem;
+  border: 1px solid #576774;
+  overflow: hidden;
+}
+.desktop-study img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.desktop-study figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: #b7c3d0;
+}
+@media (max-width: 53rem) {
+  .desktop-study {
+    grid-template-columns: 1fr;
+  }
+}
+.invoice-review .section-copy {
+  max-width: 70ch;
+}
+.invoice-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: stretch;
+  margin-top: clamp(1.45rem, 2.4vw, 2.35rem);
+  border: 1px solid #8494a2;
+  border-radius: 0.72rem;
+  overflow: hidden;
+  background: #fbfcfe;
+  color: #1b2c3b;
+  color-scheme: light;
+  line-height: 1.55;
+}
+.review-form,
+.review-result {
+  min-width: 0;
+  padding: clamp(1.15rem, 2.5vw, 2.45rem);
+}
+.review-document {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+.review-document h3 {
+  font: 580 clamp(1.35rem, 2.4vw, 1.95rem)/1.12 var(--sans);
+  letter-spacing: -0.05em;
+}
+.review-document > span {
+  color: #46596d;
+  font: 450 0.85rem/1.35 var(--mono);
+}
+.invoice-fields {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.invoice-fields th,
+.invoice-fields td {
+  padding: 0.57rem 0.38rem;
+  text-align: right;
+  vertical-align: middle;
+  border-bottom: 1px solid #d5dee7;
+  overflow-wrap: anywhere;
+}
+.invoice-fields th:first-child {
+  width: 34%;
+  padding-left: 0;
+  text-align: left;
+}
+.invoice-fields td:last-child,
+.invoice-fields thead th:last-child {
+  width: 34%;
+  padding-right: 0;
+}
+.invoice-fields thead th {
+  font: 550 0.84rem/1.4 var(--sans);
+  color: #516375;
+}
+.invoice-fields tbody th {
+  font-weight: 500;
+  line-height: 1.35;
+}
+.invoice-fields tbody th span {
+  font-size: 0.85em;
+  color: #536273;
+}
+.invoice-fields input {
+  display: inline-block;
+  width: 100%;
+  max-width: 8rem;
+  border: 1px solid #a9b8c6;
+  border-radius: 0.36rem;
+  background: white;
+  color: #1c2d3e;
+  text-align: right;
+  padding: 0.45rem 0.5rem;
+  font: 500 1rem/1.35 var(--sans);
+  font-variant-numeric: tabular-nums;
+  min-height: 2.6rem;
+  box-sizing: border-box;
+}
+.invoice-fields input:disabled {
+  background: #f2f5f8;
+  color: #526476;
+  opacity: 1;
+}
+.invoice-fields tfoot th,
+.invoice-fields tfoot td {
+  border-bottom: 0;
+  font-weight: 600;
+  padding-block: 0.85rem 0;
+}
+.invoice-fields output {
+  display: inline;
+  white-space: normal;
+}
+.review-form .review-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  margin-top: 1.3rem;
+  padding: 0.57rem 1rem;
+  border: 1px solid #213b55;
+  border-radius: 0.43rem;
+  background: #213b55;
+  color: #fff;
+  font: 540 0.93rem/1.35 var(--sans);
+}
+.review-form .review-submit:hover {
+  background: #294f77;
+}
+.review-form .review-submit:disabled {
+  color: #e1e9f1;
+  background: #506477;
+  cursor: default;
+}
+.invoice-desk :focus-visible {
+  outline: 2px solid #1f5aaf;
+  outline-offset: 3px;
+}
+.review-result {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  border-left: 1px solid #c9d6e0;
+  background: #eaf1f7;
+}
+.review-status {
+  color: #465b71;
+  font: 500 0.84rem/1.4 var(--mono);
+}
+.review-result[data-state="conflict"] .review-status {
+  color: #804225;
+}
+.review-result[data-state="match"] .review-status {
+  color: #285c45;
+}
+.review-result h3 {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font: 560 clamp(1.75rem, 2.8vw, 3rem)/1.08 var(--sans);
+  letter-spacing: -0.058em;
+  margin: 0.55rem 0 0.75rem;
+}
+#review-differences {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#review-next,
+#review-differences {
+  font: 400 1rem/1.55 var(--sans);
+  color: #36495a;
+}
+#review-next:not(:empty) {
+  margin-top: 0.55rem;
+}
+.review-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.12rem 1.15rem;
+  align-items: center;
+  margin-top: 1.1rem;
+}
+.review-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.55rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  color: #204e85;
+  font: 520 0.91rem/1.35 var(--sans);
+  cursor: pointer;
+}
+.review-action:hover {
+  color: #122d52;
+}
+#review-manual {
+  width: 100%;
+  margin-top: 0.65rem;
+}
+#review-manual label {
+  font-size: 0.89rem;
+  font-weight: 530;
+}
+#review-manual textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  border: 1px solid #899eaf;
+  color: #203245;
+  background: white;
+  border-radius: 0.3rem;
+  font: 400 0.9rem/1.45 var(--sans);
+  padding: 0.45rem;
+}
+.portable-workbench {
+  padding-block: 3rem;
+}
+.portable-workbench > h1 {
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+@media (max-width: 780px) {
+  .invoice-desk {
+    grid-template-columns: 1fr;
+  }
+  .review-result {
+    border-left: 0;
+    border-top: 1px solid #c9d6e0;
+  }
+}
+@media (max-width: 390px) {
+  .review-form,
+  .review-result {
+    padding: 1rem;
+  }
+  .invoice-fields th,
+  .invoice-fields td {
+    padding-inline: 0.25rem;
+    font-size: 0.92rem;
+  }
+  .invoice-fields input {
+    padding-inline: 0.28rem;
+  }
+  .invoice-fields tbody th span {
+    display: block;
+  }
+}
+@media print {
+  .invoice-desk {
+    display: block;
+  }
+  .review-result {
+    border-left: 0;
+  }
+  .review-tools,
+  .review-submit {
+    display: none !important;
+  }
+}

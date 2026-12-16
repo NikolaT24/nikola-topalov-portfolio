@@ -1,0 +1,1569 @@
+[
+  [
+    "Data Structures Lab — Nikola Topalov",
+    "Лаборатория по структури от данни — Никола Топалов",
+    "Labor für Datenstrukturen — Nikola Topalov"
+  ],
+  [
+    "Compare Floyd and Brent on a linked list with a loop. Fork a reservation index, trace range queries and inspect the tree nodes shared by two versions.",
+    "Сравнете алгоритмите на Флойд и Брент върху свързан списък с цикъл. Създайте нова версия на дърво за резервации, проследете заявка за интервал и вижте кои възли споделят две версии.",
+    "Vergleichen Sie Floyd und Brent an einer verketteten Liste mit Zyklus. Legen Sie in einem persistenten Segmentbaum zwei Versionen einer Sitzplatzbuchung an. Bereichsabfragen zeigen ihre Belegung, der Speichervergleich ihre gemeinsamen Knoten."
+  ],
+  [
+    "Inside the data structures lab",
+    "Раздели в лабораторията по структури от данни",
+    "Abschnitte des Datenstrukturlabors"
+  ],
+  [
+    "Data structures",
+    "Структури от данни",
+    "Datenstrukturen"
+  ],
+  [
+    "Pointer",
+    "Лаборатория за",
+    "Labor für"
+  ],
+  [
+    "lab.",
+    "указатели.",
+    "Zeiger."
+  ],
+  [
+    "A linked list can hide a loop. Two versions of a booking can share the same memory. Follow the reads, then change one link or one seat and see what moves.",
+    "Един свързан списък може да крие цикъл. Две версии на резервация могат да споделят памет. Проследете четенията, после променете една връзка или едно място и вижте какво се променя.",
+    "Eine verkettete Liste kann einen Zyklus enthalten. Zwei Buchungsversionen können sich Speicher teilen. Verfolgen Sie die Lesezugriffe und ändern Sie dann einen Verweis oder einen Sitzplatz. Was ändert sich dadurch?"
+  ],
+  [
+    "Race two detectors",
+    "Сравнете два алгоритъма за цикли",
+    "Zwei Verfahren vergleichen"
+  ],
+  [
+    "Fork a booking",
+    "Създайте версия на резервация",
+    "Eine Buchungsvariante anlegen"
+  ],
+  [
+    "Pointer reads saved",
+    "Спестени четения на указатели",
+    "Eingesparte Zeigerzugriffe"
+  ],
+  [
+    "Each cell shows how many fewer links Brent follows than Floyd before detecting a cycle. Select a cell to compare.",
+    "Всяка клетка показва с колко по-малко връзки проследява Брент от Флойд, преди да открие цикъл. Изберете клетка за сравнение.",
+    "Jede Zelle zeigt, wie viele Zeigerzugriffe Brent bis zur Zykluserkennung gegenüber Floyd einspart. Wählen Sie eine Zelle, um beide Werte zu vergleichen."
+  ],
+  [
+    "Use the arrow keys to select a cell, then Tab to replay the loop.",
+    "Изберете клетка със стрелките, след което натиснете Tab, за да преминете към повторението.",
+    "Wählen Sie mit den Pfeiltasten eine Zelle. Mit der Tabulatortaste gelangen Sie zur Wiedergabe."
+  ],
+  [
+    "Detection reads saved by Brent, by list size and destination of the last link",
+    "Четения, спестени от Брент при откриване на цикъл, според дължината на списъка и целта на последната връзка",
+    "Von Brent bei der Zykluserkennung eingesparte Lesezugriffe nach Listenlänge und Ziel des letzten Verweises"
+  ],
+  [
+    "Tail to",
+    "Крайният възел сочи към",
+    "Letzter Verweis auf"
+  ],
+  [
+    "Nodes in the list",
+    "Възли в списъка",
+    "Knoten in der Liste"
+  ],
+  [
+    "Replay this loop",
+    "Проследете този цикъл",
+    "Diesen Zyklus durchspielen"
+  ],
+  [
+    "Cycle detection",
+    "Откриване на цикли",
+    "Zykluserkennung"
+  ],
+  [
+    "Persistent trees",
+    "Персистентни дървета",
+    "Persistente Bäume"
+  ],
+  [
+    "List reversal",
+    "Обръщане на списък",
+    "Liste umkehren"
+  ],
+  [
+    "Binary search tree",
+    "Двоично дърво за търсене",
+    "Binärer Suchbaum"
+  ],
+  [
+    "Verification",
+    "Проверка",
+    "Überprüfung"
+  ],
+  [
+    "Linked lists · Cycle detection",
+    "Свързани списъци · Откриване на цикли",
+    "Verkettete Listen · Zykluserkennung"
+  ],
+  [
+    "Catch the",
+    "Открийте",
+    "Finden Sie den"
+  ],
+  [
+    "loop.",
+    "цикъла.",
+    "Zyklus."
+  ],
+  [
+    "A single link can send a traversal back to an address it has already visited. Give Floyd and Brent the same list and count the reads each needs to discover the loop.",
+    "Само една връзка е достатъчна, за да върне обхождането към вече посетен адрес. Дайте на Флойд и Брент един и същ списък и сравнете колко четения са им нужни, за да открият цикъла.",
+    "Ein einziger Verweis kann zu einer bereits besuchten Adresse zurückführen. Lassen Sie Floyd und Brent dieselbe Liste durchlaufen und zählen Sie die Lesezugriffe bis zur Zykluserkennung."
+  ],
+  [
+    "Wire the list",
+    "Свържете списъка",
+    "Liste verknüpfen"
+  ],
+  [
+    "Node count",
+    "Брой възли",
+    "Knotenanzahl"
+  ],
+  [
+    "Tail points to",
+    "Последният възел сочи към",
+    "Letzter Knoten verweist auf"
+  ],
+  [
+    "Predict the meeting",
+    "Предвидете срещата",
+    "Treffpunkt vorhersagen"
+  ],
+  [
+    "After they leave the head, where will Floyd’s slow and fast pointers first finish a round together?",
+    "След като тръгнат от началото, при кой възел бавният и бързият указател на Флойд за първи път ще завършат стъпката си заедно?",
+    "Beide Zeiger starten am Listenkopf. An welchem Knoten treffen sie sich nach einer vollständigen Runde von Floyds Algorithmus zum ersten Mal wieder?"
+  ],
+  [
+    "Check prediction",
+    "Проверете отговора",
+    "Vorhersage prüfen"
+  ],
+  [
+    "Choose an address",
+    "Изберете адрес",
+    "Adresse auswählen"
+  ],
+  [
+    "No meeting",
+    "Няма среща",
+    "Kein Treffpunkt"
+  ],
+  [
+    "null · open chain",
+    "null · отворена верига",
+    "null · offene Kette"
+  ],
+  [
+    "Read the detection results",
+    "Вижте резултатите",
+    "Ergebnis der Zykluserkennung"
+  ],
+  [
+    "Inspect the TypeScript",
+    "Разгледайте кода на TypeScript",
+    "TypeScript-Code ansehen"
+  ],
+  [
+    "Cycle detector comparison",
+    "Сравнение на алгоритмите за откриване на цикли",
+    "Vergleich der Verfahren zur Zykluserkennung"
+  ],
+  [
+    "Memory trace",
+    "Указатели в паметта",
+    "Zeiger im Speicher"
+  ],
+  [
+    "Algorithm to inspect",
+    "Алгоритъм за преглед",
+    "Angezeigter Algorithmus"
+  ],
+  [
+    "Address above, stored value below.",
+    "Отгоре е адресът, отдолу — записаната стойност.",
+    "Oben steht die Adresse, unten der gespeicherte Wert."
+  ],
+  [
+    "Detection cost",
+    "Цена на откриването",
+    "Aufwand bis zur Erkennung"
+  ],
+  [
+    "reads",
+    "четения",
+    "Lesezugriffe"
+  ],
+  [
+    "Floyd",
+    "Флойд",
+    "Floyd"
+  ],
+  [
+    "Brent",
+    "Брент",
+    "Brent"
+  ],
+  [
+    "Floyd link reads",
+    "Четения на връзки от Флойд",
+    "Verweiszugriffe bei Floyd"
+  ],
+  [
+    "Brent link reads",
+    "Четения на връзки от Брент",
+    "Verweiszugriffe bei Brent"
+  ],
+  [
+    "Each read follows one",
+    "Всяко четене проследява връзката",
+    "Jeder Lesezugriff folgt dem Verweis"
+  ],
+  [
+    "link. The counters stop at detection.",
+    "до следващия възел. Броячите спират при откриване на цикъла.",
+    "zum nächsten Knoten. Die Zähler stoppen bei der Zykluserkennung."
+  ],
+  [
+    "Slow",
+    "Бавен указател",
+    "Langsamer Zeiger"
+  ],
+  [
+    "Fast",
+    "Бърз указател",
+    "Schneller Zeiger"
+  ],
+  [
+    "Checkpoint",
+    "Контролна точка",
+    "Kontrollpunkt"
+  ],
+  [
+    "Runner",
+    "Подвижен указател",
+    "Laufzeiger"
+  ],
+  [
+    "Set both pointers to the head.",
+    "Поставете двата указателя в началото на списъка.",
+    "Beide Zeiger auf den Listenkopf setzen."
+  ],
+  [
+    "Fast takes two links for each slow step. Once both are inside the loop, their gap changes by one each round.",
+    "Бързият указател изминава две връзки за всяка стъпка на бавния. Щом и двата са в цикъла, разстоянието между тях се променя с единица при всяка обиколка на алгоритъма.",
+    "Pro Schritt des langsamen Zeigers folgt der schnelle zwei Verweisen. Sind beide im Zyklus, ändert sich ihr Abstand in jeder Runde um eins."
+  ],
+  [
+    "The runner takes one link per step. Its checkpoint stays put for windows of 1, 2, 4 and then 8 steps, doubling until the runner returns or reaches null.",
+    "Подвижният указател следва по една връзка на стъпка. Контролната точка остава на място за 1, 2, 4, после 8 стъпки. Интервалът се удвоява, докато указателят се върне в нея или достигне null.",
+    "Der Laufzeiger folgt pro Schritt einem Verweis. Sein Kontrollpunkt bleibt für 1, 2, 4 und dann 8 Schritte stehen. Das Fenster verdoppelt sich, bis der Zeiger zurückkehrt oder null erreicht."
+  ],
+  [
+    "Read",
+    "Четене",
+    "Lesezugriff"
+  ],
+  [
+    "Next read",
+    "Следващо четене",
+    "Nächster Zugriff"
+  ],
+  [
+    "Run to detection",
+    "До края на търсенето",
+    "Bis zum Ergebnis"
+  ],
+  [
+    "Floyd first meets at",
+    "Указателите на Флойд се срещат за първи път при",
+    "Floyds Zeiger treffen sich erstmals bei"
+  ],
+  [
+    ". The cycle starts at",
+    ". Цикълът започва от",
+    ". Der Zyklus beginnt bei"
+  ],
+  [
+    "Neither algorithm needs a recovery pass on an open chain.",
+    "При отворена верига нито един от алгоритмите не търси начало и дължина на цикъл.",
+    "Bei einer offenen Kette entfällt für beide Verfahren die Suche nach Zyklusanfang und -länge."
+  ],
+  [
+    "Correct. Floyd’s first meeting is at",
+    "Вярно. Указателите на Флойд се срещат за първи път при",
+    "Richtig. Floyds Zeiger treffen sich erstmals bei"
+  ],
+  [
+    "Trace result. Floyd’s first meeting is at",
+    "Резултат от обхождането. Указателите на Флойд се срещат за първи път при",
+    "Ergebnis des Durchlaufs. Floyds Zeiger treffen sich erstmals bei"
+  ],
+  [
+    "Correct. The fast pointer reaches null before the two meet.",
+    "Вярно. Бързият указател достига null, преди двата указателя да се срещнат.",
+    "Richtig. Der schnelle Zeiger erreicht null, bevor sich die Zeiger treffen."
+  ],
+  [
+    "Trace result. The fast pointer reaches null before the two meet.",
+    "Резултат от обхождането. Бързият указател достига null, преди двата указателя да се срещнат.",
+    "Ergebnis des Durchlaufs. Der schnelle Zeiger erreicht null, bevor sich die Zeiger treffen."
+  ],
+  [
+    "After a full round, the pointers coincide at",
+    "След завършване на стъпката указателите се срещат при",
+    "Nach einer vollständigen Runde treffen sich die Zeiger bei"
+  ],
+  [
+    "Move the checkpoint to",
+    "Преместете контролната точка в",
+    "Kontrollpunkt verschieben auf"
+  ],
+  [
+    ".next and reaches",
+    ".next и достига",
+    ".next und erreicht"
+  ],
+  [
+    ".next and reaches null.",
+    ".next и достига null.",
+    ".next und erreicht null."
+  ],
+  [
+    "The fast pointer reached null. There is no cycle.",
+    "Бързият указател достигна null. Няма цикъл.",
+    "Der schnelle Zeiger hat null erreicht. Die Liste enthält keinen Zyklus."
+  ],
+  [
+    "The runner reached null. There is no cycle.",
+    "Подвижният указател достигна null. Няма цикъл.",
+    "Der Laufzeiger hat null erreicht. Die Liste enthält keinen Zyklus."
+  ],
+  [
+    "The chain terminates.",
+    "Веригата завършва.",
+    "Die Kette endet."
+  ],
+  [
+    "Persistent segment tree",
+    "Персистентно сегментно дърво",
+    "Persistenter Segmentbaum"
+  ],
+  [
+    "Fork the",
+    "Разклонете",
+    "Verzweigen Sie den"
+  ],
+  [
+    "seating plan.",
+    "плана на местата.",
+    "Sitzplan."
+  ],
+  [
+    "Two bookings start from the same eight-seat plan. One takes seat 4, the other seat 6. Both branches have three reservations. Can you tell them apart with a single range query?",
+    "Две резервации използват един и същ начален план с осем места. Едната заема място 4, другата — място 6. И в двата клона има три запазени места. Можете ли да ги различите с една заявка за интервал?",
+    "Zwei Buchungen gehen vom selben Plan mit acht Plätzen aus. Eine belegt Platz 4, die andere Platz 6. Beide Zweige enthalten drei Reservierungen. Lassen sie sich mit einer einzigen Bereichsabfrage unterscheiden?"
+  ],
+  [
+    "Each node stores the number of reservations in its interval. The seats at the bottom show 0 for free and 1 for reserved. Matching nodes in two versions point to the same allocation.",
+    "Всеки възел пази броя на резервациите в своя интервал. Долу 0 означава свободно място, а 1 — запазено. Общите възли в две версии заемат едно и също място в паметта.",
+    "Jeder Knoten speichert die Anzahl der Reservierungen in seinem Intervall. Unten steht 0 für einen freien und 1 für einen reservierten Platz. Gemeinsame Knoten zweier Versionen liegen an derselben Speicheradresse."
+  ],
+  [
+    "Compare snapshots",
+    "Сравнете версиите",
+    "Versionen vergleichen"
+  ],
+  [
+    "View snapshot",
+    "Показана версия",
+    "Angezeigte Version"
+  ],
+  [
+    "Compare with",
+    "Сравнение с",
+    "Vergleichen mit"
+  ],
+  [
+    "Branch from this snapshot",
+    "Създайте клон от тази версия",
+    "Von dieser Version abzweigen"
+  ],
+  [
+    "Seat to change",
+    "Място за промяна",
+    "Zu ändernder Platz"
+  ],
+  [
+    "Count an interval",
+    "Пребройте резервациите в интервал",
+    "Reservierungen im Intervall zählen"
+  ],
+  [
+    "From seat",
+    "От място",
+    "Von Platz"
+  ],
+  [
+    "To seat",
+    "До място",
+    "Bis Platz"
+  ],
+  [
+    "Run query",
+    "Изпълнете заявката",
+    "Abfrage ausführen"
+  ],
+  [
+    "Read the tree implementation",
+    "Разгледайте реализацията на дървото",
+    "Implementierung des Baums ansehen"
+  ],
+  [
+    "against",
+    "спрямо",
+    "im Vergleich zu"
+  ],
+  [
+    "Different node",
+    "Различен възел",
+    "Abweichender Knoten"
+  ],
+  [
+    "Shared node",
+    "Общ възел",
+    "Gemeinsamer Knoten"
+  ],
+  [
+    "Query subtotal",
+    "Междинна сума за заявката",
+    "Teilsumme der Abfrage"
+  ],
+  [
+    "Different nodes",
+    "Различни възли",
+    "Abweichende Knoten"
+  ],
+  [
+    "Shared nodes",
+    "Общи възли",
+    "Gemeinsame Knoten"
+  ],
+  [
+    "Seats changed",
+    "Променени места",
+    "Geänderte Plätze"
+  ],
+  [
+    "none",
+    "няма",
+    "keine"
+  ],
+  [
+    "and",
+    "и",
+    "und"
+  ],
+  [
+    "both branch from",
+    "са разклонения на",
+    "zweigen beide ab von"
+  ],
+  [
+    ". Choose",
+    ". Изберете",
+    ". Wählen Sie"
+  ],
+  [
+    "under Compare with to test the two bookings.",
+    "в „Сравнение с“, за да сравните двете резервации.",
+    "unter „Vergleichen mit“, um die beiden Buchungen zu vergleichen."
+  ],
+  [
+    "is the opening plan. A change here creates another branch.",
+    "е началният план. Всяка промяна тук създава нов клон.",
+    "ist der Ausgangsplan. Eine Änderung erzeugt hier einen weiteren Zweig."
+  ],
+  [
+    "Viewing",
+    "Разглеждате",
+    "Angezeigt wird"
+  ],
+  [
+    ", branched from",
+    ", създадена от",
+    ", abgezweigt von"
+  ],
+  [
+    ". A change here creates a child of",
+    ". Промяна тук създава дъщерна версия на",
+    ". Eine Änderung erzeugt hier eine neue Unterversion von"
+  ],
+  [
+    "Created",
+    "Новата версия е",
+    "Neue Version:"
+  ],
+  [
+    "from",
+    "от",
+    "aus"
+  ],
+  [
+    "is still available.",
+    "остава достъпна.",
+    "bleibt verfügbar."
+  ],
+  [
+    "The ending seat must be at or after the starting seat.",
+    "Последното място трябва да съвпада с първото или да е след него.",
+    "Der letzte Platz darf nicht vor dem ersten liegen."
+  ],
+  [
+    "Singly linked list",
+    "Едносвързан списък",
+    "Einfach verkettete Liste"
+  ],
+  [
+    "Reverse the links.",
+    "Обърнете връзките.",
+    "Verweise umkehren."
+  ],
+  [
+    "Each node stays in place. Save the next node before turning its link back toward the head.",
+    "Всеки възел остава на мястото си. Преди да обърнете връзката назад, запазете адреса на следващия възел.",
+    "Die Knoten bleiben im Speicher an derselben Stelle. Merken Sie sich den Nachfolger, bevor Sie den Verweis auf den Vorgänger umbiegen."
+  ],
+  [
+    "Node values",
+    "Стойности на възлите",
+    "Knotenwerte"
+  ],
+  [
+    "Up to six integers from −99 to 99. Leave blank for an empty list.",
+    "До шест цели числа от −99 до 99. За празен списък оставете полето празно.",
+    "Bis zu sechs ganze Zahlen von −99 bis 99. Für eine leere Liste das Feld leer lassen."
+  ],
+  [
+    "Use up to six comma-separated integers between −99 and 99.",
+    "Въведете до шест цели числа от −99 до 99, разделени със запетаи.",
+    "Geben Sie bis zu sechs ganze Zahlen von −99 bis 99 ein, getrennt durch Kommas."
+  ],
+  [
+    "Load list",
+    "Заредете списъка",
+    "Liste laden"
+  ],
+  [
+    "What to watch",
+    "Какво да проследите",
+    "Worauf es ankommt"
+  ],
+  [
+    "heads the reversed prefix.",
+    "сочи към началото на обърнатата част.",
+    "zeigt auf den Anfang des umgekehrten Präfixes."
+  ],
+  [
+    "heads the remaining suffix at the start of each iteration. Node labels stay fixed even when two values match.",
+    "сочи към първия необработен възел в началото на всяка итерация. Означенията на възлите остават същите дори при равни стойности.",
+    "zeigt zu Beginn jedes Durchlaufs auf den Anfang des verbleibenden Suffixes. Die Knotenbezeichnungen bleiben auch bei gleichen Werten eindeutig."
+  ],
+  [
+    "Follow the key.",
+    "Проследете ключа.",
+    "Dem Schlüssel folgen."
+  ],
+  [
+    "Compare a key at each fork. Smaller keys go left and larger keys go right. An empty child ends a search or gives a new key its place.",
+    "На всяко разклонение сравнявайте ключовете. По-малките са вляво, по-големите — вдясно. Празната връзка приключва търсенето или определя мястото за нов ключ.",
+    "Vergleichen Sie den Schlüssel an jeder Verzweigung. Kleinere Schlüssel stehen links, größere rechts. Ein leerer Kindverweis beendet die Suche oder bestimmt die Position eines neuen Schlüssels."
+  ],
+  [
+    "Tree shape",
+    "Форма на дървото",
+    "Baumform"
+  ],
+  [
+    "Balanced",
+    "Балансирано",
+    "Balanciert"
+  ],
+  [
+    "Right chain",
+    "Дясна верига",
+    "Rechtslastige Kette"
+  ],
+  [
+    "Operation",
+    "Операция",
+    "Operation"
+  ],
+  [
+    "Search",
+    "Търсене",
+    "Suchen"
+  ],
+  [
+    "Insert",
+    "Вмъкване",
+    "Einfügen"
+  ],
+  [
+    "Target key",
+    "Търсен ключ",
+    "Zielschlüssel"
+  ],
+  [
+    "Each run starts with the same seven keys.",
+    "Всеки опит започва с едни и същи седем ключа.",
+    "Jeder Durchlauf beginnt mit denselben sieben Schlüsseln."
+  ],
+  [
+    "Run operation",
+    "Изпълнете операцията",
+    "Operation ausführen"
+  ],
+  [
+    "Cost follows height",
+    "Височината определя броя сравнения",
+    "Die Höhe bestimmt den Suchaufwand"
+  ],
+  [
+    "keys, a search takes",
+    "ключа времето за търсене е",
+    "Schlüsseln benötigt eine Suche im balancierten Baum"
+  ],
+  [
+    "time in a balanced tree. In a chain, it can take",
+    "в балансирано дърво. При верига то може да достигне",
+    "Zeit. In einer Kette steigt der Aufwand auf"
+  ],
+  [
+    "Implementation & tests",
+    "Реализация и тестове",
+    "Implementierung und Tests"
+  ],
+  [
+    "How do you know the trace is right?",
+    "Как се проверява всяка стъпка?",
+    "Wie lässt sich der Ablauf überprüfen?"
+  ],
+  [
+    "A reference traversal records every visited address and checks both cycle detectors. For the booking tree, a plain array independently counts the occupied seats in every interval. A separate identity check catches a copied subtree even when its values match.",
+    "Еталонно обхождане записва всеки посетен адрес и проверява двата алгоритъма за цикли. За дървото на резервациите обикновен масив дава независим брой на заетите места във всеки интервал. Отделна проверка по адрес открива копирано поддърво дори ако стойностите съвпадат.",
+    "Ein Referenzdurchlauf protokolliert jede besuchte Adresse und prüft beide Verfahren zur Zykluserkennung. Beim Reservierungsbaum zählt ein einfaches Array unabhängig die belegten Plätze in jedem Intervall. Eine gesonderte Identitätsprüfung erkennt kopierte Teilbäume selbst bei identischen Werten."
+  ],
+  [
+    "Lists checked by address",
+    "Списъци, проверени по адрес",
+    "Anhand der Adressen geprüfte Listen"
+  ],
+  [
+    "Linked-list topologies",
+    "Конфигурации на свързани списъци",
+    "Strukturen verketteter Listen"
+  ],
+  [
+    "Seat-range queries",
+    "Заявки за интервали от места",
+    "Bereichsabfragen für Sitzplätze"
+  ],
+  [
+    "Reserve or release attempts",
+    "Опити за запазване или освобождаване",
+    "Reservierungs- und Freigabeversuche"
+  ],
+  [
+    "The native C++ suite also checks reversed node addresses and all 24 insertion orders for four distinct keys. Download the kit to run the same checks locally.",
+    "Тестовете на C++ проверяват и реда на адресите след обръщането, както и всичките 24 реда за вмъкване на четири различни ключа. Изтеглете пакета, за да изпълните проверките локално.",
+    "Die nativen C++-Tests prüfen auch die Adressreihenfolge nach dem Umkehren und alle 24 Einfügereihenfolgen für vier verschiedene Schlüssel. Mit dem Testpaket können Sie dieselben Prüfungen lokal ausführen."
+  ],
+  [
+    "Download the C++20 checks",
+    "Изтеглете тестовете на C++20",
+    "C++20-Tests herunterladen"
+  ],
+  [
+    "Download the verification kit",
+    "Изтеглете пакета за проверка",
+    "Testpaket herunterladen"
+  ],
+  [
+    "Previous",
+    "Назад",
+    "Zurück"
+  ],
+  [
+    "Next step",
+    "Следваща стъпка",
+    "Nächster Schritt"
+  ],
+  [
+    "Link to this step",
+    "Връзка към тази стъпка",
+    "Link zu diesem Schritt"
+  ],
+  [
+    "Read the full trace",
+    "Вижте всички стъпки",
+    "Vollständigen Ablauf ansehen"
+  ],
+  [
+    "The figure shows the starting state of the sample run. Open the full trace for every step.",
+    "Фигурата показва началното състояние на примера. Отворете пълното проследяване, за да видите всички стъпки.",
+    "Die Abbildung zeigt den Anfangszustand des Beispiels. Der vollständige Ablauf enthält alle Schritte."
+  ],
+  [
+    "Linked list step viewer",
+    "Стъпки в свързания списък",
+    "Schrittanzeige für die verkettete Liste"
+  ],
+  [
+    "Previous list step",
+    "Назад в списъка",
+    "Zurück zum vorherigen Listenschritt"
+  ],
+  [
+    "Linked list step",
+    "Стъпка в свързания списък",
+    "Schritt in der verketteten Liste"
+  ],
+  [
+    "Next step in list",
+    "Следваща стъпка в списъка",
+    "Nächster Schritt in der Liste"
+  ],
+  [
+    "Binary search tree step viewer",
+    "Стъпки в двоичното дърво за търсене",
+    "Schrittanzeige für den binären Suchbaum"
+  ],
+  [
+    "Previous tree step",
+    "Назад в дървото",
+    "Zurück zum vorherigen Baumschritt"
+  ],
+  [
+    "Binary search tree step",
+    "Стъпка в двоичното дърво за търсене",
+    "Schritt im binären Suchbaum"
+  ],
+  [
+    "Next step in tree",
+    "Следваща стъпка в дървото",
+    "Nächster Schritt im Baum"
+  ],
+  [
+    "Empty linked list",
+    "Празен свързан списък",
+    "Leere verkettete Liste"
+  ],
+  [
+    "Empty binary search tree",
+    "Празно двоично дърво за търсене",
+    "Leerer binärer Suchbaum"
+  ],
+  [
+    "Pointer memory",
+    "Указатели в паметта",
+    "Zeiger im Speicher"
+  ],
+  [
+    "Search path",
+    "Път на търсенето",
+    "Suchpfad"
+  ],
+  [
+    "Path",
+    "Път",
+    "Pfad"
+  ],
+  [
+    "At the root",
+    "В корена",
+    "An der Wurzel"
+  ],
+  [
+    "Start at the head",
+    "Начало от първия възел",
+    "Am Listenkopf beginnen"
+  ],
+  [
+    "The input list is empty. The head and both working pointers are null.",
+    "Входният списък е празен. Началният и двата работни указателя са null.",
+    "Die Eingabeliste ist leer. Der Kopfzeiger und beide Arbeitszeiger stehen auf null."
+  ],
+  [
+    "Current points to the head. The reversed prefix is empty.",
+    "Указателят curr сочи към първия възел. Обърнатата част е празна.",
+    "Der Zeiger curr steht am Listenkopf. Das umgekehrte Präfix ist leer."
+  ],
+  [
+    "Save the successor",
+    "Запазване на следващия възел",
+    "Nachfolger merken"
+  ],
+  [
+    "Reverse one link",
+    "Обръщане на една връзка",
+    "Einen Verweis umkehren"
+  ],
+  [
+    "Advance the pointers",
+    "Преместване на указателите",
+    "Zeiger weiterschieben"
+  ],
+  [
+    "The previous pointer holds the new head. The unprocessed suffix is empty.",
+    "Указателят prev сочи към новото начало. Необработената част е празна.",
+    "Der Zeiger prev steht am neuen Listenkopf. Das unverarbeitete Suffix ist leer."
+  ],
+  [
+    "Return the new head",
+    "Връщане на новото начало",
+    "Neuen Listenkopf zurückgeben"
+  ],
+  [
+    "The result is an empty list. No links were written.",
+    "Резултатът е празен списък. Няма презаписани връзки.",
+    "Das Ergebnis ist eine leere Liste. Kein Verweis wurde geschrieben."
+  ],
+  [
+    "Start at the root",
+    "Начало от корена",
+    "An der Wurzel beginnen"
+  ],
+  [
+    "The tree is empty. Its root pointer is null.",
+    "Дървото е празно. Указателят към корена е null.",
+    "Der Baum ist leer. Sein Wurzelzeiger steht auf null."
+  ],
+  [
+    "The target equals the current key.",
+    "Търсеният ключ съвпада с текущия.",
+    "Der Zielschlüssel entspricht dem aktuellen Schlüssel."
+  ],
+  [
+    "Key found",
+    "Ключът е намерен",
+    "Schlüssel gefunden"
+  ],
+  [
+    "Keep the existing node",
+    "Запазване на съществуващия възел",
+    "Vorhandenen Knoten erhalten"
+  ],
+  [
+    "Key absent",
+    "Ключът отсъства",
+    "Schlüssel fehlt"
+  ],
+  [
+    "The empty tree contains no keys.",
+    "Празното дърво не съдържа ключове.",
+    "Der leere Baum enthält keine Schlüssel."
+  ],
+  [
+    "Create the root",
+    "Създаване на корен",
+    "Wurzel anlegen"
+  ],
+  [
+    "Attach a leaf",
+    "Добавяне на листо",
+    "Blatt einfügen"
+  ],
+  [
+    {
+      "pattern": "^(\\d+) nodes · tail to$"
+    },
+    "$1 възела · последният сочи към",
+    "$1 Knoten · letzter Verweis auf"
+  ],
+  [
+    {
+      "pattern": "^Floyd (\\d+) reads · Brent (\\d+)$"
+    },
+    "Флойд: $1 четения · Брент: $2",
+    "Floyd: $1 Zugriffe · Brent: $2"
+  ],
+  [
+    {
+      "pattern": "^(\\d+) nodes, tail to n subscript (\\d+), (\\d+) reads? saved$"
+    },
+    "$1 възела, последният сочи към n с долен индекс $2. Спестени четения: $3",
+    "$1 Knoten, letzter Verweis auf n mit Index $2. Eingesparte Zugriffe: $3"
+  ],
+  [
+    {
+      "pattern": "^n subscript (\\d+)$"
+    },
+    "n с долен индекс $1",
+    "n mit Index $1"
+  ],
+  [
+    {
+      "pattern": "^(\\d+) of (\\d+) link reads\\.?$"
+    },
+    "Четене $1 от $2.",
+    "Verweiszugriff $1 von $2."
+  ],
+  [
+    {
+      "pattern": "^and spans 1 node\\. Floyd uses (\\d+) link reads and Brent uses (\\d+)\\.$"
+    },
+    "и съдържа един възел. Флойд прави $1 четения на връзки, а Брент — $2.",
+    "und besteht aus einem Knoten. Floyd benötigt $1 Verweiszugriffe, Brent $2."
+  ],
+  [
+    {
+      "pattern": "^and spans (\\d+) nodes\\. Floyd uses (\\d+) link reads and Brent uses (\\d+)\\.$"
+    },
+    "и съдържа $1 възела. Флойд прави $2 четения на връзки, а Брент — $3.",
+    "und umfasst $1 Knoten. Floyd benötigt $2 Verweiszugriffe, Brent $3."
+  ],
+  [
+    {
+      "pattern": "^Both reach null\\. Floyd uses (\\d+) link reads and Brent uses (\\d+)\\. The list has no cycle\\.$"
+    },
+    "И двата алгоритъма достигат null. Флойд прави $1 четения на връзки, а Брент — $2. В списъка няма цикъл.",
+    "Beide Verfahren erreichen null. Floyd benötigt $1 Verweiszugriffe, Brent $2. Die Liste enthält keinen Zyklus."
+  ],
+  [
+    {
+      "pattern": "^Recovering the entry and period costs a further (\\d+) reads for Floyd and (\\d+) for Brent\\. The detection counters above exclude these reads\\.$"
+    },
+    "За намирането на началото и периода на цикъла са нужни още $1 четения при Флойд и $2 при Брент. Броячите за откриване не включват тези четения.",
+    "Um Zyklusanfang und Periode zu bestimmen, benötigt Floyd weitere $1 Lesezugriffe, Brent weitere $2. Die Zähler für die Erkennung enthalten diese Zugriffe nicht."
+  ],
+  [
+    {
+      "pattern": "^after (\\d+) reads\\.$"
+    },
+    "след $1 четения.",
+    "nach $1 Lesezugriffen."
+  ],
+  [
+    {
+      "pattern": "^\\. Double the window to (\\d+) reads\\.$"
+    },
+    ". Удвоете интервала до $1 четения.",
+    ". Fenster auf $1 Lesezugriffe verdoppeln."
+  ],
+  [
+    {
+      "pattern": "^The runner returns to its checkpoint after 1 link\\.$"
+    },
+    "Подвижният указател се връща в контролната точка след една връзка.",
+    "Der Laufzeiger kehrt nach einem Verweis zum Kontrollpunkt zurück."
+  ],
+  [
+    {
+      "pattern": "^The runner returns to its checkpoint after (\\d+) links\\.$"
+    },
+    "Подвижният указател се връща в контролната точка след $1 връзки.",
+    "Der Laufzeiger kehrt nach $1 Verweisen zum Kontrollpunkt zurück."
+  ],
+  [
+    {
+      "pattern": "^After a full round, the pointers coincide at n subscript (\\d+)\\.$"
+    },
+    "След завършване на стъпката указателите се срещат при n с долен индекс $1.",
+    "Nach einer vollständigen Runde treffen sich die Zeiger bei n mit Index $1."
+  ],
+  [
+    {
+      "pattern": "^Move the checkpoint to n subscript (\\d+)\\. Double the window to (\\d+) reads\\.$"
+    },
+    "Преместете контролната точка в n с долен индекс $1. Удвоете интервала до $2 четения.",
+    "Kontrollpunkt auf n mit Index $1 verschieben. Fenster auf $2 Lesezugriffe verdoppeln."
+  ],
+  [
+    {
+      "pattern": "^Move the checkpoint to n subscript (\\d+)\\.$"
+    },
+    "Преместете контролната точка в n с долен индекс $1.",
+    "Kontrollpunkt auf n mit Index $1 verschieben."
+  ],
+  [
+    {
+      "pattern": "^Double the window to (\\d+) reads\\.$"
+    },
+    "Удвоете интервала до $1 четения.",
+    "Fenster auf $1 Lesezugriffe verdoppeln."
+  ],
+  [
+    {
+      "pattern": "^Both reach null\\.$"
+    },
+    "И двата алгоритъма достигат null.",
+    "Beide Verfahren erreichen null."
+  ],
+  [
+    {
+      "pattern": "^Floyd uses (\\d+) link reads and Brent uses (\\d+)\\.$"
+    },
+    "Флойд прави $1 четения на връзки, а Брент — $2.",
+    "Floyd benötigt $1 Verweiszugriffe, Brent $2."
+  ],
+  [
+    {
+      "pattern": "^Reserve seat (\\d+)$"
+    },
+    "Запазете място $1",
+    "Platz $1 reservieren"
+  ],
+  [
+    {
+      "pattern": "^Release seat (\\d+)$"
+    },
+    "Освободете място $1",
+    "Platz $1 freigeben"
+  ],
+  [
+    {
+      "pattern": "^(\\d+) · reserved$"
+    },
+    "$1 · запазено",
+    "$1 · reserviert"
+  ],
+  [
+    {
+      "pattern": "^(\\d+) · free$"
+    },
+    "$1 · свободно",
+    "$1 · frei"
+  ],
+  [
+    {
+      "pattern": "^(\\d+) / 8 reserved$"
+    },
+    "Запазени места: $1 / 8",
+    "Reserviert: $1 / 8"
+  ],
+  [
+    {
+      "pattern": "^(\\d+) of (\\d+) seats? reserved$"
+    },
+    "Запазени места: $1 от $2",
+    "Reservierte Plätze: $1 von $2"
+  ],
+  [
+    {
+      "pattern": "^· seats (\\d+)–(\\d+)\\.$"
+    },
+    "· места $1–$2.",
+    "· Plätze $1–$2."
+  ],
+  [
+    {
+      "pattern": "^has 1 in the same interval\\. Read (\\d+) nodes? and used (\\d+) subtotals?\\.$"
+    },
+    "has 1 in the same interval. Read $1 nodes and used $2 subtotals.",
+    "enthält im selben Intervall eine Reservierung. Gelesene Knoten: $1. Verwendete Teilsummen: $2."
+  ],
+  [
+    {
+      "pattern": "^has (\\d+) in the same interval\\. Read (\\d+) nodes? and used (\\d+) subtotals?\\.$"
+    },
+    "съдържа $1 в същия интервал. Прочетени възли: $2. Използвани междинни суми: $3.",
+    "enthält im selben Intervall $1 Reservierungen. Gelesene Knoten: $2. Verwendete Teilsummen: $3."
+  ],
+  [
+    {
+      "pattern": "^\\. Seat (\\d+) released\\. Copied (\\d+) nodes and reused (\\d+)\\.$"
+    },
+    ". Място $1 е освободено. Копирани възли: $2. Използвани повторно: $3.",
+    ". Platz $1 wurde freigegeben. Kopierte Knoten: $2. Weiterverwendete Knoten: $3."
+  ],
+  [
+    {
+      "pattern": "^\\. Seat (\\d+) reserved\\. Copied (\\d+) nodes and reused (\\d+)\\.$"
+    },
+    ". Място $1 е запазено. Копирани възли: $2. Използвани повторно: $3.",
+    ". Platz $1 wurde reserviert. Kopierte Knoten: $2. Weiterverwendete Knoten: $3."
+  ],
+  [
+    {
+      "pattern": "^Reservation index for snapshot (\\d+), compared with snapshot (\\d+)\\. Reserved seats: none\\.$"
+    },
+    "Индекс на резервациите за версия $1, сравнена с версия $2. Няма запазени места.",
+    "Reservierungsindex für Version $1 im Vergleich zu Version $2. Es sind keine Plätze reserviert."
+  ],
+  [
+    {
+      "pattern": "^Reservation index for snapshot (\\d+), compared with snapshot (\\d+)\\. Reserved seats: ([\\d, ]+)\\.$"
+    },
+    "Индекс на резервациите за версия $1, сравнена с версия $2. Запазени места: $3.",
+    "Reservierungsindex für Version $1 im Vergleich zu Version $2. Reservierte Plätze: $3."
+  ],
+  [
+    {
+      "pattern": "^Finding 10 takes (\\d+) comparisons in the balanced tree and (\\d+) in the chain\\. For$"
+    },
+    "Търсенето на 10 изисква $1 сравнения в балансираното дърво и $2 във веригата. За",
+    "Die Suche nach 10 benötigt $1 Vergleiche im balancierten Baum und $2 in der Kette. Bei"
+  ],
+  [
+    {
+      "pattern": "^Step (\\d+) / (\\d+)$"
+    },
+    "Стъпка $1 / $2",
+    "Schritt $1 / $2"
+  ],
+  [
+    {
+      "pattern": "^Step (\\d+) of (\\d+)\\.$"
+    },
+    "Стъпка $1 от $2.",
+    "Schritt $1 von $2."
+  ],
+  [
+    {
+      "pattern": "^1 link write$"
+    },
+    "1 запис на връзка",
+    "1 Schreibzugriff auf einen Verweis"
+  ],
+  [
+    {
+      "pattern": "^(\\d+) link writes$"
+    },
+    "Записи на връзки: $1",
+    "Schreibzugriffe auf Verweise: $1"
+  ],
+  [
+    {
+      "pattern": "^1 comparison$"
+    },
+    "1 сравнение",
+    "1 Vergleich"
+  ],
+  [
+    {
+      "pattern": "^(\\d+) comparisons$"
+    },
+    "$1 сравнения",
+    "$1 Vergleiche"
+  ],
+  [
+    {
+      "pattern": "^(-?\\d+) is the tail\\. Save null before changing its link\\.$"
+    },
+    "Възелът със стойност $1 е последен. Запазете null, преди да промените връзката му.",
+    "Der Knoten mit dem Wert $1 ist das Listenende. Sein Nachfolger ist null. Speichern Sie diesen Wert, bevor Sie den Verweis umkehren."
+  ],
+  [
+    {
+      "pattern": "^Save the link from (-?\\d+) to (-?\\d+) so the suffix stays reachable\\.$"
+    },
+    "Запазете връзката от $1 към $2, за да остане достъпна останалата част.",
+    "Den Verweis von $1 auf $2 merken, damit das Suffix erreichbar bleibt."
+  ],
+  [
+    {
+      "pattern": "^(-?\\d+) now points to null\\. It will be the tail of the result\\.$"
+    },
+    "Възелът със стойност $1 вече сочи към null. Той ще е последен в обърнатия списък.",
+    "Der Knoten mit dem Wert $1 verweist jetzt auf null. Er wird das Ende der umgekehrten Liste."
+  ],
+  [
+    {
+      "pattern": "^(-?\\d+) now points back to (-?\\d+)\\.$"
+    },
+    "Възелът със стойност $1 вече сочи назад към $2.",
+    "Der Knoten mit dem Wert $1 verweist jetzt zurück auf $2."
+  ],
+  [
+    {
+      "pattern": "^Previous holds the reversed prefix\\. Current moves to (-?\\d+)\\.$"
+    },
+    "Указателят prev сочи към обърнатата част. Указателят curr се премества в $1.",
+    "Der Zeiger prev steht am umgekehrten Präfix. Der Zeiger curr rückt zu $1 vor."
+  ],
+  [
+    {
+      "pattern": "^The head is (-?\\d+)\\. Every original node is reachable in reverse order\\.$"
+    },
+    "Новото начало е възелът със стойност $1. Всички първоначални възли са достъпни в обратен ред.",
+    "Der neue Listenkopf hat den Wert $1. Alle ursprünglichen Knoten sind in umgekehrter Reihenfolge erreichbar."
+  ],
+  [
+    {
+      "pattern": "^The first comparison will be with the root, (-?\\d+)\\.$"
+    },
+    "Първото сравнение е с ключа в корена: $1.",
+    "Der erste Vergleich erfolgt mit dem Wurzelschlüssel $1."
+  ],
+  [
+    {
+      "pattern": "^Compare with (-?\\d+)$"
+    },
+    "Сравнение с $1",
+    "Vergleich mit $1"
+  ],
+  [
+    {
+      "pattern": "^(-?\\d+) is smaller than (-?\\d+)\\. Follow its left child\\.$"
+    },
+    "$1 е по-малко от $2. Преминете към левия наследник.",
+    "$1 ist kleiner als $2. Weiter zum linken Kindknoten."
+  ],
+  [
+    {
+      "pattern": "^(-?\\d+) is larger than (-?\\d+)\\. Follow its right child\\.$"
+    },
+    "$1 е по-голямо от $2. Преминете към десния наследник.",
+    "$1 ist größer als $2. Weiter zum rechten Kindknoten."
+  ],
+  [
+    {
+      "pattern": "^(-?\\d+) is stored at this node\\.$"
+    },
+    "Този възел съдържа ключа $1.",
+    "Dieser Knoten enthält den Schlüssel $1."
+  ],
+  [
+    {
+      "pattern": "^(-?\\d+) is already present\\. The tree stores each key once\\.$"
+    },
+    "Ключът $1 вече е записан. Всеки ключ присъства в дървото само веднъж.",
+    "Der Schlüssel $1 ist bereits vorhanden. Jeder Schlüssel kommt im Baum nur einmal vor."
+  ],
+  [
+    {
+      "pattern": "^The left child of (-?\\d+) is null\\. The search ends here\\.$"
+    },
+    "Левият наследник на $1 е null. Търсенето приключва тук.",
+    "Der linke Kindverweis von $1 ist null. Hier endet die Suche."
+  ],
+  [
+    {
+      "pattern": "^The right child of (-?\\d+) is null\\. The search ends here\\.$"
+    },
+    "Десният наследник на $1 е null. Търсенето приключва тук.",
+    "Der rechte Kindverweis von $1 ist null. Hier endet die Suche."
+  ],
+  [
+    {
+      "pattern": "^(-?\\d+) becomes the root of the tree\\.$"
+    },
+    "Възелът с ключ $1 става корен на дървото.",
+    "Der Knoten mit dem Schlüssel $1 wird zur Wurzel."
+  ],
+  [
+    {
+      "pattern": "^(-?\\d+) becomes the left child of (-?\\d+)\\.$"
+    },
+    "$1 става ляв наследник на $2.",
+    "$1 wird zum linken Kind von $2."
+  ],
+  [
+    {
+      "pattern": "^(-?\\d+) becomes the right child of (-?\\d+)\\.$"
+    },
+    "$1 става десен наследник на $2.",
+    "$1 wird zum rechten Kind von $2."
+  ],
+  [
+    {
+      "pattern": "^n subscript (\\d+) points to n subscript (\\d+)\\.?$"
+    },
+    "n с долен индекс $1 сочи към n с долен индекс $2.",
+    "n mit Index $1 verweist auf n mit Index $2."
+  ],
+  [
+    {
+      "pattern": "^n subscript (\\d+) points to null\\.?$"
+    },
+    "n с долен индекс $1 сочи към null.",
+    "n mit Index $1 verweist auf null."
+  ],
+  [
+    {
+      "pattern": "^n subscript (\\d+) with value (-?\\d+) points to n subscript (\\d+)\\.?$"
+    },
+    "n с долен индекс $1 и стойност $2 сочи към n с долен индекс $3.",
+    "n mit Index $1 und Wert $2 verweist auf n mit Index $3."
+  ],
+  [
+    {
+      "pattern": "^n subscript (\\d+) with value (-?\\d+) points to null\\.?$"
+    },
+    "n с долен индекс $1 и стойност $2 сочи към null.",
+    "n mit Index $1 und Wert $2 verweist auf null."
+  ],
+  [
+    {
+      "pattern": "^(-?\\d+): left empty, right empty\\.?$"
+    },
+    "$1: липсват и двата наследника.",
+    "$1: beide Kindverweise leer."
+  ],
+  [
+    {
+      "pattern": "^(-?\\d+): left (-?\\d+), right empty\\.?$"
+    },
+    "$1: ляв наследник $2, няма десен наследник.",
+    "$1: links $2, rechts leer."
+  ],
+  [
+    {
+      "pattern": "^(-?\\d+): left empty, right (-?\\d+)\\.?$"
+    },
+    "$1: няма ляв наследник, десен наследник $2.",
+    "$1: links leer, rechts $2."
+  ],
+  [
+    {
+      "pattern": "^(-?\\d+): left (-?\\d+), right (-?\\d+)\\.?$"
+    },
+    "$1: ляв наследник $2, десен наследник $3.",
+    "$1: links $2, rechts $3."
+  ],
+  [
+    "Fast reads",
+    "Бързият указател чете",
+    "Der schnelle Zeiger liest"
+  ],
+  [
+    {
+      "pattern": "^Fast at n subscript (\\d+)\\.$"
+    },
+    "Бързият указател е в n с долен индекс $1.",
+    "Der schnelle Zeiger steht bei n mit Index $1."
+  ],
+  [
+    {
+      "pattern": "^Fast at null\\.$"
+    },
+    "Бързият указател е null.",
+    "Der schnelle Zeiger steht auf null."
+  ],
+  [
+    {
+      "pattern": "^Fast reads n subscript (\\d+)\\.next and reaches n subscript (\\d+)\\.$"
+    },
+    "Бързият указател чете next на n с долен индекс $1 и достига n с долен индекс $2.",
+    "Der schnelle Zeiger liest next von n mit Index $1 und erreicht n mit Index $2."
+  ],
+  [
+    {
+      "pattern": "^Fast reads n subscript (\\d+)\\.next and reaches null\\.$"
+    },
+    "Бързият указател чете next на n с долен индекс $1 и достига null.",
+    "Der schnelle Zeiger liest next von n mit Index $1 und erreicht null."
+  ],
+  [
+    "Slow reads",
+    "Бавният указател чете",
+    "Der langsame Zeiger liest"
+  ],
+  [
+    {
+      "pattern": "^Slow at n subscript (\\d+)\\.$"
+    },
+    "Бавният указател е в n с долен индекс $1.",
+    "Der langsame Zeiger steht bei n mit Index $1."
+  ],
+  [
+    {
+      "pattern": "^Slow at null\\.$"
+    },
+    "Бавният указател е null.",
+    "Der langsame Zeiger steht auf null."
+  ],
+  [
+    {
+      "pattern": "^Slow reads n subscript (\\d+)\\.next and reaches n subscript (\\d+)\\.$"
+    },
+    "Бавният указател чете next на n с долен индекс $1 и достига n с долен индекс $2.",
+    "Der langsame Zeiger liest next von n mit Index $1 und erreicht n mit Index $2."
+  ],
+  [
+    {
+      "pattern": "^Slow reads n subscript (\\d+)\\.next and reaches null\\.$"
+    },
+    "Бавният указател чете next на n с долен индекс $1 и достига null.",
+    "Der langsame Zeiger liest next von n mit Index $1 und erreicht null."
+  ],
+  [
+    "Runner reads",
+    "Подвижният указател чете",
+    "Der Laufzeiger liest"
+  ],
+  [
+    {
+      "pattern": "^Runner at n subscript (\\d+)\\.$"
+    },
+    "Подвижният указател е в n с долен индекс $1.",
+    "Der Laufzeiger steht bei n mit Index $1."
+  ],
+  [
+    {
+      "pattern": "^Runner at null\\.$"
+    },
+    "Подвижният указател е null.",
+    "Der Laufzeiger steht auf null."
+  ],
+  [
+    {
+      "pattern": "^Runner reads n subscript (\\d+)\\.next and reaches n subscript (\\d+)\\.$"
+    },
+    "Подвижният указател чете next на n с долен индекс $1 и достига n с долен индекс $2.",
+    "Der Laufzeiger liest next von n mit Index $1 und erreicht n mit Index $2."
+  ],
+  [
+    {
+      "pattern": "^Runner reads n subscript (\\d+)\\.next and reaches null\\.$"
+    },
+    "Подвижният указател чете next на n с долен индекс $1 и достига null.",
+    "Der Laufzeiger liest next von n mit Index $1 und erreicht null."
+  ],
+  [
+    "Checkpoint reads",
+    "Контролната точка чете",
+    "Der Kontrollpunkt liest"
+  ],
+  [
+    {
+      "pattern": "^Checkpoint at n subscript (\\d+)\\.$"
+    },
+    "Контролната точка е в n с долен индекс $1.",
+    "Der Kontrollpunkt steht bei n mit Index $1."
+  ],
+  [
+    {
+      "pattern": "^Checkpoint at null\\.$"
+    },
+    "Контролната точка е null.",
+    "Der Kontrollpunkt steht auf null."
+  ],
+  [
+    {
+      "pattern": "^Checkpoint reads n subscript (\\d+)\\.next and reaches n subscript (\\d+)\\.$"
+    },
+    "Контролната точка чете next на n с долен индекс $1 и достига n с долен индекс $2.",
+    "Der Kontrollpunkt liest next von n mit Index $1 und erreicht n mit Index $2."
+  ],
+  [
+    {
+      "pattern": "^Checkpoint reads n subscript (\\d+)\\.next and reaches null\\.$"
+    },
+    "Контролната точка чете next на n с долен индекс $1 и достига null.",
+    "Der Kontrollpunkt liest next von n mit Index $1 und erreicht null."
+  ],
+  [
+    {
+      "pattern": "^Floyd after (\\d+) link reads\\.$"
+    },
+    "Флойд след $1 четения на връзки.",
+    "Floyd nach $1 Verweiszugriffen."
+  ],
+  [
+    {
+      "pattern": "^Brent after (\\d+) link reads\\.$"
+    },
+    "Брент след $1 четения на връзки.",
+    "Brent nach $1 Verweiszugriffen."
+  ],
+  [
+    {
+      "pattern": "^(𝑉[₀₁₂₃₄₅₆₇₈₉]+) · Opening$"
+    },
+    "$1 · Начален план",
+    "$1 · Ausgangsplan"
+  ],
+  [
+    {
+      "pattern": "^· Opening$"
+    },
+    "· Начален план",
+    "· Ausgangsplan"
+  ],
+  [
+    {
+      "pattern": "^V subscript (\\d+) · Opening$"
+    },
+    "V с долен индекс $1 · Начален план",
+    "V mit Index $1 · Ausgangsplan"
+  ],
+  [
+    {
+      "pattern": "^(𝑉[₀₁₂₃₄₅₆₇₈₉]+) · Reserve (\\d+)$"
+    },
+    "$1 · Запазване на място $2",
+    "$1 · Reservierung von Platz $2"
+  ],
+  [
+    {
+      "pattern": "^· Reserve (\\d+)$"
+    },
+    "· Запазване на място $1",
+    "· Reservierung von Platz $1"
+  ],
+  [
+    {
+      "pattern": "^V subscript (\\d+) · Reserve (\\d+)$"
+    },
+    "V с долен индекс $1 · Запазване на място $2",
+    "V mit Index $1 · Reservierung von Platz $2"
+  ],
+  [
+    {
+      "pattern": "^(𝑉[₀₁₂₃₄₅₆₇₈₉]+) · Release (\\d+)$"
+    },
+    "$1 · Освобождаване на място $2",
+    "$1 · Freigabe von Platz $2"
+  ],
+  [
+    {
+      "pattern": "^· Release (\\d+)$"
+    },
+    "· Освобождаване на място $1",
+    "· Freigabe von Platz $1"
+  ],
+  [
+    {
+      "pattern": "^V subscript (\\d+) · Release (\\d+)$"
+    },
+    "V с долен индекс $1 · Освобождаване на място $2",
+    "V mit Index $1 · Freigabe von Platz $2"
+  ],
+  [
+    "The fast pointer reached null.",
+    "Бързият указател достигна null.",
+    "Der schnelle Zeiger hat null erreicht."
+  ],
+  [
+    "The runner reached null.",
+    "Подвижният указател достигна null.",
+    "Der Laufzeiger hat null erreicht."
+  ],
+  [
+    "There is no cycle.",
+    "Няма цикъл.",
+    "Die Liste enthält keinen Zyklus."
+  ],
+  [
+    "The list has no cycle.",
+    "В списъка няма цикъл.",
+    "Die Liste enthält keinen Zyklus."
+  ]
+]

@@ -1,0 +1,127 @@
+name: Check portfolio
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run check
+      - run: npm test
+      - run: python3 -B tests/native/test_reference_check.py
+      - run: npm run test:native
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Test the downloadable geometry toolkit
+        working-directory: projects/geometry-engine
+        run: |
+          mvn -B verify
+          java -jar target/geometry-lab-1.0.0.jar
+      - name: Check the Swing invoice client
+        run: |
+          javac --release 17 -d "$RUNNER_TEMP" public/downloads/InvoiceReview.java tests/native/InvoiceReviewCheck.java
+          java -Djava.awt.headless=true -cp "$RUNNER_TEMP" InvoiceReviewCheck
+      - run: npm run build
+      - run: npm run verify
+      - run: npm run verify:downloads
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:e2e -- --workers=2
+
+  case-studies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: NikolaT24/Geometry-Java-Project
+          ref: 9e3ee04a60f33306accf110567e4faa0660cba5e
+          path: upstream/geometry
+      - name: Compare bundled Java sources, tests and Maven configuration with Geometry Lab
+        run: |
+          diff -ru upstream/geometry/src projects/geometry-engine/src
+          cmp upstream/geometry/pom.xml projects/geometry-engine/pom.xml
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: NikolaT24/Eventy_OOP_Practicum
+          ref: 946247c6b06a240ad0b1432a9df30021e727b215
+          path: upstream/eventy
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: NikolaT24/Eventy_OOP_Practicum
+          ref: c19300ca428d4995d5a296d6e24d6c28bbc8efba
+          path: upstream/eventy-original
+      - name: Build Eventy and check both reservation implementations
+        env:
+          CXX: g++-14
+        run: bash tests/native/check-eventy.sh upstream/eventy upstream/eventy-original
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: NikolaT24/Data-Mining
+          ref: d519a4a23eb0ecb290f69d93d8f8a02058c7f1b7
+          path: upstream/mining
+          sparse-checkout: |
+            Practicum/Final-Project/mega-data-mining-suite.py
+            repurchase/results.json
+          sparse-checkout-cone-mode: false
+      - name: Compare the ten displayed budgets with the published holdout
+        run: cmp scripts/forecast-results.json upstream/mining/repurchase/results.json
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: NikolaT24/Paper-Trail
+          ref: e4547b5afbe69f3b8be2aceb430fad6c6db105cd
+          path: upstream/paper
+          sparse-checkout: |
+            benchmark
+            src/evidence
+            tests
+      - name: Check the public procurement study against the repository
+        run: |
+          diff -ru upstream/paper/benchmark scripts/paper-trail/standalone/benchmark
+          diff -ru upstream/paper/src/evidence src/evidence
+          for test in upstream/paper/tests/evidence-*.test.mjs; do
+            cmp "$test" "tests/${test##*/}"
+          done
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install the pinned scientific Python environment
+        run: |
+          python -m pip install uv
+          uv export --script public/downloads/mining-baseline.py --format requirements.txt -o "$RUNNER_TEMP/mining.txt" --quiet
+          python -m pip install --require-hashes -r "$RUNNER_TEMP/mining.txt"
+      - name: Compare the standalone evaluation with the original project
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          MPLBACKEND: Agg
+        run: |
+          python public/downloads/mining-baseline.py > "$RUNNER_TEMP/standalone.json"
+          python public/downloads/mining-baseline.py upstream/mining/Practicum/Final-Project/mega-data-mining-suite.py > "$RUNNER_TEMP/original.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          work = Path(os.environ["RUNNER_TEMP"])
+          standalone = json.loads((work / "standalone.json").read_text())
+          original = json.loads((work / "original.json").read_text())
+          assert standalone["mean_training_fold_metrics"] == original["mean_training_fold_metrics"]
+          assert standalone["mean_training_fold_metrics"]["roc_auc"] == 0.89178
+          assert standalone["mean_training_fold_metrics"]["f1"] == 0.55915
+          assert standalone["pca_shape"] == original["pca_shape"] == [30_000, 2]
+          PY
+      - name: Check that the selected DBSCAN radius is used for the assignments
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          MPLBACKEND: Agg
+        run: python public/downloads/mining-clustering-check.py upstream/mining/Practicum/Final-Project/mega-data-mining-suite.py

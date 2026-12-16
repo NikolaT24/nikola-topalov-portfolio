@@ -1,0 +1,70 @@
+{
+  "repository": "https://github.com/NikolaT24/Eventy_OOP_Practicum",
+  "revisions": {
+    "original": "c19300ca428d4995d5a296d6e24d6c28bbc8efba",
+    "patched": "178c0c87e8ff6dc8196c158a21378819b18b4f1c"
+  },
+  "comparison": "Unmodified checkouts, alternating the original scan and current sorted search. The patched key denotes the current GitHub revision.",
+  "compiler": "GCC 14.2.0",
+  "flags": "-std=c++23 -O2",
+  "architecture": "x86_64",
+  "runnerSha256": "9058e2da77f7bfc13deac42ccfed40cec15f938cc0c3d503d9c97ff6cdbdb7bb",
+  "implementationSha256": "c7db0d1ba6e88dcf18f3d8055e1f7defb445ba57104089a610c38d33d55bee47",
+  "checksSha256": "ee673e84c0791105e696d7d1f26cc6d326aae8e9e509d4c7bb54a9d10953ef38",
+  "sizes": [
+    64,
+    512,
+    4096
+  ],
+  "samplesPerProcess": 11,
+  "pairedRuns": 3,
+  "oracleCases": 2000,
+  "rawMedianNs": {
+    "original": [
+      [
+        4670,
+        292418,
+        19838211
+      ],
+      [
+        5855,
+        273431,
+        21907666
+      ],
+      [
+        4390,
+        303346,
+        21974476
+      ]
+    ],
+    "patched": [
+      [
+        1116,
+        13092,
+        157927
+      ],
+      [
+        1414,
+        17004,
+        311268
+      ],
+      [
+        1731,
+        20689,
+        231699
+      ]
+    ]
+  },
+  "medianNs": {
+    "original": [
+      4670,
+      292418,
+      21907666
+    ],
+    "patched": [
+      1414,
+      17004,
+      231699
+    ]
+  }
+}

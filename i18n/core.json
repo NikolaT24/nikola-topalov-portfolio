@@ -1,0 +1,153 @@
+[
+  [
+    "Page not found — Nikola Topalov",
+    "Страницата не е намерена — Никола Топалов",
+    "Seite nicht gefunden — Nikola Topalov"
+  ],
+  [
+    "Page not found.",
+    "Страницата не е намерена.",
+    "Seite nicht gefunden."
+  ],
+  [
+    "The address does not match a page in the portfolio.",
+    "На този адрес няма страница от портфолиото.",
+    "Unter dieser Adresse gibt es keine Seite im Portfolio."
+  ],
+  [
+    "Return to Nikola Topalov’s project index.",
+    "Към проектите на Никола Топалов.",
+    "Zur Projektübersicht von Nikola Topalov."
+  ],
+  [
+    "Explore projects",
+    "Разгледайте проектите",
+    "Projekte ansehen"
+  ],
+  [
+    "Nikola Topalov, software engineering student building APIs and client tools",
+    "Никола Топалов, студент по софтуерно инженерство, който разработва API и клиентски приложения",
+    "Nikola Topalov, Student der Softwaretechnik und Entwickler von APIs und Client-Anwendungen"
+  ],
+  [
+    "PLANAR PROJECTION",
+    "РАВНИННА ПРОЕКЦИЯ",
+    "PROJEKTION AUF DIE BILDEBENE"
+  ],
+  [
+    {
+      "pattern": "^(\\d+) rim samples$"
+    },
+    "$1 точки по контура",
+    "$1 Randpunkte"
+  ],
+  [
+    {
+      "pattern": "^(\\d+) hull vertices$"
+    },
+    "$1 върха на обвивката",
+    "$1 Eckpunkte der Hülle"
+  ],
+  [
+    "STAGE",
+    "СЦЕНА",
+    "BÜHNE"
+  ],
+  [
+    "ASSIGNED SEATING",
+    "НОМЕРИРАНИ МЕСТА",
+    "NUMMERIERTE PLÄTZE"
+  ],
+  [
+    "SECTION PLAN",
+    "ПЛАН НА СЕКТОРА",
+    "SAALPLAN"
+  ],
+  [
+    "Rows A–D",
+    "Редове A–D",
+    "Reihen A–D"
+  ],
+  [
+    "C3 / C4 occupied",
+    "C3 / C4 заети",
+    "C3 / C4 belegt"
+  ],
+  [
+    "DOCUMENT MATCHING",
+    "СЪПОСТАВЯНЕ НА ДОКУМЕНТИ",
+    "BELEGABGLEICH"
+  ],
+  [
+    "HTTP 409 / quantity",
+    "HTTP 409 / количество",
+    "HTTP 409 / Menge"
+  ],
+  [
+    "QUANTITY",
+    "КОЛИЧЕСТВО",
+    "MENGE"
+  ],
+  [
+    "VARIANCE",
+    "РАЗЛИКА",
+    "DIFFERENZ"
+  ],
+  [
+    "GAUSSIAN DENSITY",
+    "ГАУСОВА ПЛЪТНОСТ",
+    "GAUSSSCHE DICHTEFUNKTION"
+  ],
+  [
+    {
+      "pattern": "^(\\d+) observations$"
+    },
+    "$1 наблюдения",
+    "$1 Beobachtungen"
+  ],
+  [
+    "Seed 42",
+    "Начална стойност 42",
+    "Startwert 42"
+  ],
+  [
+    "Software Engineering Student",
+    "Студент по софтуерно инженерство",
+    "Student der Softwaretechnik"
+  ],
+  [
+    "Nikola",
+    "Никола",
+    "Nikola"
+  ],
+  [
+    "Topalov",
+    "Топалов",
+    "Topalov"
+  ],
+  [
+    "Nikola Topalov",
+    "Никола Топалов",
+    "Nikola Topalov"
+  ],
+  [
+    "Client applications",
+    "Клиентски приложения",
+    "Client-Anwendungen"
+  ],
+  [
+    "C++ concurrency",
+    "Конкурентно програмиране на C++",
+    "Nebenläufigkeit in C++"
+  ],
+  [
+    "Data structures and algorithms",
+    "Структури от данни и алгоритми",
+    "Datenstrukturen und Algorithmen"
+  ],
+  [
+    "Breadcrumb",
+    "Път до страницата",
+    "Navigationspfad"
+  ]
+]

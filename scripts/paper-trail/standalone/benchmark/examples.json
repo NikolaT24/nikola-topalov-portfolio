@@ -1,0 +1,78 @@
+[
+  {
+    "title": "Service Desk and End User Compute Services",
+    "expected": {
+      "ocid": "ocds-b5fd17-0760cbf5-6195-45a8-9c04-43ea0f38169a",
+      "gbp": "563110.1",
+      "title": "Service Desk and End User Compute Services"
+    },
+    "bm25": {
+      "ocid": "ocds-b5fd17-1b6d2b6c-ccb5-49d1-95d9-8b0ef75e8615",
+      "gbp": "74250",
+      "title": "Service Transition Manager"
+    },
+    "reranked": {
+      "ocid": "ocds-b5fd17-0760cbf5-6195-45a8-9c04-43ea0f38169a",
+      "gbp": "563110.1",
+      "title": "Service Desk and End User Compute Services"
+    },
+    "review": true
+  },
+  {
+    "title": "WNC Smart Travel Corridors",
+    "expected": {
+      "ocid": "ocds-b5fd17-4c5e1d2a-aa4d-40c0-9604-3fab3f870b4c",
+      "gbp": "52000",
+      "title": "WNC Smart Travel Corridors"
+    },
+    "bm25": {
+      "ocid": "ocds-b5fd17-4c5e1d2a-aa4d-40c0-9604-3fab3f870b4c",
+      "gbp": "52000",
+      "title": "WNC Smart Travel Corridors"
+    },
+    "reranked": {
+      "ocid": "ocds-b5fd17-8e92c68c-82c5-41e6-92d3-223a2e4bf99b",
+      "gbp": "79500",
+      "title": "Development of an Active Travel Plan or LCWIP"
+    },
+    "review": true
+  },
+  {
+    "title": "Apple IPads including Accessories",
+    "expected": {
+      "ocid": "ocds-b5fd17-14e84e9c-03b4-4db9-9e4c-bc2920e13145",
+      "gbp": "34686",
+      "title": "Apple IPads including Accessories"
+    },
+    "bm25": {
+      "ocid": "ocds-b5fd17-41e07957-462f-479d-8eb0-8f7720dc8ee6",
+      "gbp": "1000000",
+      "title": "Direct Award for the Provision of Apple Branded products under the HEPCW Apple Framework"
+    },
+    "reranked": {
+      "ocid": "ocds-b5fd17-41e07957-462f-479d-8eb0-8f7720dc8ee6",
+      "gbp": "1000000",
+      "title": "Direct Award for the Provision of Apple Branded products under the HEPCW Apple Framework"
+    },
+    "review": false
+  },
+  {
+    "title": "Dolgellau Fire Station Heating Upgrade",
+    "expected": {
+      "ocid": "ocds-b5fd17-02852fac-b9f6-4088-9298-8c691755a296",
+      "gbp": "70000",
+      "title": "Dolgellau Fire Station Heating Upgrade"
+    },
+    "bm25": {
+      "ocid": "ocds-b5fd17-02852fac-b9f6-4088-9298-8c691755a296",
+      "gbp": "70000",
+      "title": "Dolgellau Fire Station Heating Upgrade"
+    },
+    "reranked": {
+      "ocid": "ocds-b5fd17-02852fac-b9f6-4088-9298-8c691755a296",
+      "gbp": "70000",
+      "title": "Dolgellau Fire Station Heating Upgrade"
+    },
+    "review": false
+  }
+]

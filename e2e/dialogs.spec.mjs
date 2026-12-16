@@ -1,0 +1,60 @@
+import { test, expect } from "./fixture.mjs";
+
+for (const [path, résumé] of [
+  ["/", "View résumé"],
+  ["/de/", "Lebenslauf ansehen"],
+]) {
+  test(`${path} search finds CV and project technologies even with a held shortcut`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const search = page.locator("#palette-input");
+    const opener = page.locator(".mast .nav-resume");
+    await opener.focus();
+    await page.keyboard.down("Control");
+    await page.keyboard.down("k");
+    await expect(search).toBeFocused();
+    await page.keyboard.down("k");
+    await page.keyboard.up("k");
+    await page.keyboard.up("Control");
+    await expect(search).toBeFocused();
+    for (const [query, expected] of [
+      ["CV", résumé],
+      ["C++", "Eventy"],
+      ["Java Maven", "Geometry Engine"],
+      ["PCA Python", "Data Mining Suite"],
+      ["Python DBSCAN", "Data Mining Suite"],
+      ["pandas K-means", "Data Mining Suite"],
+    ]) {
+      await search.fill(query);
+      await expect(
+        page.locator("#palette-list").getByRole("option", { selected: true }),
+      ).toContainText(expected);
+    }
+    await search.fill("no matching project");
+    await expect(search).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator("#palette-list")).toBeHidden();
+    await search.press("Escape");
+    await expect(page.locator("#palette")).toBeHidden();
+    await expect(opener).toBeFocused();
+  });
+}
+
+test("terminal history keeps an unsubmitted command at either end", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator('[data-open="terminal"]').click();
+  const command = page.locator("#terminal-input");
+  await command.fill("pwd");
+  await command.press("ArrowUp");
+  await expect(command).toHaveValue("pwd");
+  await command.press("Enter");
+  await command.fill("intersect 1 1 -3");
+  await command.press("ArrowDown");
+  await expect(command).toHaveValue("intersect 1 1 -3");
+  await command.press("ArrowUp");
+  await expect(command).toHaveValue("pwd");
+  await command.press("ArrowDown");
+  await expect(command).toHaveValue("intersect 1 1 -3");
+});

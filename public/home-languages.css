@@ -1,0 +1,18 @@
+/* The final column of the topic map is anchored at 89%. Give its longer
+   labels a little more room against the edge at small tablet widths. */
+@media (min-width: 43.751rem) and (max-width: 53rem) {
+  :is(html[lang="bg"], html[lang="de"])
+    #map
+    :is(
+      [data-concept="invoice"],
+      [data-concept="reservations"],
+      [data-concept="insertion"],
+      [data-concept="forms"],
+      [data-concept="orientation"],
+      [data-concept="evaluation"]
+    )
+    .atlas-label {
+    position: relative;
+    inset-inline-end: 1rem;
+  }
+}
