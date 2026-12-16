@@ -12,14 +12,25 @@ test("the first project link has a continuous tap target and opens its evidence"
     const stack = page.locator('[data-work-row="paper-trail"] .row-stack');
     await expect(stack).toContainText(label);
     const action = page.locator(".recruiter-example a");
-    const target = await action.evaluate((el) => {
-      const { x, y, width, height } = el.getBoundingClientRect();
-      const center = document.elementFromPoint(x + width / 2, y + height / 2);
-      return (
-        el.contains(center) && el.getClientRects().length === 1 && height >= 44
-      );
-    });
-    expect(target).toBe(true);
+    // Font substitution can reflow the heading above this link on tablets.
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    await action.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        action.evaluate((el) => {
+          const { x, y, width, height } = el.getBoundingClientRect();
+          const center = document.elementFromPoint(
+            x + width / 2,
+            y + height / 2,
+          );
+          return {
+            receivesTap: el.contains(center),
+            rects: el.getClientRects().length,
+            tallEnough: height >= 44,
+          };
+        }),
+      )
+      .toEqual({ receivesTap: true, rects: 1, tallEnough: true });
     await action.click();
     await expect(page).toHaveURL(
       new RegExp(prefix + "/work/paper-trail/#translation$"),

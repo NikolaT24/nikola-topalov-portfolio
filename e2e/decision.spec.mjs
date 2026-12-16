@@ -122,7 +122,16 @@ test("an incomplete decision response cannot partially replace the visible findi
       }),
     { times: 1 },
   );
-  await page.locator('#decision [data-bit="8"]').check();
+  // The rejected response can restore the old mask before check() returns.
+  const credit = page.locator('#decision [data-bit="8"]');
+  await expect(credit).not.toBeChecked();
+  const response = page.waitForResponse("**/api/v1/evidence/decision?mask=15");
+  await credit.click();
+  expect(await (await response).json()).toEqual({
+    mask: 15,
+    verdict: "consistent",
+    alternatives: [],
+  });
   await expect(page.locator("#decision-retry")).toBeVisible();
   await expect(page.locator("#decision-reading")).toHaveAttribute(
     "data-state",
@@ -135,6 +144,7 @@ test("an incomplete decision response cannot partially replace the visible findi
     "data-state",
     "consistent",
   );
+  await expect(credit).toBeChecked();
   await expect(page).toHaveURL(/evidence=15#decision$/);
 });
 
