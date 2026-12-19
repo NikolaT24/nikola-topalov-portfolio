@@ -2,6 +2,8 @@ import { printCaptions } from "./print-captions.ts";
 import { translateText } from "./localize.ts";
 import { all, get, versionText } from "./dom.ts";
 
+export const spreadQuery = "(min-width: 841px) and (hover: hover)";
+
 /** Each row remains a normal case-study link. Its focus or pointer selects the illustrated preview. */
 export function mountProjectIndex() {
   const panel = get("#work");
@@ -68,7 +70,10 @@ export function mountProjectIndex() {
       pointerAt = NaN;
       select(row);
     });
-    row.addEventListener("pointerdown", () => pointAt(row));
+    row.addEventListener("pointerdown", (event) => {
+      // A finger touching a project usually starts a scroll, not a selection.
+      if (event.pointerType !== "touch") pointAt(row);
+    });
   }
   for (const control of filters)
     control.addEventListener("click", () => {
@@ -97,6 +102,7 @@ export function mountProjectIndex() {
 /** Start each entrance just before its content reaches the viewport. The static page is visible throughout. */
 export function mountEntrances(): void {
   if (!("IntersectionObserver" in window)) return;
+  const spread = matchMedia(spreadQuery);
   const preference = matchMedia("(prefers-reduced-motion: reduce)");
   const observer = new IntersectionObserver(
     (entries) => {
@@ -107,6 +113,7 @@ export function mountEntrances(): void {
         // Keep deep links, focus changes and restored positions visually settled.
         if (
           preference.matches ||
+          (!spread.matches && node.matches(".index-link")) ||
           document.visibilityState === "hidden" ||
           entry.boundingClientRect.top < innerHeight * 0.55 ||
           node.matches(":target") ||

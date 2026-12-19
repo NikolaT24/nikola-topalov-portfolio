@@ -359,7 +359,7 @@
 
 /* Only the engraved orbits move. The photograph, the reveal slider and
    the type share a stationary plane, including during a manual scrub. */
-@media screen and (prefers-reduced-motion: no-preference) {
+@media screen and (min-width: 841px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
   .recruiter-plate .about-reveal::before {
     transform: translate(-50%, calc(-50% + var(--unwind, 0) * 11%))
       rotate(calc((var(--cover-turn, 0) + var(--unwind, 0) * 32) * 1deg))

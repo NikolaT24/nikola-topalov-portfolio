@@ -366,39 +366,6 @@
     transform-origin: top;
     animation: print-marker 460ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  @keyframes unfold-print {
-    from {
-      clip-path: inset(0 0 52% round 0.6rem);
-    }
-    to {
-      clip-path: inset(0 round 0.6rem);
-    }
-  }
-  #work .index-link.editorial-enter:not(:focus-within) .index-thumb {
-    animation: unfold-print 620ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-}
-
-/* On touch layouts the project print itself follows the viewport into place.
-   Keyboard focus bypasses the mask. Short landscape windows get the full print. */
-@media screen and (prefers-reduced-motion: no-preference) and (min-height: 32rem) {
-  @supports (animation-timeline: view()) and
-    (animation-range: entry 0% entry 75%) {
-    @keyframes open-frame {
-      from {
-        clip-path: inset(0 6% 0 round 1.8rem);
-      }
-      to {
-        clip-path: inset(0 round 0.6rem);
-      }
-    }
-    #work .index-link:not(:focus-within) .index-thumb,
-    #work .index-link.editorial-enter:not(:focus-within) .index-thumb {
-      animation: open-frame linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 75%;
-    }
-  }
 }
 
 #feature-caption var,

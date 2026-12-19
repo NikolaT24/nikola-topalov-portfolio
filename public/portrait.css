@@ -86,13 +86,10 @@
   max-height: 100%;
 }
 .photograph-dialog::backdrop {
-  background: #101c17ed;
+  background: rgb(14 14 17 / 96%);
 }
 .full-print-mat {
-  padding: 0.45rem;
-  background: var(--folio-green);
-  color: var(--folio-paper);
-  border: 1px solid #678577;
+  color: #fff;
 }
 .full-print-mat img {
   display: block;
@@ -113,7 +110,7 @@
   font-size: 0.91rem;
 }
 .full-print-foot button {
-  min-height: 2.45rem;
+  min-height: 2.75rem;
   display: flex;
   align-items: center;
   gap: 0.35rem;
@@ -121,7 +118,7 @@
 }
 .full-print-foot button:focus-visible {
   outline-offset: -2px;
-  outline-color: var(--folio-lime);
+  outline-color: var(--cover-copper, #ffc597);
 }
 .math-supplement {
   margin-top: clamp(1.8rem, 3.8vw, 4rem);

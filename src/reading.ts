@@ -1,4 +1,5 @@
 import { all, get } from "./dom.ts";
+import { spreadQuery } from "./editorial.ts";
 
 const unit = (value: number) => Math.min(1, Math.max(0, value));
 
@@ -9,7 +10,7 @@ export function mountReading(
   select: (row: HTMLElement) => void,
 ): void {
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-  const spread = matchMedia("(min-width: 841px) and (hover: hover)");
+  const spread = matchMedia(spreadQuery);
   const plate = get("#about-reveal");
   const cover = get("#overview");
   const contact = get("#contact");
@@ -31,6 +32,7 @@ export function mountReading(
   let frame = 0;
   let dirty = true;
   let lastScroll = NaN;
+  let firstEffect = 0;
 
   function measure() {
     coverHeight = Math.max(1, cover.offsetHeight);
@@ -43,6 +45,13 @@ export function mountReading(
       ? rows.filter((row) => !row.hidden).map(bounds)
       : [];
     milestones = stops.map(bounds);
+    // Stacked cards need no scroll frames until the timeline or footer approaches.
+    firstEffect = spread.matches
+      ? 0
+      : Math.min(
+          (milestones[0]?.top ?? Infinity) - innerHeight,
+          pageEnd - closing,
+        );
     dirty = false;
   }
 
@@ -57,7 +66,7 @@ export function mountReading(
     if (!motion.matches) return;
     if (dirty) measure();
     const y = scrollY;
-    progress(plate, "--unwind", y / coverHeight);
+    if (spread.matches) progress(plate, "--unwind", y / coverHeight);
     progress(contact, "--return", 1 - (pageEnd - y) / closing);
 
     // Advance the rule from one date to the next before it reaches eye level.
@@ -97,7 +106,10 @@ export function mountReading(
     select((active ?? last).element);
   }
   function queue() {
-    if (!frame && motion.matches) frame = requestAnimationFrame(render);
+    if (frame || !motion.matches) return;
+    // Render once when scrolling back above the timeline to reset the ink.
+    if (!dirty && lastScroll < firstEffect && scrollY < firstEffect) return;
+    frame = requestAnimationFrame(render);
   }
   function resize() {
     dirty = true;
@@ -105,11 +117,12 @@ export function mountReading(
   }
   function reset() {
     lastScroll = NaN;
+    if (!spread.matches || !motion.matches)
+      plate.style.removeProperty("--unwind");
     if (motion.matches) {
       resize();
       return;
     }
-    plate.style.removeProperty("--unwind");
     contact.style.removeProperty("--return");
     for (const stop of stops) {
       stop.style.removeProperty("--trace");

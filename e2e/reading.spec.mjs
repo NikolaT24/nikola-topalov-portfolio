@@ -123,7 +123,7 @@ for (const lang of ["", "/de"]) {
   });
 }
 
-test("cover and timeline respond to scrolling without changing the portrait or moving the reader", async ({
+test("only the desktop cover turns on scroll and the timeline follows the reader", async ({
   page,
 }) => {
   await page.goto("/");
@@ -134,8 +134,31 @@ test("cover and timeline respond to scrolling without changing the portrait or m
   const curve = () =>
     plate.evaluate((node) => getComputedStyle(node, "::before").transform);
   const initial = await curve();
-  await page.evaluate(() => window.scrollTo(0, 200));
-  await expect.poll(curve).not.toBe(initial);
+  if (await page.locator("#feature-link").isVisible()) {
+    await page.evaluate(() => window.scrollTo(0, 200));
+    await expect.poll(curve).not.toBe(initial);
+  } else {
+    const first = page.locator(".index-thumb").first();
+    // Sample the handoff while the first print is entering the viewport.
+    for (const fraction of [0.94, 0.74, 0.52, 0.84]) {
+      await readAt(first, fraction);
+      await page.evaluate(
+        () =>
+          new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(resolve)),
+          ),
+      );
+      await expect(first).toBeInViewport();
+      expect(await curve()).toBe(initial);
+      expect(await property(plate, "--unwind")).toBe("");
+      await expect(first).toHaveCSS("clip-path", "none");
+      await expect(first).toHaveCSS("animation-name", "none");
+      await expect(page.locator(".index-link").first()).toHaveCSS(
+        "animation-name",
+        "none",
+      );
+    }
+  }
   await expect(phase).toHaveValue("0");
   const dates = page.locator("#profile .timeline li");
   await readAt(dates.first(), 0.76);
@@ -154,6 +177,28 @@ test("cover and timeline respond to scrolling without changing the portrait or m
   await expect(dates.first()).toHaveAttribute("data-inked", "true");
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect.poll(curve).toBe(initial);
+  await expect(dates.first()).toHaveAttribute("data-inked", "false");
+});
+
+test("the full portrait opens without a frame and returns focus on close", async ({
+  page,
+}, testInfo) => {
+  await page.goto("/");
+  const link = page.locator("#full-photograph");
+  const dialog = page.locator("#photograph-dialog");
+  const mat = dialog.locator(".full-print-mat");
+  if (testInfo.project.use.hasTouch) await link.tap();
+  else await link.click();
+  await expect(dialog).toBeVisible();
+  await expect(mat.locator("img")).toBeInViewport({ ratio: 0.99 });
+  for (const element of [dialog, mat]) {
+    await expect(element).toHaveCSS("border-top-width", "0px");
+    await expect(element).toHaveCSS("padding-left", "0px");
+    await expect(element).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  }
+  await dialog.locator("[data-close-photo]").click();
+  await expect(dialog).toBeHidden();
+  await expect(link).toBeFocused();
 });
 
 test("reflow after expanding a chapter preserves the footer and native history", async ({
