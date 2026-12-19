@@ -18,30 +18,15 @@ from resume import (
     BOLD, SANS, SERIF, BLUE, BODY, INK, MUTED, A4, PAGE_HEIGHT, MARGIN, RIGHT,
     RAIL_START, MAIN_END, ROOT, PDF_REVISION, EMAIL, PHONE, LINKEDIN, GITHUB,
     background, line, load_fonts as load_portfolio_fonts, measure, paragraph,
-    project_link, reference_check_link, text,
+    project_list, text,
 )
 
-# Print has a different line budget from the web résumé. The project names,
-# experience entries, education, technical skills, and levels share the web copy.
 PRINT_COPY = {
     "de": {
         "editorial": "Gemeinsam mit promovierten Kollegen verfasse, prüfe und redigiere ich mathematische Beiträge.",
-        "subject": "Softwareentwicklung, Dokumentensuche, maschinelles Lernen und REST-APIs",
-        "paper-trail": "Ich indexierte 18.760 Beschreibungen aus UK Contracts Finder. Bei 7.665 Testanfragen mit Ausschreibungstiteln erhöhte Gradient Boosting die Zahl korrekter Ersttreffer von 4.679 (BM25) auf 4.786.",
-        "procurement-workbench": "Im SQLite-Test entstanden nach einem Timeout zwei Bestellungen zu je 12 Stück. Derselbe Idempotenzschlüssel verhinderte die zweite Bestellung.",
-        "data-mining": "Im Test mit 2.559 Kunden erreichte Gradient Boosting für Wiederkäufe in 30 Tagen eine ROC-AUC von 0,705. Unter den ersten 511 nach Kaufhäufigkeit waren 396 Wiederkäufer, beim Modell 375.",
-        "eventy": "Einmaliges Sortieren senkte die mediane Prüfzeit für 4.096 Plätze lokal von 21,91 ms auf 0,232 ms. Beide Versionen stimmten in 2.000 separaten Tests mit einem unabhängigen Sitzplan überein.",
-        "geometry-engine": "Die Bibliothek berechnet konvexe Hüllen samt Flächeninhalt und Umfang in O(n log n). Alle 36 JUnit-Tests laufen erfolgreich.",
+        "subject": "Verteilte Systeme, Informationssuche und maschinelles Lernen",
     },
 }
-
-PROJECTS = (
-    ("Paper Trail", "paper-trail", "TypeScript · Python · SQLite · RAG prototype"),
-    ("Procurement Workbench", "procurement-workbench", "TypeScript · REST · Java Swing"),
-    ("Data Mining Suite", "data-mining", "Python · scikit-learn · UCI Online Retail"),
-    ("Eventy", "eventy", "C++23 · Seat reservations"),
-    ("Geometry Engine", "geometry-engine", "Java 17 · Maven · JUnit"),
-)
 
 POSITIONS = (
     ("SAP Labs Bulgaria", "Business Network Intern – Solution Support Associate · 2026–2026",
@@ -61,9 +46,9 @@ def load_fonts(directory: Path) -> None:
 def top_block(c, copy, language):
     line(c, MARGIN, RIGHT, 33, color=INK, weight=0.85)
     line(c, MARGIN, MARGIN + 38, 33, color=BLUE, weight=2.9)
-    text(c, MARGIN - 1, 89, copy["Nikola Topalov"], SERIF, 42)
+    text(c, MARGIN - 1, 89, copy["Nikola Topalov"], SERIF, 55)
     text(c, MARGIN, 117, copy["Software Engineering Student"], BOLD, 14)
-    paragraph(c, MARGIN, 136, copy["Document retrieval, machine learning and REST APIs"],
+    paragraph(c, MARGIN, 136, copy["Distributed systems, information retrieval and machine learning"],
               MAIN_END - MARGIN, size=9.6, leading=12, color=MUTED)
     x = RAIL_START + 12
     text(c, x, 63, copy["Sofia, Bulgaria"], BOLD, 10.1)
@@ -87,19 +72,8 @@ def section_title(c, x, y, title, end, size):
 
 def primary_column(c, copy, language):
     width = MAIN_END - MARGIN
-    print_copy = PRINT_COPY[language]
     y = section_title(c, MARGIN, 188, copy["Selected projects"], MAIN_END, 19.8)
-    reference_check_link(c, y, language)
-    sections = {"eventy": "performance", "procurement-workbench": "lost-reply", "geometry-engine": "case-evidence", "data-mining": "case-evidence"}
-    for title, slug, stack in PROJECTS:
-        case_url = f"https://nikolatopalov.com/{language}/work/{slug}/"
-        if slug in sections:
-            case_url += "#" + sections[slug]
-        project_link(c, y, title, case_url, size=12)
-        text(c, MARGIN, y + 14, copy.get(stack, stack), size=9, color=MUTED)
-        y += 29
-        y = paragraph(c, MARGIN, y, print_copy[slug], width, size=9.75, leading=13)
-        y += 17
+    y = project_list(c, y, language)
     y = section_title(c, MARGIN, y + 8, copy["Experience"], MAIN_END, 19.8)
     for institution, details, description in POSITIONS:
         role, dates = copy[details].rsplit(" · ", 1)
@@ -139,7 +113,7 @@ def side_column(c, copy, language):
     y = heading(y + 27, "Technical skills")
     for label, detail in [("Programming", "Python, TypeScript, Java, C++, SQL"),
                           ("Machine learning & data", "scikit-learn, pandas, SQLite, PostgreSQL"),
-                          ("APIs & tools", "REST, Git, Maven, JUnit, Linux/UNIX, GitHub Actions")]:
+                          ("APIs & tools", "Docker, Kubernetes, Linux, REST, Git, GitHub Actions")]:
         y = write(y, label, face=BOLD, size=9.1, color=BLUE)
         y = write(y + 15, detail) + 19
 

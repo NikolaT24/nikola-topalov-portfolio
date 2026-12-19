@@ -41,52 +41,68 @@
       1.5441
     ],
     [
+      "https://nikolatopalov.com/work/paper-trail/",
+      "Paper Trail",
+      5.8796,
+      23.7561,
+      12.7672,
+      1.9955
+    ],
+    [
       "https://nikolatopalov.com/work/paper-trail/#reference-check",
       "Compare Peppol rules",
-      46.3899,
-      24.1718,
+      6.2156,
+      29.2081,
       16.7741,
       1.5085
     ],
     [
-      "https://nikolatopalov.com/work/paper-trail/",
-      "Paper Trail",
+      "https://nikolatopalov.com/work/parallax/#experiment",
+      "Parallax",
       5.8796,
-      23.7145,
-      13.0759,
-      2.0371
+      31.2868,
+      9.9845,
+      1.9955
+    ],
+    [
+      "https://nikolatopalov.com/work/keyframe/#experiment",
+      "Keyframe",
+      5.8796,
+      37.2139,
+      11.7603,
+      1.9955
     ],
     [
       "https://nikolatopalov.com/work/procurement-workbench/#lost-reply",
       "Procurement Workbench",
       5.8796,
-      33.2407,
-      27.478,
-      2.0371
+      43.141,
+      26.7612,
+      1.9955
     ],
     [
       "https://nikolatopalov.com/work/data-mining/#case-evidence",
       "Data Mining Suite",
       5.8796,
-      41.0921,
-      19.8419,
-      2.0371
+      49.0682,
+      19.3414,
+      1.9955
     ],
     [
       "https://nikolatopalov.com/work/eventy/#performance",
       "Eventy",
       5.8796,
-      50.6183,
-      9.1332,
-      2.0371
+      54.9953,
+      8.9362,
+      1.9955
     ],
     [
       "https://nikolatopalov.com/work/geometry-engine/#case-evidence",
       "Geometry Engine",
       5.8796,
-      60.1445,
-      19.5258,
-      2.0371
+      60.9225,
+      19.0343,
+      1.9955
     ]
   ],
   "de": [
@@ -131,14 +147,6 @@
       1.4907
     ],
     [
-      "https://nikolatopalov.com/de/work/paper-trail/#reference-check",
-      "Peppol-Regeln vergleichen",
-      42.6986,
-      23.8155,
-      20.4654,
-      1.5085
-    ],
-    [
       "https://nikolatopalov.com/de/work/paper-trail/",
       "Paper Trail",
       5.8796,
@@ -147,10 +155,34 @@
       1.9955
     ],
     [
+      "https://nikolatopalov.com/de/work/paper-trail/#reference-check",
+      "Peppol-Regeln vergleichen",
+      6.2156,
+      28.8518,
+      20.4654,
+      1.5085
+    ],
+    [
+      "https://nikolatopalov.com/de/work/parallax/#experiment",
+      "Parallax",
+      5.8796,
+      30.9304,
+      9.9845,
+      1.9955
+    ],
+    [
+      "https://nikolatopalov.com/de/work/keyframe/#experiment",
+      "Keyframe",
+      5.8796,
+      36.8576,
+      11.7603,
+      1.9955
+    ],
+    [
       "https://nikolatopalov.com/de/work/procurement-workbench/#lost-reply",
       "Procurement Workbench",
       5.8796,
-      31.9519,
+      42.7847,
       26.7612,
       1.9955
     ],
@@ -158,7 +190,7 @@
       "https://nikolatopalov.com/de/work/data-mining/#case-evidence",
       "Data Mining Suite",
       5.8796,
-      40.5041,
+      48.7118,
       19.3414,
       1.9955
     ],
@@ -166,7 +198,7 @@
       "https://nikolatopalov.com/de/work/eventy/#performance",
       "Eventy",
       5.8796,
-      49.0563,
+      54.639,
       8.9362,
       1.9955
     ],
@@ -174,7 +206,7 @@
       "https://nikolatopalov.com/de/work/geometry-engine/#case-evidence",
       "Geometry Engine",
       5.8796,
-      57.6085,
+      60.5661,
       19.0343,
       1.9955
     ]

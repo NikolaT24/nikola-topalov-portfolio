@@ -25,8 +25,8 @@ for lang in ("en", "de"):
         arrows = [d["rect"] for d in page.get_drawings()
                   if d["type"] == "s" and 3 < d["rect"].width < 5
                   and 3 < d["rect"].height < 5]
-        assert len(arrows) == 5
-        assert len(annotations) == 11
+        assert len(arrows) == 7
+        assert len(annotations) == 13
         for index, item in enumerate(annotations):
             box = item["from"]
             uri = item["uri"]

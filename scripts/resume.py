@@ -19,7 +19,7 @@ from reportlab.pdfgen.canvas import Canvas
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PDF_REVISION = "20261215"
+PDF_REVISION = "20261219"
 PORTFOLIO = "https://nikolatopalov.com"
 GITHUB = "https://github.com/NikolaT24"
 LINKEDIN = "https://www.linkedin.com/in/nikola-topalov/"
@@ -114,11 +114,48 @@ def project_link(c: Canvas, top: float, title: str, url: str, size=12.35) -> Non
               relative=0, thickness=0)
 
 
-def project(c: Canvas, top: float, title: str, tools: str, summary: str, repo: str) -> float:
-    project_link(c, top, title, repo)
-    text(c, MARGIN, top + 14.5, tools, SANS, 9.7, MUTED)
-    last = paragraph(c, MARGIN, top + 31.0, summary, MAIN_END - MARGIN)
-    return last + 21
+PROJECTS = (
+    ("Paper Trail", "paper-trail", "", "Python · TypeScript · SQLite",
+     "Reranked BM25 results with gradient boosting. On 7,665 UK tender titles, correct first matches rose from 4,679 to 4,786.",
+     "Bei 7.665 britischen Ausschreibungstiteln erhöhte Gradient Boosting die Zahl korrekter Ersttreffer von 4.679 auf 4.786."),
+    ("Parallax", "parallax", "#experiment", "TypeScript · HTTP · Kubernetes",
+     "Reproduced a stale read across two pods. Verified a linearizability checker against exhaustive search on 3,712 histories.",
+     "Zwei Pods lieferten erst den neuen, dann den alten Wert. Ich prüfte meinen Algorithmus an 3.712 Abläufen per vollständiger Suche."),
+    ("Keyframe", "keyframe", "#experiment", "Docker · Kubernetes · TypeScript",
+     "Simulated Secret rotation across three pods. At tick 4, at least one pod still used the old credential in 3,096 of 4,096 schedules.",
+     "Ich simulierte den Wechsel eines Kubernetes-Secrets. In Schritt 4 nutzte in 3.096 von 4.096 Fällen noch ein Pod die alten Zugangsdaten."),
+    ("Procurement Workbench", "procurement-workbench", "#lost-reply", "TypeScript · REST · Java Swing",
+     "Reproduced a duplicate order after a timeout in SQLite. Reusing the idempotency key kept the order at 12 units instead of 24.",
+     "Im SQLite-Test verdoppelte ein erneuter Aufruf nach einem Timeout die Bestellung. Mit demselben Idempotenzschlüssel blieb es bei 12 Stück."),
+    ("Data Mining Suite", "data-mining", "#case-evidence", "Python · scikit-learn",
+     "Ranked 2,559 customers by likelihood of buying again. In the top 511, purchase frequency found 396 repeat buyers and boosting found 375.",
+     "Unter den 511 höchstplatzierten Kunden fand ich nach Kaufhäufigkeit 396 Wiederkäufer, mit Gradient Boosting 375."),
+    ("Eventy", "eventy", "#performance", "C++23",
+     "Sorted each reservation batch once. In a local benchmark with 4,096 seats, median validation time fell from 21.91 ms to 0.232 ms.",
+     "Durch einmaliges Sortieren pro Anfrage sank die mediane Prüfzeit für 4.096 Plätze im lokalen Test von 21,91 ms auf 0,232 ms."),
+    ("Geometry Engine", "geometry-engine", "#case-evidence", "Java 17 · Maven · JUnit",
+     "Built a library that computes convex hulls in O(n log n) time. Verified that shuffling 100 point sets preserved every hull.",
+     "Meine Bibliothek berechnet konvexe Hüllen in O(n log n). Bei 100 Punktmengen blieb die Hülle nach dem Mischen jeweils gleich."),
+)
+
+
+def project_list(c: Canvas, top: float, language: str) -> float:
+    german = language == "de"
+    prefix = "/de" if german else ""
+    for title, slug, fragment, tools, english, deutsch in PROJECTS:
+        url = f"{PORTFOLIO}{prefix}/work/{slug}/{fragment}"
+        project_link(c, top, title, url, size=12)
+        start = MAIN_END - measure(tools, SANS, 9.3)
+        if MARGIN + measure(title, BOLD, 12) + 18 > start:
+            raise ValueError(f"Project title and tools overlap: {title}")
+        text(c, start, top, tools, SANS, 9.3, MUTED)
+        top = paragraph(c, MARGIN, top + 15.5, deutsch if german else english,
+                        MAIN_END - MARGIN, size=9.85 if german else 10.1, leading=13.4)
+        if slug == "paper-trail":
+            top += 13.5
+            reference_check_link(c, top, language)
+        top += 21
+    return top
 
 
 def experience(c: Canvas, top: float, employer: str, role: str, date: str, detail: str) -> float:
@@ -137,7 +174,7 @@ def header(c: Canvas) -> None:
     line(c, MARGIN, MARGIN + 38, 33, color=BLUE, weight=2.9)
     text(c, MARGIN - 1, 91, "Nikola Topalov", SERIF, 55)
     text(c, MARGIN, 121, "Software Engineering Student", BOLD, 14.7)
-    text(c, MARGIN, 139.5, "Document retrieval, machine learning and REST APIs", SANS, 10.1, MUTED)
+    text(c, MARGIN, 139.5, "Distributed systems, information retrieval and machine learning", SANS, 10.1, MUTED)
     x = RAIL_START + 12
     text(c, x, 63, "Sofia, Bulgaria", BOLD, 10.6)
     text(c, x, 84, EMAIL, SANS, 9.8, BLUE, href="mailto:" + EMAIL)
@@ -177,7 +214,7 @@ def sidebar(c: Canvas) -> None:
     label(413, "Machine learning & data")
     paragraph(c, x, 429, "scikit-learn, pandas, SQLite, PostgreSQL", width, size=10.15)
     label(460, "APIs & tools")
-    paragraph(c, x, 476, "REST, Git, Maven, JUnit, Linux/UNIX, GitHub Actions", width, size=10.15)
+    paragraph(c, x, 476, "Docker, Kubernetes, Linux, REST, Git, GitHub Actions", width, size=10.15)
 
     heading(521, "Languages")
     for number, (name, level) in enumerate([
@@ -207,29 +244,14 @@ def reference_check_link(c: Canvas, top: float, language: str) -> None:
     }[language]
     prefix = "" if language == "en" else "/" + language
     url = PORTFOLIO + prefix + "/work/paper-trail/#reference-check"
-    x = MAIN_END - measure(label, SANS, 9.5)
+    x = MARGIN
     text(c, x, top, label, SANS, 9.5, BLUE, href=url)
-    line(c, x, MAIN_END, top + 2.4, BLUE, 0.45)
+    line(c, x, x + measure(label, SANS, 9.5), top + 2.4, BLUE, 0.45)
 
 
 def main_column(c: Canvas) -> None:
     top = section(c, MARGIN, 190, "Selected projects", MAIN_END)
-    reference_check_link(c, top, "en")
-    top = project(c, top, "Paper Trail", "TypeScript · Python · SQLite · RAG prototype",
-                  "Indexed 18,760 tender descriptions from UK Contracts Finder. On 7,665 held-out titles, reranking BM25 results with gradient boosting increased correct first matches from 4,679 to 4,786.",
-                  PORTFOLIO + "/work/paper-trail/")
-    top = project(c, top, "Procurement Workbench", "TypeScript · REST · Java Swing",
-                  "In a SQLite test, retrying after a timeout created two orders of 12 units each. Reusing the idempotency key prevented the duplicate.",
-                  PORTFOLIO + "/work/procurement-workbench/#lost-reply")
-    top = project(c, top, "Data Mining Suite", "Python · scikit-learn · UCI Online Retail",
-                  "Tested 30-day repeat purchase predictions on 2,559 customers. Gradient boosting scored 0.705 ROC AUC. Ranking by frequency found 396 repeat buyers in the top 511 versus 375 for boosting.",
-                  PORTFOLIO + "/work/data-mining/#case-evidence")
-    top = project(c, top, "Eventy", "C++23 · Seat reservations",
-                  "In a local test, sorting once cut median validation time for 4,096 seats from 21.91 ms to 0.232 ms. In a separate check, both versions matched an independent seat map on all 2,000 batches.",
-                  PORTFOLIO + "/work/eventy/#performance")
-    top = project(c, top, "Geometry Engine", "Java 17 · Maven · JUnit",
-                  "Built a library that computes convex hulls in O(n log n) time and measures their area and perimeter. All 36 JUnit tests pass.",
-                  PORTFOLIO + "/work/geometry-engine/#case-evidence")
+    top = project_list(c, top, "en")
 
     top = section(c, MARGIN, top + 11, "Experience", MAIN_END)
     top = experience(c, top, "SAP Labs Bulgaria", "Business Network Intern – Solution Support Associate", "2026–2026",
@@ -249,7 +271,7 @@ def make_resume(target: Path) -> None:
     c.setTitle("Nikola Topalov | Software Engineering Résumé")
     c.setAuthor("Nikola Topalov")
     c.setCreator("Nikola Topalov")
-    c.setSubject("Software engineering, document retrieval, machine learning and REST APIs")
+    c.setSubject("Distributed systems, information retrieval and machine learning")
     c.setDateFormatter(lambda *_: f"D:{PDF_REVISION}000000Z")
     background(c)
     header(c)

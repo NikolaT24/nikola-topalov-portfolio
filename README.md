@@ -1,6 +1,6 @@
 # Nikola Topalov · Engineering portfolio
 
-[Live portfolio](https://nikolatopalov.com/) · [Deutsch](https://nikolatopalov.com/de/) · [Résumé](https://nikolatopalov.com/resume/) · [Source downloads](https://nikolatopalov.com/files/) · [Build and tests](https://github.com/NikolaT24/nikola-topalov-portfolio/actions/workflows/ci.yml) · [License and reuse](#license-and-reuse)
+[Live portfolio](https://nikolatopalov.com/) · [Deutsch](https://nikolatopalov.com/de/) · [Résumé](https://nikolatopalov.com/resume/) · [Lebenslauf](https://nikolatopalov.com/de/resume/) · [Source downloads](https://nikolatopalov.com/files/) · [Build and tests](https://github.com/NikolaT24/nikola-topalov-portfolio/actions/workflows/ci.yml) · [License and reuse](#license-and-reuse)
 
 [![Nikola Topalov’s portfolio with a bilingual search example and interactive portrait](https://raw.githubusercontent.com/NikolaT24/nikola-topalov-portfolio/main/docs/portfolio.jpg)](https://nikolatopalov.com/)
 
@@ -181,7 +181,7 @@ The portrait uses a waist-up, folded-arms edit at three resolutions. Activating 
 
 On large screens, the pinned illustration follows the project being read. Keyboard focus, pointer movement and filters can also select a project. Touch layouts pair each description with a full-width diagram. `src/reading.ts` caches the positions of rows and dates as the layout changes. It updates the cover curves, project preview and experience timeline on the next animation frame after scrolling. The browser handles navigation and scroll restoration. Reduced motion keeps the artwork still and leaves manual selection available.
 
-The typefaces are self-hosted Inter, Instrument Serif Italic, and IBM Plex Mono. Their original licenses are served under `/licenses/`. Source for the typeset résumé is in `scripts/resume.py`. Its optional generator uses ReportLab 4, FontTools and Brotli to embed the Inter and Instrument Serif fonts from the installed project dependencies. The verified PDF is already included.
+The typefaces are self-hosted Inter, Instrument Serif Italic, and IBM Plex Mono. Their original licenses are served under `/licenses/`. The [English résumé](public/downloads/Nikola-Topalov-Resume.pdf) and [German Lebenslauf](public/downloads/Nikola-Topalov-Resume-de.pdf) use embedded Inter and Instrument Serif fonts. Both one-page PDFs are checked in.
 
 The monochrome brand marks in `public/media/icons/` come from [Simple Icons](https://github.com/simple-icons/simple-icons). C++, GitHub, Gmail, Python, SQLite and TypeScript use version 13.21.0, LinkedIn uses 9.21.0, and Java uses 5.24.0. Simple Icons publishes the vector collection under [CC0 1.0](https://github.com/simple-icons/simple-icons/blob/13.21.0/LICENSE.md). The brand names and marks belong to their respective owners.
 
@@ -261,7 +261,17 @@ English uses the original URLs. German uses the same page paths under `/de/`. Ol
 
 Bilingual editorial catalogs live in `i18n/`. The first and third columns supply English and German respectively. The middle column is unused. For computed labels, the first field may be an object with an anchored regular expression. Static pages and interactive updates use the same translation rules in `src/language.ts`. Preserve code, input values, math and raw API responses when adding translations. The localized résumé PDFs and social cards live in `public/downloads/` and `public/media/`.
 
-After replacing either résumé PDF, run `python3 scripts/resume-preview.py` with PyMuPDF installed to refresh the one-page previews and their clickable link positions. Both editions work without a PDF viewer.
+To regenerate both résumés after `npm ci`, install ReportLab 4, FontTools, Brotli and PyMuPDF in a Python environment. Both languages use the same project list in `scripts/resume.py`.
+
+```sh
+python3 -B scripts/resume.py public/downloads/Nikola-Topalov-Resume.pdf
+python3 -B scripts/resume_localized.py
+python3 -B scripts/resume-preview.py
+npm run build
+npm run verify
+```
+
+The preview generator reads the link rectangles from each PDF. Verification compares the project links in the text, PDF and preview in each language.
 
 Run `npm run build` and `npm run verify` to check the published routes and assets. The browser regression suite includes language switching, deep links, translated command search and PDF downloads.
 

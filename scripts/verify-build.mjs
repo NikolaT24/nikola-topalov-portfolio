@@ -344,12 +344,25 @@ for (const prefix of ["", "/de"]) {
       "/",
       "/work/paper-trail/",
       "/work/paper-trail/#reference-check",
+      "/work/parallax/#experiment",
+      "/work/keyframe/#experiment",
       "/work/procurement-workbench/#lost-reply",
       "/work/data-mining/#case-evidence",
       "/work/eventy/#performance",
       "/work/geometry-engine/#case-evidence",
     ].map((route) => publicOrigin + prefix + route),
   ].sort();
+  const projectsSection = resume
+    .split('id="cv-projects"')[1]
+    .split("</section>")[0];
+  const projectLinks = [...projectsSection.matchAll(/<a href="([^"]+)"/g)]
+    .map((match) => new URL(match[1], publicOrigin).href)
+    .sort();
+  assert.deepEqual(
+    projectLinks,
+    expected.filter((url) => url.includes("/work/")),
+    pdf + " project links must match the text version",
+  );
   for (const section of [overlay, directory]) {
     const destinations = Array.from(
       section.matchAll(/<a href="([^"]+)"/g),

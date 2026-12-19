@@ -38,11 +38,18 @@ for (const language of ["en", "de"]) {
           .locator(".cv-paper")
           .evaluate((el) => el.scrollWidth > el.clientWidth),
       ).toBe(true);
-      await expect(preview.locator(".cv-page a")).toHaveCount(11);
+      await expect(preview.locator(".cv-page a")).toHaveCount(13);
+      for (const project of ["parallax", "keyframe"]) {
+        const href = prefix + "/work/" + project + "/#experiment";
+        await expect(preview.locator(`.cv-page a[href="${href}"]`)).toHaveCount(
+          1,
+        );
+        await expect(page.locator(`.cv-main a[href="${href}"]`)).toHaveCount(1);
+      }
       const directory = preview.locator(".cv-directory");
       await directory.locator("summary").click();
       const links = directory.getByRole("link");
-      await expect(links).toHaveCount(11);
+      await expect(links).toHaveCount(13);
       expect(
         await links.evaluateAll((items) =>
           items.every((link) => link.getBoundingClientRect().height >= 44),

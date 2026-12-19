@@ -5,10 +5,10 @@ import {
   linkedin,
   phone,
   phoneHref,
-  projects,
   resumePath,
 } from "../src/catalog.ts";
 import { escape, externalHref, languageRows, page } from "./layout.mjs";
+import { works } from "./exhibition.mjs";
 import { icon } from "./icons.mjs";
 import resumeLinks from "./resume-links.json" with { type: "json" };
 
@@ -17,6 +17,18 @@ const projectEvidence = [
     "paper-trail",
     "TypeScript · Python · SQLite · RAG prototype",
     "I indexed 18,760 descriptions from 73,931 UK Contracts Finder records and trained a gradient boosting model to rerank BM25 results. On 7,665 held-out tender titles, correct first matches rose from 4,679 (61.04%) to 4,786 (62.44%). I checked the process ID, award value and notice URL. The model corrected 126 misses and introduced 19 new errors.",
+  ],
+  [
+    "parallax",
+    "TypeScript · HTTP · Kubernetes",
+    "I reproduced a stale read across two Kubernetes pods. One request saw a new value and a later request saw the old one. I built a checker that ruled out all six possible orders and compared it with exhaustive search on 3,712 test cases.",
+    "#experiment",
+  ],
+  [
+    "keyframe",
+    "Docker · Kubernetes · TypeScript",
+    "I modeled 4,096 polling schedules for three pods. At tick 4, every mounted file was current, yet at least one process still used the old credential in 3,096 schedules. In a separate Kubernetes experiment, I tracked which readers picked up the change after a reload and which needed a new pod.",
+    "#experiment",
   ],
   [
     "procurement-workbench",
@@ -45,10 +57,7 @@ const projectEvidence = [
 ];
 
 function projectEntry([id, stack, outcome, fragment = ""]) {
-  const title =
-    id === "paper-trail"
-      ? "Paper Trail"
-      : projects.find((project) => project.id === id).title;
+  const { title } = works.find((project) => project.id === id);
   const referenceCheck =
     id === "paper-trail"
       ? `<p><a href="/work/paper-trail/#reference-check">Compare two Peppol rules on 24 UBL invoice samples</a></p>`
@@ -110,9 +119,9 @@ export function resumePage(language = "en") {
     entry: "entries/resume",
     title: "Résumé — Nikola Topalov",
     description:
-      "Nikola Topalov’s software engineering résumé. Projects in document retrieval, machine learning and e-invoicing, with experience at SAP Labs Bulgaria and Sofia University.",
+      "Nikola Topalov’s software engineering résumé. Explore projects in distributed systems, search and machine learning, plus experience at SAP Labs Bulgaria and Sofia University.",
     body: `<main id="main" class="cv-sheet">${previewSheet(language)}<div class="cv-inner">
-      <header class="cv-header"><div><h1>Nikola Topalov</h1><p class="cv-role">Software Engineering Student</p><p class="cv-summary">Document retrieval, machine learning and REST APIs</p></div>
+      <header class="cv-header"><div><h1>Nikola Topalov</h1><p class="cv-role">Software Engineering Student</p><p class="cv-summary">Distributed systems, information retrieval and machine learning</p></div>
       <div class="cv-contact">${fileActions()}<p>Sofia, Bulgaria</p><a href="mailto:${email}">${email}</a><a href="${phoneHref}">${phone}</a><div class="cv-social"><a ${externalHref(github)}>GitHub</a><a ${externalHref(linkedin)}>LinkedIn</a></div></div></header>
       <div class="cv-columns"><div class="cv-main"><section aria-labelledby="cv-projects"><h2 id="cv-projects">Selected projects</h2>${projectEvidence.map(projectEntry).join("")}</section>
       <section aria-labelledby="cv-experience"><h2 id="cv-experience">Experience</h2>
@@ -121,7 +130,7 @@ export function resumePage(language = "en") {
       ${position("Landscape Architecture & Project Management", "Landika Ltd.", "2020–2026", "Coordinated design changes with clients and contractors and incorporated them into 2D and 3D AutoCAD drawings.")}
       </section></div><div class="cv-rail">
       <section aria-labelledby="cv-education"><h2 id="cv-education">Education</h2><p class="cv-meta">2022–present</p><h3>BSc in Software Engineering</h3><p>Sofia University “St. Kliment Ohridski”<br>Faculty of Mathematics and Informatics</p></section>
-      <section aria-labelledby="cv-skills"><h2 id="cv-skills">Technical skills</h2><dl class="cv-skills"><dt>Programming</dt><dd>Python, TypeScript, Java, C++, SQL</dd><dt>Machine learning &amp; data</dt><dd>scikit-learn, pandas, SQLite, PostgreSQL</dd><dt>APIs &amp; tools</dt><dd>REST, Git, Maven, JUnit, Linux/UNIX, GitHub Actions</dd></dl></section>
+      <section aria-labelledby="cv-skills"><h2 id="cv-skills">Technical skills</h2><dl class="cv-skills"><dt>Programming</dt><dd>Python, TypeScript, Java, C++, SQL</dd><dt>Machine learning &amp; data</dt><dd>scikit-learn, pandas, SQLite, PostgreSQL</dd><dt>APIs &amp; tools</dt><dd>Docker, Kubernetes, Linux, REST, Git, GitHub Actions</dd></dl></section>
       <section aria-labelledby="cv-languages"><h2 id="cv-languages">Languages</h2><dl class="cv-languages">${languageRows}</dl></section>
       <section aria-labelledby="cv-academic"><h2 id="cv-academic">Academic work</h2><h3>Editorial Board Member</h3><p><cite>Mathematics Plus</cite></p><p>${escape(editorialBoardDescription)}</p><h3>Medalist</h3><p>Bulgarian National Mathematical Olympiad</p></section>
       </div></div></div></main>`,
