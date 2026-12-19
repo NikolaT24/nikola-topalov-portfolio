@@ -42,17 +42,34 @@ export function mountProjectIndex() {
       "Open the " + link.textContent?.trim() + " case study",
     );
   }
+  // A scroll frame queued before the pointer arrived may still be pending.
+  // Resume automatic selection only after a new scroll, allowing for rounding.
+  let pointerAt = NaN;
+  function pointAt(row: HTMLElement) {
+    pointerAt = window.scrollY;
+    select(row);
+  }
+  function follow(row: HTMLElement) {
+    if (Math.abs(window.scrollY - pointerAt) < 4) return;
+    pointerAt = NaN;
+    select(row);
+  }
+
   for (const row of rows) {
     row.addEventListener("pointermove", (event) => {
       // Focusing a link may scroll another row under a stationary mouse.
       if (event.pointerType !== "touch" && (event.movementX || event.movementY))
-        select(row);
+        pointAt(row);
     });
-    row.addEventListener("focusin", () => select(row));
-    row.addEventListener("pointerdown", () => select(row));
+    row.addEventListener("focusin", () => {
+      pointerAt = NaN;
+      select(row);
+    });
+    row.addEventListener("pointerdown", () => pointAt(row));
   }
   for (const control of filters)
     control.addEventListener("click", () => {
+      pointerAt = NaN;
       const group = control.dataset.filter!;
       for (const item of filters)
         item.setAttribute("aria-pressed", String(item === control));
@@ -71,7 +88,7 @@ export function mountProjectIndex() {
     });
   select(rows[0]);
   get(".filters", panel).hidden = false;
-  return { rows, select };
+  return { rows, select: follow };
 }
 
 /** Start each entrance just before its content reaches the viewport. The static page is visible throughout. */

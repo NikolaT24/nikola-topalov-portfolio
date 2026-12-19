@@ -66,6 +66,29 @@ for (const lang of ["", "/de"]) {
     await page.locator('[data-filter="data"]').click();
     await expect(page.locator("[data-work-row]:visible")).toHaveCount(2);
     const data = page.locator('[data-work-row="data-mining"]');
+    if (await feature.isVisible()) {
+      // Reproduce a pointer move in the same frame as the scroll that brought
+      // the row under the mouse, without relying on the speed of this machine.
+      await data.evaluate(async (row) => {
+        const top = row.getBoundingClientRect().top;
+        window.scrollBy({ top: top - innerHeight * 0.63, behavior: "instant" });
+        row.dispatchEvent(
+          new PointerEvent("pointermove", {
+            bubbles: true,
+            pointerType: "mouse",
+            movementX: 12,
+          }),
+        );
+        await new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        );
+      });
+      await expect(data).toHaveAttribute("data-current", "");
+      await readAt(data, 0.72);
+      await expect(
+        page.locator('[data-work-row="paper-trail"]'),
+      ).toHaveAttribute("data-current", "");
+    }
     await readAt(data, 0.3);
     if (await feature.isVisible()) {
       await expect(feature).toHaveJSProperty(
