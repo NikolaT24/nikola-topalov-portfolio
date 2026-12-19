@@ -1,6 +1,8 @@
 import { test, expect } from "./fixture.mjs";
 
-test.use({ reducedMotion: "no-preference" });
+test.beforeEach(async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+});
 
 const readAt = (locator, fraction) =>
   locator.evaluate((node, at) => {
@@ -17,6 +19,10 @@ for (const lang of ["", "/de"]) {
   }) => {
     await page.goto(lang + "/#work");
     await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator(".index-feature")).toHaveAttribute(
+      "data-indexed",
+      "",
+    );
     const feature = page.locator("#feature-link");
     const rows = page.locator("[data-work-row]");
     await expect(rows).toHaveCount(5);
@@ -74,6 +80,16 @@ for (const lang of ["", "/de"]) {
     }
     await data.locator("h3 a").focus();
     await expect(data.locator("h3 a")).toBeFocused();
+    if (await feature.isVisible()) {
+      // Moving the still-focused row offscreen releases the print. Bringing
+      // it back above the fold must restore the link even after a mouse click.
+      const paper = page.locator('[data-work-row="paper-trail"]');
+      await readAt(paper, 0.86);
+      await expect(paper).toHaveAttribute("data-current", "");
+      await readAt(data, 0.64);
+      await expect(data).toHaveAttribute("data-current", "");
+      await expect(data.locator("h3 a")).toBeFocused();
+    }
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth + 1,

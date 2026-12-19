@@ -79,6 +79,8 @@ test.describe("interactive portrait", () => {
     await page.goto("/de/");
     const toggle = page.locator("#about-toggle");
     const title = page.locator("#about-title");
+    // The localized module exposes this control after its handlers are ready.
+    await expect(toggle).toBeVisible();
     await toggle.press("Enter");
     await expect(title).toBeFocused();
     await expect(title).toBeInViewport({ ratio: 0.99 });

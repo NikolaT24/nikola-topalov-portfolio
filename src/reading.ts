@@ -16,9 +16,6 @@ export function mountReading(
   const list = get(".index-rows");
   const print = get("#feature-link");
   const mast = get(".mast");
-  const keyboard = CSS.supports("selector(:focus-visible)")
-    ? ":focus-visible"
-    : ":focus";
   const stops = all("#profile .timeline li");
   const bounds = (element: HTMLElement) => {
     const rect = element.getBoundingClientRect();
@@ -76,10 +73,12 @@ export function mountReading(
     // must not steal that choice, or change the destination mid-click.
     if (lastScroll === y) return;
     lastScroll = y;
-    if (!projects.length || print.matches(":active") || print.matches(keyboard))
-      return;
     const focused = document.activeElement;
-    if (focused && list.contains(focused) && focused.matches(keyboard)) {
+    if (!projects.length || print.matches(":active") || focused === print)
+      return;
+    // A programmatic focus after a pointer click need not match :focus-visible.
+    // The browser may scroll the target into view after its focusin event.
+    if (focused && list.contains(focused)) {
       const current = projects.find(({ element }) => element.contains(focused));
       if (
         current &&
