@@ -32,7 +32,7 @@ Each invocation uses a random cluster name, a private kubeconfig and an explicit
 
 Each trial starts with a distinct register at 0. The writer installs 1 on east and pauses replication behind a barrier. The driver waits for the barrier, completes read A, starts read B, receives its answer and then releases the writer. East sends the update to west and acknowledges the original write only after west confirms receipt.
 
-With local reads, A requires W to come first. B requires W to come last. Those values force the order B, W, A. But A returned before B was invoked. Reversing that one observed pair would explain the values. The recorded history itself remains impossible.
+With local reads, A requires W to precede A. B requires W to follow B. Those values force the order B, W, A. But A returned before B was invoked. Reversing that one observed pair would explain the values. The recorded history itself remains impossible.
 
 With primary routing, west forwards B to east while the update is still pending. Both readers see 1. This trades an extra network hop and dependence on east for a compatible order in this run.
 
@@ -51,6 +51,6 @@ Replace `{policy}` with `local` or `primary`. The two policies have separate one
 | `POST /lab/gate/{policy}`     | East        | Releases one pending writer                                   |
 | `PUT /lab/replicate/{policy}` | West        | Installs the update once                                      |
 
-The only PUT body is the JSON number `1`, sent as one byte with `Content-Type: application/json` and `Content-Length: 1`. Malformed fixture values get 400. An out-of-phase write or release gets 409. A five-second barrier timeout or failed replication invalidates that trial. The tests cover these cases, two racing writers and repeated release requests.
+The only PUT body is the JSON number `1`, sent as one byte with `Content-Type: application/json` and `Content-Length: 1`. Send the byte without compression. Release a waiting writer with a bodyless POST. Malformed fixture values or a release with a body get 400. An out-of-phase write or release gets 409. A five-second barrier timeout or failed replication invalidates that trial. The tests cover these cases, two racing writers and repeated release requests.
 
 The internal control endpoints are intentionally unauthenticated. Keep this synthetic experiment inside the disposable cluster or on loopback. The pods use a non-root identity, read-only root filesystem, dropped capabilities, no API token and no external ingress. The two pods run on a single kind node. This experiment makes no claims about production durability, partitions, failover or correctness in all possible executions.

@@ -170,6 +170,45 @@ test("routes, media types and malformed input fail before starting a search", as
   assert.equal(calls, 0);
 });
 
+test("request parsing preserves literal integers and rejects ambiguous fields before admission", async (t) => {
+  let calls = 0;
+  const { send } = await listen(t, {
+    run(job) {
+      calls++;
+      return evaluate(job);
+    },
+  });
+  for (const body of [
+    payload.replace('"initial":0', '"initial":1,"initial":0'),
+    payload.replace('"initial":0', String.raw`"initial":1,"\u0069nitial":0`),
+    payload.replace('"value":1', '"value":1.0000000000000001'),
+    payload.replace('"start":0', '"start":1e-500'),
+    payload.replace('"end":5', '"end":5.0'),
+    payload.replace('"start":0', '"start":0E+2'),
+    payload.replace('"id":"A"', String.raw`"id":"Q","i\u0064":"A"`),
+    payload.replace('"order":', '"order":[],"order":'),
+  ]) {
+    const response = await send(body);
+    assert.equal(response.status, 422);
+    assert.equal(response.body.error, "invalid_input");
+  }
+  assert.equal(
+    (
+      await send(payload, {
+        headers: { "Content-Type": ["application/json", "text/plain"] },
+      })
+    ).status,
+    415,
+  );
+  assert.equal(calls, 0);
+  const valid = await send(
+    payload.replace('"initial"', String.raw`"\u0069nitial"`),
+  );
+  assert.equal(valid.status, 200);
+  assert.equal(valid.body.analysis.cost, 1);
+  assert.equal(calls, 1);
+});
+
 test("byte limit applies to both Content-Length and chunked requests, inclusively", async (t) => {
   const { send, health } = await listen(t);
   const full = payload.padEnd(maxBytes);
@@ -261,8 +300,14 @@ test("CLI checks raw files, signals invalid input separately and handles bad por
     assert.equal(failed.status, 2);
     assert.equal(failed.stdout, "");
   }
-  await writeFile(file, " ".repeat(maxBytes + 1));
-  assert.equal(run(file).status, 2);
+  for (const invalid of [
+    " ".repeat(maxBytes + 1),
+    JSON.stringify(trace).replace('"initial":0', '"initial":1,"initial":0'),
+    JSON.stringify(trace).replace('"value":1', '"value":1.0000000000000001'),
+  ]) {
+    await writeFile(file, invalid);
+    assert.equal(run(file).status, 2);
+  }
   const badPort = spawnSync(process.execPath, ["api.mjs"], {
     cwd: join(import.meta.dirname, ".."),
     env: { ...process.env, PORT: "8787oops" },

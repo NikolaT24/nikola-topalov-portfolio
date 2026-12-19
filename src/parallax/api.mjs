@@ -6,13 +6,21 @@ import {
   parentPort,
   workerData,
 } from "node:worker_threads";
-import { analyze, validate, verify } from "./src/checker.ts";
+import {
+  analyze,
+  validate,
+  verify,
+  parseTraceJSON,
+  TraceFormatError,
+} from "./src/checker.ts";
 
 export const maxBytes = 16 * 1024;
 const maxJobMs = 10_000;
 
 export function decode(bytes) {
-  return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+  return parseTraceJSON(
+    new TextDecoder("utf-8", { fatal: true }).decode(bytes),
+  );
 }
 
 // Validate the envelope before committing a worker slot. A syntactically valid
@@ -83,7 +91,9 @@ export function createApi({ capacity = 2, run = offload } = {}) {
     let payload, job;
     try {
       payload = decode(bytes);
-    } catch {
+    } catch (error) {
+      if (error instanceof TraceFormatError)
+        return reply(res, 422, { error: "invalid_input" });
       return reply(res, 400, { error: "invalid_json" });
     }
     try {
@@ -142,6 +152,7 @@ export function createApi({ capacity = 2, run = offload } = {}) {
       if (req.method !== "POST")
         return reject(405, "method", { Allow: "POST" });
       if (
+        req.headersDistinct["content-type"]?.length !== 1 ||
         !/^application\/json(?:\s*;\s*charset\s*=\s*(?:utf-8|"utf-8"))?$/i.test(
           req.headers["content-type"] ?? "",
         ) ||

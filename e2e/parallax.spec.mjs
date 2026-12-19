@@ -51,6 +51,12 @@ for (const prefix of ["", "/de"]) {
       const verdict = page.locator("#px-diagnosis");
       await page.locator("#px-check").click();
       await expect(verdict).toContainText("A → B");
+      const example = await editor.inputValue();
+      for (const field of ['"initial": 1e-500', '"initial": 1, "initial": 0']) {
+        await editor.fill(example.replace('"initial": 0', field));
+        await page.locator("#px-check").click();
+        await expect(verdict).toContainText(prefix ? "Ungültige" : "Invalid");
+      }
       await editor.fill('{"initial":1,"ops":[],"private":"privateNote"}');
       await expect(verdict).toBeEmpty();
       await page.locator("#px-check").click();

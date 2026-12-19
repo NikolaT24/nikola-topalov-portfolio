@@ -52,7 +52,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: NikolaT24/Parallax
-          ref: 31cd1a96d712224f0307410ef5cfe3a94a4aa30d
+          ref: 29f0caf78e15eb8acb13fa3e9f214ef729f151a8
           path: upstream/parallax
       - name: Compare the downloadable Parallax project with its tested revision
         run: diff -ru --exclude=.git upstream/parallax src/parallax
@@ -88,7 +88,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: NikolaT24/Paper-Trail
-          ref: e4547b5afbe69f3b8be2aceb430fad6c6db105cd
+          ref: 34126aacc132120e25c88c25018bdc58be29d119
           path: upstream/paper
           sparse-checkout: |
             benchmark

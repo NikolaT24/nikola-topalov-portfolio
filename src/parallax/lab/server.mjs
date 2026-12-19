@@ -28,8 +28,7 @@ function reply(res, status, data, headers = {}) {
 }
 
 // Each policy has a fresh register. Each register accepts exactly one write.
-// Failures poison that trial rather than silently converting a failed write
-// into an apparently completed history.
+// A failed write invalidates the trial, even if a replica saw its value.
 function createRegister() {
   const gate = Promise.withResolvers();
   return { value: 0, phase: "initial", gate };
@@ -62,6 +61,8 @@ async function writeOnce(slot, peer, path, gateMs, res) {
 async function readOne(req) {
   if (
     req.headers["content-length"] !== "1" ||
+    req.headersDistinct["content-type"]?.length !== 1 ||
+    !/^identity$/i.test(req.headers["content-encoding"] ?? "identity") ||
     req.headers["content-type"] !== "application/json"
   )
     return false;
@@ -92,6 +93,14 @@ export function replica(role, peer, gateMs = 5_000) {
     if (route === "lab/gate" && writer) {
       if (method === "GET") return reply(res, 200, { phase: slot.phase });
       if (method !== "POST") return allow("GET, POST");
+      // A malformed control request must never release the waiting writer.
+      if (
+        req.headers["transfer-encoding"] ||
+        Number(req.headers["content-length"] ?? 0)
+      ) {
+        req.resume();
+        return reply(res, 400, { error: "expected an empty release request" });
+      }
       if (slot.phase !== "pending") return conflict();
       slot.phase = "replicating";
       slot.gate.resolve(true);

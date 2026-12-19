@@ -243,6 +243,39 @@ test("the dock count proves receipt of goods, not documents, billing or transpor
     assert.deepEqual(ask(query).citations, ["INV-204", "GR-118"], query);
 });
 
+test("an inbound receipt cannot prove an outbound delivery", () => {
+  for (const mode of ["keyword", "hybrid"]) {
+    for (const query of [
+      "Have we delivered the extra units?",
+      "Have we physically delivered the extra units?",
+      "We delivered the two additional pieces?",
+      "Had our warehouse delivered the two extra pieces?",
+      "Has our warehouse actually delivered the two extra units?",
+      "Haben wir die zwei zusätzlichen Stück geliefert?",
+      "Hat das Lager die zwei zusätzlichen Stück geliefert?",
+      "Wir haben die zwei zusätzlichen Stück geliefert?",
+      "Wurden die zwei zusätzlichen Stück von uns geliefert?",
+    ]) {
+      const result = ask(query, { mode });
+      assert.equal(result.status, "insufficient", query);
+      assert.deepEqual(result.citations, [], query);
+    }
+    for (const query of [
+      "Have we received the extra units?",
+      "Has the warehouse received the extra units?",
+      "Hat unser Lager die zwei zusätzlichen Stück erhalten?",
+      "Have the two extra units been delivered to us?",
+      "Haben wir die zwei zusätzlichen Stück erhalten?",
+      "Wurden die zwei zusätzlichen Stück an uns geliefert?",
+    ])
+      assert.deepEqual(
+        ask(query, { mode }).citations,
+        ["INV-204", "GR-118"],
+        query,
+      );
+  }
+});
+
 test("a discrepancy does not prove approval or a second invoice", () => {
   for (const query of [
     "Was the extra charge authorized?",

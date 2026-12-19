@@ -85,6 +85,13 @@ test("unknown routes, wrong roles, malformed bodies and replayed actions cannot 
       assert.equal(await status(east + path, { ...put, body }), 400);
     }
     assert.equal(await status(east + path, { method: "PUT", body: "1" }), 400);
+    assert.equal(
+      await status(east + path, {
+        ...put,
+        headers: { ...put.headers, "content-encoding": "gzip" },
+      }),
+      400,
+    );
     assert.equal((await exchange(east, gate)).phase, "initial");
     assert.equal((await exchange(west, path)).value, 0);
   });

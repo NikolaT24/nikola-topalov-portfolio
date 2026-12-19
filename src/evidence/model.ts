@@ -430,6 +430,13 @@ function questionIntent(text: string): EvidenceIntent {
     return "payment";
   // The receiving record does not establish a shipment from this warehouse.
   if (
+    /\b(?:we|warehouse) (?:(?:have|has|had|actually|physically|really) )*delivered\b/.test(
+      comparison,
+    ) ||
+    (/\b(?:an)?geliefert\b/.test(comparison) &&
+      (/\b(?:wir|von uns)\b/.test(comparison) ||
+        (/\bhat\b/.test(comparison) &&
+          /\b(?:lager|lagerhaus)\b/.test(comparison)))) ||
     /\b(?:(?:delivered|shipped|sent) (?:by|from) (?:our )?warehouse|(?:vom|von|aus) (?:unserem )?lager (?:geliefert|versandt|verschickt))\b/.test(
       comparison,
     )

@@ -1,6 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { analyze, validate, verify } from "../src/checker.ts";
+import {
+  analyze,
+  validate,
+  verify,
+  parseTraceJSON,
+  TraceFormatError,
+} from "../src/checker.ts";
 
 const read = (id, value, start, end) => ({
   id,
@@ -17,6 +23,21 @@ const write = (id, value, start, end) => ({
   end,
 });
 const history = (...ops) => ({ initial: 0, ops });
+
+test("wire format ignores punctuation in strings and tracks distinct object scopes", () => {
+  const text = JSON.stringify({
+    "a:b": ['"{ .2 } 1E3', '", "id": -1e-3', { id: 4 }, { id: 5 }],
+    "{}": "1.0",
+    '"': 12,
+  });
+  assert.deepEqual(parseTraceJSON(text), JSON.parse(text));
+  assert.throws(
+    () => parseTraceJSON(String.raw`{"a:b":1,"a\u003ab":2}`),
+    TraceFormatError,
+  );
+  assert.throws(() => parseTraceJSON('{"x":1e-500}'), TraceFormatError);
+  assert.throws(() => parseTraceJSON('{"x":1.0,}'), SyntaxError);
+});
 
 test("two individually plausible reads disprove atomicity together", () => {
   const w = write("W", 1, 0, 9);

@@ -1,4 +1,4 @@
-import { analyze, verify, validate } from "./checker.ts";
+import { analyze, verify, validate, parseTraceJSON } from "./checker.ts";
 import {
   describe,
   settings,
@@ -127,7 +127,7 @@ get("check").onclick = () => {
   try {
     if (new TextEncoder().encode(editor.value).length > 16384)
       throw Error("size");
-    const trace = validate(JSON.parse(editor.value));
+    const trace = validate(parseTraceJSON(editor.value));
     const order = proposal.value.trim();
     const analysis = analyze(trace);
     const code = order ? verify(trace, order.split(/\s+/)).reason : null;
@@ -169,8 +169,8 @@ get("check").onclick = () => {
       message;
   } catch {
     result.textContent = t(
-      "Invalid trace. Load the example to see the required fields. Use 1–12 operations with unique IDs, whole nonnegative values and start < end. Maximum 16 KiB.",
-      "Ungültige Eingabe. Laden Sie das Beispiel für die Feldnamen. Verwenden Sie 1–12 Operationen mit eindeutigen IDs, nichtnegativen ganzen Zahlen und Start < Ende. Höchstens 16 KiB.",
+      "Invalid trace. Load the example to see the required fields. Use 1–12 operations with unique IDs, plain nonnegative integers and start < end. Use each field once. Maximum 16 KiB.",
+      "Ungültige Eingabe. Laden Sie das Beispiel für die Feldnamen. Verwenden Sie 1–12 Operationen mit eindeutigen IDs, nichtnegativen ganzen Zahlen und Start < Ende. Jedes Feld darf nur einmal vorkommen. Höchstens 16 KiB.",
     );
   }
 };

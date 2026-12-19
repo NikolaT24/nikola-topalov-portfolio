@@ -64,6 +64,33 @@ function integer(value: unknown, name: string) {
   return value;
 }
 
+export class TraceFormatError extends TypeError {}
+
+/**
+ * JSON.parse validates syntax, but loses repeated keys and can round a tiny
+ * fraction into an integer. Revisit only the tokens needed by our wire format.
+ * Consume entire quoted strings so braces and digits inside them stay inert.
+ */
+export function parseTraceJSON(text: string): unknown {
+  const parsed: unknown = JSON.parse(text);
+  const scopes: Set<string>[] = [];
+  const tokens = /("(?:[^"\\]|\\.)*")(\s*:)?|[{}]|-?\d[\d.eE+-]*/g;
+  for (const [token, quoted, field] of text.matchAll(tokens)) {
+    if (token === "{") scopes.push(new Set());
+    else if (token === "}") scopes.pop();
+    else if (field) {
+      // Escaped and literal spellings can refer to the same field.
+      const key: string = JSON.parse(quoted);
+      const scope = scopes.at(-1)!;
+      if (scope.has(key)) throw new TraceFormatError("Duplicate JSON field");
+      scope.add(key);
+    } else if (!quoted && !/^-?\d+$/.test(token)) {
+      throw new TraceFormatError("Use plain integer literals");
+    }
+  }
+  return parsed;
+}
+
 /** Validate and copy the entire input before starting any exponential search. */
 export function validate(input: unknown): Trace {
   const trace = record(input, ["initial", "ops"], "Trace");

@@ -74,7 +74,7 @@ Use one common timeline, such as a single observer's event counter. A read or wr
 | `start`, `end`  | Invocation and completion ticks with `start < end`                              |
 | `order`         | Optional array of at most 12 syntactically valid IDs                            |
 
-All numeric fields must be nonnegative safe integers. Send plain integer literals with unique JSON keys. Unknown fields are rejected. The CLI file and HTTP body each have a 16 KiB limit. Send uncompressed UTF-8 JSON. For HTTP, use `application/json` with an optional UTF-8 charset.
+All numeric fields must be nonnegative safe integers. Use plain integer literals and unique JSON keys. The reader rejects decimals, exponent notation, duplicate keys (including escaped equivalents) and unknown fields. The CLI file and HTTP body each have a 16 KiB limit. Send uncompressed UTF-8 JSON. For HTTP, use `application/json` with an optional UTF-8 charset.
 
 ## Failure handling
 
@@ -84,7 +84,7 @@ All numeric fields must be nonnegative safe integers. Send plain integer literal
 | 400         | Malformed JSON, invalid UTF-8 or an unexpected health check body                                    |
 | 404 / 405   | Unknown path or wrong method                                                                        |
 | 413 / 415   | Oversized body or unsupported media type or encoding                                                |
-| 422         | Invalid shape or out-of-range data                                                                  |
+| 422         | Invalid shape, duplicate field, non-integer literal or out-of-range data                            |
 | 503         | The service is draining or both computation slots are occupied. Respect `Retry-After` when present. |
 | 500 / 504   | Internal check failure or timeout. No verdict is available.                                         |
 
