@@ -1,0 +1,133 @@
+import { test, expect } from "./fixture.mjs";
+
+test.use({ reducedMotion: "no-preference" });
+
+const readAt = (locator, fraction) =>
+  locator.evaluate((node, at) => {
+    const { top } = node.getBoundingClientRect();
+    window.scrollBy({ top: top - innerHeight * at, behavior: "instant" });
+  }, fraction);
+
+const property = (locator, name) =>
+  locator.evaluate((node, key) => node.style.getPropertyValue(key), name);
+
+for (const lang of ["", "/de"]) {
+  test(`project prints follow the reader in both directions in ${lang || "English"}`, async ({
+    page,
+  }) => {
+    await page.goto(lang + "/#work");
+    await page.evaluate(() => document.fonts.ready);
+    const feature = page.locator("#feature-link");
+    const rows = page.locator("[data-work-row]");
+    await expect(rows).toHaveCount(5);
+    for (const id of [
+      "paper-trail",
+      "eventy",
+      "data-mining",
+      "geometry-engine",
+      "paper-trail",
+    ]) {
+      const row = page.locator(`[data-work-row="${id}"]`);
+      await readAt(row, 0.31);
+      const path = lang + "/work/" + id + "/";
+      await expect(row.locator("h3 a")).toHaveAttribute("href", path);
+      if (await feature.isVisible()) {
+        await expect(feature).toHaveAttribute("href", path);
+        await expect(row).toHaveAttribute("data-current", "");
+        await expect(feature.locator("[data-current]")).toHaveAttribute(
+          "data-work-art",
+          id,
+        );
+        await expect(feature).toHaveAccessibleName(
+          lang ? /Fallstudie/ : /case study/,
+        );
+      } else {
+        const image = row.locator(".index-thumb");
+        await expect(image).toBeInViewport();
+        await expect
+          .poll(() => image.evaluate((img) => img.naturalWidth))
+          .toBeGreaterThan(0);
+        const ratio = await image.evaluate(
+          (img) => img.offsetWidth / img.parentElement.clientWidth,
+        );
+        expect(ratio).toBeGreaterThan(0.95);
+      }
+    }
+    await page.locator('[data-filter="data"]').click();
+    await expect(page.locator("[data-work-row]:visible")).toHaveCount(2);
+    const data = page.locator('[data-work-row="data-mining"]');
+    await readAt(data, 0.3);
+    if (await feature.isVisible()) {
+      await expect(feature).toHaveAttribute(
+        "href",
+        lang + "/work/data-mining/",
+      );
+      await expect(page.locator("#feature-caption")).toContainText("511");
+      await expect(page.locator(".index-feature")).toHaveCSS(
+        "--print-count",
+        "2",
+      );
+    }
+    await data.locator("h3 a").focus();
+    await expect(data.locator("h3 a")).toBeFocused();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    ).toBe(true);
+  });
+}
+
+test("cover and timeline respond to scrolling without changing the portrait or moving the reader", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const plate = page.locator("#about-reveal");
+  const phase = page.locator("#about-progress");
+  await expect(phase).toHaveValue("0");
+  const curve = () =>
+    plate.evaluate((node) => getComputedStyle(node, "::before").transform);
+  const initial = await curve();
+  await page.evaluate(() => window.scrollTo(0, 200));
+  await expect.poll(curve).not.toBe(initial);
+  await expect(phase).toHaveValue("0");
+  const dates = page.locator("#profile .timeline li");
+  await readAt(dates.first(), 0.76);
+  await expect(dates.first()).toHaveAttribute("data-inked", "false");
+  await readAt(dates.nth(1), 0.52);
+  await expect(dates.first()).toHaveAttribute("data-inked", "true");
+  await expect(dates.last()).toHaveAttribute("data-inked", "false");
+  await expect.poll(() => property(dates.first(), "--trace")).toBe("1.0000");
+  const top = await page.evaluate(() => scrollY);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(() => property(plate, "--unwind")).toBe("");
+  await expect.poll(() => property(dates.first(), "--trace")).toBe("");
+  await expect(dates.first()).not.toHaveAttribute("data-inked");
+  expect(await page.evaluate(() => scrollY)).toBe(top);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(dates.first()).toHaveAttribute("data-inked", "true");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect.poll(curve).toBe(initial);
+});
+
+test("reflow after expanding a chapter preserves the footer and native history", async ({
+  page,
+}) => {
+  await page.goto("/#notebook");
+  const summary = page.locator('[data-notebook="lab"] > summary');
+  await summary.click();
+  const contact = page.locator("#contact");
+  await page.evaluate(() =>
+    window.scrollTo(0, document.documentElement.scrollHeight),
+  );
+  await expect.poll(() => property(contact, "--return")).toBe("1.0000");
+  await expect(contact.locator(".mail-link")).toBeInViewport();
+  await summary.click();
+  await page.evaluate(() =>
+    window.scrollTo(0, document.documentElement.scrollHeight),
+  );
+  await expect.poll(() => property(contact, "--return")).toBe("1.0000");
+  await expect(contact.locator(".mail-link")).toBeInViewport();
+  await expect(page).toHaveURL(/#notebook$/);
+});

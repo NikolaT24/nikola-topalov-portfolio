@@ -177,10 +177,14 @@
     padding: clamp(0.62rem, 1vw, 1rem);
     border: 1px solid var(--index-rule);
     background-color: #fff;
+    border-radius: 0.85rem;
+    box-shadow:
+      0 1px 3px #201d2b08,
+      0 18px 48px -26px #2519424d;
   }
   #work #feature-link {
     border: 1px solid #24473723;
-    border-radius: 0.08rem;
+    border-radius: 0.4rem;
     background: #e4e6d9;
     aspect-ratio: 900/560;
   }
@@ -199,6 +203,7 @@
     margin: 0;
     padding: clamp(0.8rem, 1.4vw, 1.3rem) 0.2rem 0.24rem;
     max-width: 62ch;
+    min-height: 7.25rem;
     color: var(--index-muted);
     font: 400 0.9rem / 1.5 var(--sans);
   }
@@ -214,6 +219,12 @@
 @media screen and (min-width: 841px) and (hover: hover) {
   #work .index-link {
     padding-inline: clamp(0.9rem, 1.5vw, 1.5rem) 0.1rem;
+  }
+  #work .index-row[data-current] h3 {
+    color: var(--iris);
+  }
+  #work .index-row[data-current] {
+    background: linear-gradient(90deg, #7353be0e, transparent 80%);
   }
   #work .index-row[data-current]::before {
     content: "";
@@ -247,7 +258,7 @@
     grid-column: 1 / -1;
     margin: 0;
     border: 1px solid #24473723;
-    border-radius: 0.28rem;
+    border-radius: 0.6rem;
     width: 100%;
     height: auto;
     aspect-ratio: 900 / 560;
@@ -270,42 +281,20 @@
     border-top: 1px solid var(--index-rule);
   }
   #work .index-link {
-    grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 22vw, 7rem);
-    grid-template-areas: "stack thumb" "title thumb" "result result" "action action";
-    gap: 0;
-    padding: 1.12rem 0 0.72rem;
+    gap: 1.15rem;
+    padding: 1.5rem 0 1.12rem;
   }
-  #work .index-summary {
-    display: contents;
-  }
-  #work .index-thumb {
-    grid-area: thumb;
-    align-self: start;
-    margin-left: auto;
-  }
-  #work .row-stack {
-    grid-area: stack;
-    padding-right: 0.55rem;
+  #work .index-row:first-child .index-link {
+    padding-top: 1.15rem;
   }
   #work .index-row h3 {
-    grid-area: title;
-    margin-right: 0.5rem;
+    font-size: clamp(1.6rem, 7vw, 2rem);
   }
   #work .row-outcome {
-    grid-area: result;
     margin-top: 0.58rem;
   }
   #work .work-actions {
-    grid-area: action;
-    justify-self: start;
-  }
-  #work .index-row:nth-child(1 of :not([hidden])) .index-link {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "thumb" "stack" "title" "result" "action";
-  }
-  #work .index-row:nth-child(1 of :not([hidden])) .index-thumb {
-    margin-bottom: 0.95rem;
-    aspect-ratio: auto;
+    margin-top: 0.38rem;
   }
 }
 @media screen {
@@ -322,26 +311,86 @@
   }
 }
 
-@media screen and (max-width: 560px) {
-  #work .index-rows {
-    container: work-list / inline-size;
-  }
-}
-
-@container work-list (max-width: 15rem) {
-  #work .index-row .index-link {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "thumb" "stack" "title" "result" "action";
-  }
-
-  #work .index-thumb {
-    margin-bottom: 0.75rem;
-  }
-}
-
 @media screen and (prefers-reduced-motion: reduce) {
   #work *,
   #work *::after {
     transition: none;
+  }
+}
+
+/* A sliding index directly under the print also reflects the current filter. */
+@media screen and (min-width: 841px) and (hover: hover) {
+  #work .index-feature figcaption {
+    position: relative;
+    margin-top: 0.76rem;
+    max-width: none;
+    padding-top: 0.84rem;
+  }
+  #work .index-feature[data-indexed] figcaption::before,
+  #work .index-feature[data-indexed] figcaption::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: #e6e2ee;
+  }
+  #work .index-feature[data-indexed] figcaption::after {
+    width: calc(100% / var(--print-count));
+    background: var(--iris);
+    transform: translateX(calc(var(--print-index) * 100%));
+  }
+  #work .index-feature #feature-caption {
+    max-width: 62ch;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  #work .index-feature figcaption::after {
+    transition: transform 410ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes print-marker {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+  #work .index-row[data-current]::before {
+    transform-origin: top;
+    animation: print-marker 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes unfold-print {
+    from {
+      clip-path: inset(0 0 52% round 0.6rem);
+    }
+    to {
+      clip-path: inset(0 round 0.6rem);
+    }
+  }
+  #work .index-link.editorial-enter:not(:focus-within) .index-thumb {
+    animation: unfold-print 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* On touch layouts the project print itself follows the viewport into place.
+   Keyboard focus bypasses the mask. Short landscape windows get the full print. */
+@media screen and (prefers-reduced-motion: no-preference) and (min-height: 32rem) {
+  @supports (animation-timeline: view()) and
+    (animation-range: entry 0% entry 75%) {
+    @keyframes open-frame {
+      from {
+        clip-path: inset(0 6% 0 round 1.8rem);
+      }
+      to {
+        clip-path: inset(0 round 0.6rem);
+      }
+    }
+    #work .index-link:not(:focus-within) .index-thumb,
+    #work .index-link.editorial-enter:not(:focus-within) .index-thumb {
+      animation: open-frame linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
   }
 }

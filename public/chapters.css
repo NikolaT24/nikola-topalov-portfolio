@@ -471,6 +471,7 @@
 }
 
 #profile {
+  scroll-margin-top: 0;
   background: #edf0e7;
 }
 
@@ -736,5 +737,128 @@ html[lang="de"] #profile .profile-languages {
   }
   .notebook-row i {
     grid-area: 1 / 2 / span 2;
+  }
+}
+
+/* The trace joins the dates independently of the height of each entry. */
+@media screen {
+  #profile .timeline {
+    --rail: -1.35rem;
+    --node: 1.65rem;
+    margin-inline-start: 1.7rem;
+  }
+  #profile .timeline li {
+    position: relative;
+  }
+  #profile .timeline li:not(:last-child)::before,
+  #profile .timeline li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: var(--rail);
+    top: var(--node);
+    height: calc(100% + 1px);
+    width: 2px;
+    background: #d3ccdf;
+    pointer-events: none;
+  }
+  #profile .timeline li:not(:last-child)::after {
+    background: var(--iris);
+    transform-origin: center top;
+    transform: scaleY(var(--trace, 1));
+  }
+  #profile .timeline-date::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--rail) + 1px);
+    top: var(--node);
+    z-index: 1;
+    width: 0.68rem;
+    height: 0.68rem;
+    box-sizing: border-box;
+    background: var(--iris);
+    border: 2px solid var(--iris);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 4px var(--sheet-iris);
+  }
+  #profile .timeline li div > p,
+  #profile .profile-academic p {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  #profile .timeline li {
+    padding-bottom: 1.4rem;
+  }
+
+  /* Three small line studies introduce the notebook chapters. */
+  .notebook-row strong {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.55rem, 1.3vw, 1.25rem);
+  }
+  .notebook-row strong::before {
+    content: "";
+    flex: none;
+    width: clamp(2.2rem, 4vw, 3.8rem);
+    aspect-ratio: 1;
+    background: var(--study) center / contain no-repeat;
+  }
+  [data-notebook="bench"] {
+    --study: url("/media/parallel.svg");
+  }
+  [data-notebook="map"] {
+    --study: url("/media/network.svg");
+  }
+  [data-notebook="lab"] {
+    --study: url("/media/conic.svg");
+  }
+  .notebook > details > summary {
+    background: linear-gradient(90deg, #ece8f7, transparent) no-repeat;
+    background-size: 0% 100%;
+  }
+  .notebook > details[open] > summary,
+  .notebook > details > summary:is(:hover, :focus-visible) {
+    background-size: 100% 100%;
+  }
+  @media (max-width: 39rem) {
+    .notebook-row > span {
+      font-size: 1rem;
+    }
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  #profile .timeline li[data-inked="false"] .timeline-date::before {
+    background: var(--sheet-iris);
+    border-color: #9281b0;
+  }
+  #profile .timeline-date::before {
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease;
+  }
+  #profile .timeline li[data-inked="true"] .timeline-date::before {
+    box-shadow:
+      0 0 0 4px var(--sheet-iris),
+      0 0 0 5px #543c9730;
+  }
+  .notebook > details > summary {
+    transition: background-size 320ms ease;
+  }
+  .notebook-row i {
+    transition: transform 320ms ease;
+  }
+  .notebook > details[open] > summary i {
+    transform: rotate(180deg);
+  }
+  @keyframes sketch {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  .notebook-row.editorial-enter strong::before {
+    animation: sketch 560ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 }

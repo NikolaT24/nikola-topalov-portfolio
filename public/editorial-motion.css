@@ -67,3 +67,97 @@
     transition: none;
   }
 }
+
+/* Let the browser track reading progress, including when a notebook opens.
+   Unsupported engines retain the normal masthead rule. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll(root block)) {
+    @keyframes reading-rule {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+    .mast::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      pointer-events: none;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(to right, #ffc597, #d4bdff);
+      animation: reading-rule linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+  .folio-home .editorial-enter {
+    --entrance-travel: clamp(1rem, 2.8vh, 1.65rem);
+    --entrance-opacity: 0.64;
+    animation-duration: 680ms;
+  }
+  .folio-home .index-link.editorial-enter {
+    --entrance-travel: 0px;
+  }
+  .folio-home .notebook-row.editorial-enter {
+    --entrance-travel: 12px;
+  }
+  .folio-home summary:focus-within .notebook-row.editorial-enter {
+    animation: none;
+  }
+}
+
+/* A cropped, cooler impression of the cover plate closes the page. */
+@media screen {
+  .folio-home #contact {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    overflow: clip;
+    background-image: radial-gradient(
+      ellipse at 87% 0%,
+      #312740,
+      transparent 68%
+    );
+  }
+  @supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+    .folio-home #contact::before {
+      content: "";
+    }
+  }
+  .folio-home #contact::before {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    width: clamp(28rem, 75vw, 90rem);
+    aspect-ratio: 920 / 712;
+    right: -15%;
+    top: 0;
+    background: linear-gradient(140deg, #ccb8ff 30%, #ffbc83 78%);
+    -webkit-mask: url("/media/cover-curves.svg") center / contain no-repeat;
+    mask: url("/media/cover-curves.svg") center / contain no-repeat;
+    transform: translateY(-53%) rotate(18deg);
+    opacity: 0.46;
+  }
+  .folio-home #contact::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      165deg,
+      transparent 10%,
+      #12111bce 50%,
+      #12111bf5 80%
+    );
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .folio-home #contact::before {
+    transform: translateY(calc(-63% + var(--return, 1) * 10%))
+      rotate(calc(-6deg + var(--return, 1) * 24deg));
+  }
+}

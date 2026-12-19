@@ -1,5 +1,6 @@
 import "./app.ts";
 import { mountAtlas } from "./atlas-client.ts";
+import { mountReading } from "./reading.ts";
 import { mountProjectIndex } from "./editorial.ts";
 import { mountAboutReveal } from "./about-reveal.ts";
 import { mountCamera, mountPortrait } from "./portrait.ts";
@@ -7,9 +8,10 @@ import { mountPrint } from "./turn-print.ts";
 import { mountHomeBench } from "./engineering/home-client.ts";
 import { mountLab } from "./lab.ts";
 
-mountProjectIndex();
+const gallery = mountProjectIndex();
 mountPortrait();
 mountAboutReveal();
+mountReading(gallery.rows, gallery.select);
 
 const mounts: Record<string, () => void> = {
   bench: mountHomeBench,

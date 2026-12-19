@@ -1,7 +1,7 @@
 import { all, get } from "./dom.ts";
 
 /** Each row remains a normal case-study link. Its focus or pointer selects the illustrated preview. */
-export function mountProjectIndex(): void {
+export function mountProjectIndex() {
   const panel = get("#work");
   const rows = all<HTMLElement>("[data-work-row]", panel);
   const pictures = all<HTMLImageElement>("[data-work-art]", panel);
@@ -9,12 +9,22 @@ export function mountProjectIndex(): void {
   const coverLink = get<HTMLAnchorElement>("#feature-link", panel);
   const caption = get("#feature-caption", panel);
   const featureTitle = get("#feature-title", panel);
+  const feature = get(".index-feature", panel);
+  feature.dataset.indexed = "";
   let current = "";
+
+  function updateMarker() {
+    const visible = rows.filter((row) => !row.hidden);
+    const index = visible.findIndex((row) => row.dataset.workRow === current);
+    feature.style.setProperty("--print-count", String(visible.length));
+    feature.style.setProperty("--print-index", String(index));
+  }
 
   function select(row: HTMLElement): void {
     const id = row.dataset.workRow!;
     if (id === current || row.hidden) return;
     current = id;
+    updateMarker();
     for (const other of rows)
       other.toggleAttribute("data-current", other === row);
     for (const picture of pictures) {
@@ -54,12 +64,14 @@ export function mountProjectIndex(): void {
       });
       const retained = visible.find((row) => row.dataset.workRow === current);
       if (!retained && visible[0]) select(visible[0]);
+      else updateMarker();
       get("#filter-status", panel).textContent =
         visible.length +
         (visible.length === 1 ? " project shown." : " projects shown.");
     });
   select(rows[0]);
   get(".filters", panel).hidden = false;
+  return { rows, select };
 }
 
 /** Start each entrance just before its content reaches the viewport. The static page is visible throughout. */
@@ -77,7 +89,7 @@ export function mountEntrances(): void {
           preference.matches ||
           document.visibilityState === "hidden" ||
           entry.boundingClientRect.top < innerHeight * 0.55 ||
-          node.closest(":target") ||
+          node.matches(":target") ||
           node.matches(":focus-within") ||
           node.querySelector(":target")
         )
@@ -88,9 +100,14 @@ export function mountEntrances(): void {
     { rootMargin: "0px 0px 20px 0px" },
   );
   for (const node of all(
-    "[data-reveal], .index-row, .profile-section .bio, .timeline > li, .bench-intro h2, .lab-section .section-title, .map-section h2, .lab-chapter h2, .case-section h2, .contact-grid h2",
+    "[data-reveal], .index-link, .profile-section .bio, .profile-academic > li, .profile-evidence, #notebook-title, .notebook-row, .bench-intro h2, .lab-section .section-title, .map-section h2, .lab-chapter h2, .case-section h2, .contact-grid h2",
   )) {
-    if (node.getBoundingClientRect().top >= innerHeight) observer.observe(node);
+    // Nodes in a closed notebook have no box until the reader opens it.
+    if (
+      !node.getClientRects().length ||
+      node.getBoundingClientRect().top >= innerHeight
+    )
+      observer.observe(node);
   }
   // Clear the one-shot class so toggling motion preferences cannot replay visited sections.
   function clearEntrance(event: AnimationEvent): void {
