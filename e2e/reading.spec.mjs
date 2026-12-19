@@ -180,25 +180,41 @@ test("only the desktop cover turns on scroll and the timeline follows the reader
   await expect(dates.first()).toHaveAttribute("data-inked", "false");
 });
 
-test("the full portrait opens without a frame and returns focus on close", async ({
+test("the portrait frame fits the viewport and returns focus on close", async ({
   page,
 }, testInfo) => {
-  await page.goto("/");
   const link = page.locator("#full-photograph");
   const dialog = page.locator("#photograph-dialog");
   const mat = dialog.locator(".full-print-mat");
+  const close = dialog.locator("[data-close-photo]");
+  const checkFrame = async () => {
+    await expect(mat).toBeInViewport({ ratio: 0.99 });
+    await expect(mat.locator("img")).toBeInViewport({ ratio: 0.99 });
+    await expect(close).toBeInViewport({ ratio: 0.99 });
+    await expect(mat).toHaveCSS("border-top-width", "1px");
+    await expect(mat).toHaveCSS("border-top-color", "rgb(255, 197, 151)");
+    await expect(mat).toHaveCSS("animation-name", "none");
+  };
+  await page.goto("/");
   if (testInfo.project.use.hasTouch) await link.tap();
   else await link.click();
-  await expect(dialog).toBeVisible();
-  await expect(mat.locator("img")).toBeInViewport({ ratio: 0.99 });
-  for (const element of [dialog, mat]) {
-    await expect(element).toHaveCSS("border-top-width", "0px");
-    await expect(element).toHaveCSS("padding-left", "0px");
-    await expect(element).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-  }
-  await dialog.locator("[data-close-photo]").click();
+  await checkFrame();
+  await close.click();
   await expect(dialog).toBeHidden();
   await expect(link).toBeFocused();
+
+  if (testInfo.project.name === "mobile") {
+    for (const edition of ["/", "/de/"]) {
+      await page.setViewportSize({ width: 320, height: 568 });
+      await page.goto(edition);
+      await link.tap();
+      await checkFrame();
+      await page.setViewportSize({ width: 568, height: 320 });
+      await checkFrame();
+      await close.tap();
+      await expect(dialog).toBeHidden();
+    }
+  }
 });
 
 test("reflow after expanding a chapter preserves the footer and native history", async ({

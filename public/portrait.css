@@ -77,48 +77,80 @@
 
 .photograph-dialog {
   color-scheme: dark;
-  color: var(--folio-paper);
+  color: var(--cover-ink);
   background: transparent;
   border: 0;
   margin: auto;
   padding: 0;
   max-width: 100%;
   max-height: 100%;
+  box-shadow: 0 1.5rem 5rem #07050d99;
 }
 .photograph-dialog::backdrop {
-  background: rgb(14 14 17 / 96%);
+  background: rgb(14 12 20 / 95%);
 }
 .full-print-mat {
-  color: #fff;
+  --rim: clamp(0.5rem, 1.5vmin, 0.9375rem);
+  --caption: clamp(3.125rem, 6.5vmin, 4rem);
+  --outside: clamp(0.625rem, 2vmin, 1.375rem);
+  padding: var(--rim) var(--rim) 0;
+  background: linear-gradient(140deg, #342734, #1b1723 58%, #2b202c);
+  border: 1px solid var(--cover-copper);
+  border-image: linear-gradient(
+      135deg,
+      var(--cover-copper),
+      #956f68 28%,
+      #66566d 60%,
+      #e8ad83
+    )
+    1;
 }
 .full-print-mat img {
   display: block;
   margin-inline: auto;
   height: auto;
   width: auto;
-  max-width: calc(100vw - 2rem);
-  max-height: calc(100vh - 5.4rem);
-  max-height: calc(100svh - 5.4rem);
+  outline: 1px solid #ffe6d340;
+  outline-offset: -1px;
+  max-width: calc(100vw - 2 * (var(--outside) + var(--rim) + 1px));
+  --reserved: calc(2 * var(--outside) + var(--rim) + var(--caption) + 2px);
+  max-height: calc(100vh - var(--reserved));
+  max-height: calc(100svh - var(--reserved));
 }
 .full-print-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.2rem;
-  min-height: 2.5rem;
-  padding: 0 0.35rem;
-  font-size: 0.91rem;
+  gap: clamp(0.5rem, 1.6vmin, 1.125rem);
+  min-height: var(--caption);
+}
+.full-print-foot > span {
+  color: var(--cover-copper);
+  font: italic 400 clamp(1.35rem, 3vmin, 1.75rem) / 1 var(--serif);
+}
+.full-print-foot::before {
+  content: "";
+  order: 1;
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, #d3997666, #a68fac4d);
 }
 .full-print-foot button {
+  order: 2;
+  flex: none;
   min-height: 2.75rem;
   display: flex;
   align-items: center;
   gap: 0.35rem;
+  padding-inline: 0.25rem;
   font-size: 0.9rem;
+}
+.full-print-foot button:is(:hover, :focus-visible) {
+  color: var(--cover-copper);
 }
 .full-print-foot button:focus-visible {
   outline-offset: -2px;
-  outline-color: var(--cover-copper, #ffc597);
+  outline-color: var(--cover-copper);
 }
 .math-supplement {
   margin-top: clamp(1.8rem, 3.8vw, 4rem);
