@@ -40,6 +40,32 @@ for (const [path, résumé] of [
   });
 }
 
+test("German search is ready at DOMContentLoaded", async ({ page }) => {
+  await page.addInitScript(() => {
+    document.addEventListener(
+      "DOMContentLoaded",
+      () => {
+        document.dispatchEvent(
+          new KeyboardEvent("keydown", {
+            key: "k",
+            ctrlKey: true,
+            bubbles: true,
+            cancelable: true,
+          }),
+        );
+      },
+      { once: true },
+    );
+  });
+  await page.goto("/de/");
+  const search = page.locator("#palette-input");
+  await expect(search).toBeFocused();
+  await search.fill("CV");
+  await expect(page.getByRole("option", { selected: true })).toContainText(
+    "Lebenslauf ansehen",
+  );
+});
+
 test("terminal history keeps an unsubmitted command at either end", async ({
   page,
 }) => {

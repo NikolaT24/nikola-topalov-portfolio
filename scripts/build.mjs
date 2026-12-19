@@ -324,13 +324,8 @@ for (const language of translatedLanguages) {
       types[".js"],
     );
   }
-  for (const [path, html] of [
-    ...pages,
-    ["/files/", filesPage(language)],
-    ["/404.html", '<script type="module" src="/js/app.js">'],
-  ]) {
-    const groups = pageAreas(path),
-      entry = html.match(/<script type="module" src="\/js\/([^"]+)"/)[1];
+  for (const path of [...pages.keys(), "/files/", "/404.html"]) {
+    const groups = pageAreas(path);
     const imports = groups
       .map(
         (group, index) =>
@@ -350,9 +345,7 @@ for (const language of translatedLanguages) {
       language +
       "',[" +
       groups.map((_, index) => "...area" + index).join(",") +
-      "]);\nawait import('../../" +
-      entry +
-      "');";
+      "]);";
     asset(
       "/js/locale/" + language + "/" + entryKey(path) + ".js",
       start,

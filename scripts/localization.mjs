@@ -204,9 +204,11 @@ export function localizedPage(markup, path, language) {
         '/media/social-cover.jpg"',
         "/media/social-cover-" + language + '.jpg"',
       )
+      // Ordered module scripts fetch in parallel. Install translations first
+      // and bind the page controls before DOMContentLoaded can fire.
       .replace(
-        /(<script type="module" src=")\/js\/[^"]+/,
-        "$1/js/locale/" + language + "/" + entryKey(path) + ".js",
+        '<script type="module" src="/js/',
+        `<script type="module" src="/js/locale/${language}/${entryKey(path)}.js"></script>$&`,
       )
       .replace(
         /(<script type="application\/ld\+json">)([^<]+)(<\/script>)/,
