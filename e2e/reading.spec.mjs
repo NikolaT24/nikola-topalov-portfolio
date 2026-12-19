@@ -32,7 +32,11 @@ for (const lang of ["", "/de"]) {
       const path = lang + "/work/" + id + "/";
       await expect(row.locator("h3 a")).toHaveAttribute("href", path);
       if (await feature.isVisible()) {
-        await expect(feature).toHaveAttribute("href", path);
+        // Both absolute and relative hrefs must resolve to this exact public URL.
+        await expect(feature).toHaveJSProperty(
+          "href",
+          new URL(path, page.url()).href,
+        );
         await expect(row).toHaveAttribute("data-current", "");
         await expect(feature.locator("[data-current]")).toHaveAttribute(
           "data-work-art",
@@ -58,9 +62,9 @@ for (const lang of ["", "/de"]) {
     const data = page.locator('[data-work-row="data-mining"]');
     await readAt(data, 0.3);
     if (await feature.isVisible()) {
-      await expect(feature).toHaveAttribute(
+      await expect(feature).toHaveJSProperty(
         "href",
-        lang + "/work/data-mining/",
+        new URL(lang + "/work/data-mining/", page.url()).href,
       );
       await expect(page.locator("#feature-caption")).toContainText("511");
       await expect(page.locator(".index-feature")).toHaveCSS(
