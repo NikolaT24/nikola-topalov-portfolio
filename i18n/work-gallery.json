@@ -7,7 +7,7 @@
   ["Investigate the €49 discrepancy", "Проверете откъде идва разликата от 49 евро", "Die Differenz von 49 Euro untersuchen"],
   ["Open the Paper Trail case study", "Отваряне на проекта Paper Trail", "Fallstudie zu Paper Trail öffnen"],
   ["The order went through. The reply never came.", "Поръчката е записана. Отговор няма.", "Die Bestellung ging durch. Die Antwort blieb aus."],
-  ["A buyer retries a 12-unit order in my REST simulation. A plain retry records 24 units. Reusing the request key returns the original order and keeps the total at 12.", "В симулацията ми с REST купувачът изпраща повторно поръчка за 12 броя. Така се записват общо 24. Ако заявката използва същия ключ, сървърът връща първоначалната поръчка и количеството остава 12.", "In meiner REST-Simulation sendet der Einkauf eine Bestellung über 12 Stück erneut. Bei einfacher Wiederholung stehen 24 Stück im System. Mit demselben Anfrageschlüssel liefert der Server die ursprüngliche Bestellung. Es bleibt bei 12."],
+  ["Retry a 12-unit order. A plain retry records 24 units. Reuse the request key and the total stays at 12.", "В симулацията ми с REST купувачът изпраща повторно поръчка за 12 броя. Така се записват общо 24. Ако заявката използва същия ключ, сървърът връща първоначалната поръчка и количеството остава 12.", "In meiner REST-Simulation sendet der Einkauf eine Bestellung über 12 Stück erneut. Bei einfacher Wiederholung stehen 24 Stück im System. Mit demselben Anfrageschlüssel liefert der Server die ursprüngliche Bestellung. Es bleibt bei 12."],
   ["Replay the timeout", "Повторете заявката след изтичане на времето", "Bestellung nach Timeout erneut senden"],
   ["A1 is free. C3 is taken. Book them together.", "A1 е свободно. C3 е заето. Резервирайте ги заедно.", "A1 ist frei. C3 ist besetzt. Beide zusammen buchen?"],
   ["Eventy leaves A1 free when the group booking fails. Sorting once cut median validation time for a 4,096-seat batch from 21.91 ms to 0.232 ms in my local C++ benchmark.", "Когато груповата резервация се провали, A1 остава свободно. В моя локален тест на C++ едно сортиране намали медианното време за проверка на 4096 места от 21,91 на 0,232 мс.", "Scheitert die Gruppenbuchung, bleibt A1 frei. Durch einmaliges Sortieren sank die mediane Prüfzeit für 4.096 Plätze in meinem lokalen C++-Benchmark von 21,91 auf 0,232 ms."],
@@ -27,9 +27,16 @@
   ["Compare the searches", "", "Suchverfahren vergleichen"],
   ["Kubernetes Secret rotation", "", "Rotation von Kubernetes-Secrets"],
   ["Three pods. Three updated files. One failed login.", "", "Drei Pods. Drei aktualisierte Dateien. Eine fehlgeschlagene Anmeldung."],
-  ["I replayed 4,096 schedules to find the difference between a Secret reaching a pod and the application actually using it.", "", "In 4.096 Abläufen habe ich geprüft, wann ein Secret im Pod ankommt und wann die Anwendung es tatsächlich nutzt."],
+  ["I tested 4,096 schedules to see when a pod actually uses a new Secret.", "", "In 4.096 Abläufen habe ich geprüft, wann ein Secret im Pod ankommt und wann die Anwendung es tatsächlich nutzt."],
   ["The last old key", "", "Der letzte alte Schlüssel"],
   ["At tick 4, all three volumes hold v2. Pod C still signs in with v1. Change a single read and the login succeeds.", "", "Bei Takt 4 liegt v2 auf allen drei Volumes. Pod C meldet sich noch mit v1 an. Verschiebt man einen Lesezugriff, gelingt die Anmeldung."],
   ["Replay the rotation", "", "Rotation nachspielen"],
-  ["Open the Keyframe case study", "", "Fallstudie zu Keyframe öffnen"]
+  ["Open the Keyframe case study", "", "Fallstudie zu Keyframe öffnen"],
+  ["Distributed systems", "", "Verteilte Systeme"],
+  ["A star appears. One request later, it’s gone.", "", "Ein Stern erscheint. Eine Anfrage später ist er verschwunden."],
+  ["Move a read. Test six orders against two Kubernetes pods.", "", "Zwei Replikate zeigen verschiedene Bilder. Verschieben Sie einen Lesezugriff und prüfen Sie alle sechs Reihenfolgen anhand eines echten Kubernetes-Protokolls."],
+  ["The vanishing star", "", "Der verschwundene Stern"],
+  ["A sees the new image. B starts later and sees the old one. The write is still in flight. Can both reads be right?", "", "A sieht das neue Bild. B fragt später an und sieht das alte. Der Schreibvorgang läuft noch. Können beide Antworten stimmen?"],
+  ["Replay the incident", "", "Vorfall nachspielen"],
+  ["Open the Parallax case study", "", "Fallstudie zu Parallax öffnen"]
 ]

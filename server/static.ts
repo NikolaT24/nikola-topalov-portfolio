@@ -1,7 +1,11 @@
 export type Asset = { mime: string; etag: string } & (
   | { text: string }
   | { bytes: string }
-  | { parts: ({ bytes: string } | { route: string })[] }
+  | {
+      parts: (
+        { bytes: string } | { route: string; start?: number; end?: number }
+      )[];
+    }
 );
 const earlierCovers: Readonly<Record<string, string>> = {
   "/media/geometry-small.webp": "/media/prints/geometry-engine.svg",
@@ -198,11 +202,18 @@ export function serveAsset(
   const status = exists ? 200 : 404;
   if (request.method === "HEAD") return new Response(null, { status, headers });
   if ("parts" in item) {
+    const cache = new Map<string, Uint8Array<ArrayBuffer>>();
     const chunks = item.parts.map((part) => {
-      const asset = "route" in part ? files[part.route] : part;
+      if ("bytes" in part) return decode(part.bytes);
+      const asset = files[part.route];
       if (!asset || !("bytes" in asset))
         throw Error("Missing binary archive segment");
-      return decode(asset.bytes);
+      let data = cache.get(part.route);
+      if (!data) {
+        data = decode(asset.bytes);
+        cache.set(part.route, data);
+      }
+      return data.subarray(part.start, part.end);
     });
     return new Response(new Blob(chunks), { status, headers });
   }

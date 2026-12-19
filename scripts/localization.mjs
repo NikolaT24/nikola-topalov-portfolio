@@ -39,7 +39,8 @@ export const catalogs = Object.fromEntries(
   ),
 );
 export function pageAreas(path) {
-  if (path === "/work/keyframe/") return ["core", "shared"];
+  if (path === "/work/parallax/" || path === "/work/keyframe/")
+    return ["core", "shared"];
   if (path === "/files/") return ["core", "shared", "files"];
   if (path === "/work/paper-trail/") return ["core", "shared", "paper-trail"];
   if (path === "/work/procurement-workbench/")
@@ -254,6 +255,7 @@ export function localizedPage(markup, path, language) {
   );
 }
 export function entryKey(path) {
+  if (path === "/work/parallax/") return "parallax";
   if (path === "/work/keyframe/") return "keyframe";
   if (path === "/work/paper-trail/") return "paper-trail";
   if (path === "/work/procurement-workbench/") return "procurement-workbench";

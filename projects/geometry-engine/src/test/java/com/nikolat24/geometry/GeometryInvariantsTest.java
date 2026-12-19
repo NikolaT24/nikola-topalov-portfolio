@@ -79,6 +79,23 @@ class GeometryInvariantsTest {
       assertEquals(new Point2D(0.5, 0.5), shifted.projection(base));
       assertEquals(Math.sqrt(0.5), shifted.distanceTo(base), 1e-15);
     }
+
+    // Subtracting these endpoints in binary double would round both components
+    // to the same value and put the line through (0, 0) instead of (0, 1).
+    Point2D far = new Point2D(1e18, 1e18);
+    Point2D near = new Point2D(1, 2);
+    Line2D forward = Line2D.through(far, near);
+    Line2D reverse = Line2D.through(near, far);
+    Line2D axis = new Line2D(ORIGIN, new Vector2D(0, 1));
+    for (Line2D line : List.of(forward, reverse)) {
+      assertEquals(0.0, line.distanceTo(far));
+      assertEquals(0.0, line.distanceTo(near));
+      assertEquals(near, line.projection(near));
+      assertEquals(new Point2D(0, 1), line.intersection(axis).orElseThrow());
+    }
+    assertEquals(near, forward.at(1));
+    assertEquals(far, reverse.at(1));
+    assertEquals(diagonal, new Line2D(ORIGIN, new Vector2D(3, 3)));
   }
 
   @Test

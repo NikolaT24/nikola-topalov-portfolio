@@ -33,6 +33,23 @@ async function extract(name) {
 }
 
 try {
+  const parallaxDir = await extract("parallax");
+  execFileSync(
+    process.execPath,
+    [
+      "--disable-warning=ExperimentalWarning",
+      "--test",
+      "tests/*.test.mjs",
+      "lab/*.test.mjs",
+    ],
+    { cwd: parallaxDir, stdio: "inherit" },
+  );
+  execFileSync(
+    process.execPath,
+    ["--disable-warning=ExperimentalWarning", "demo.mjs", "--build"],
+    { cwd: parallaxDir, stdio: "inherit" },
+  );
+  execFileSync("bash", ["-n", "lab/run.sh"], { cwd: parallaxDir });
   const rotationDir = await extract("keyframe");
   execFileSync(
     process.execPath,

@@ -38,6 +38,8 @@ for (const language of ["en", "de"]) {
       );
       for (const link of [
         "paper-trail/#contracts",
+        "parallax/#experiment",
+        "keyframe/#experiment",
         "data-mining/#case-evidence",
         "procurement-workbench/#lost-reply",
       ]) {

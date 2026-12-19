@@ -18,6 +18,12 @@ const groups = [
     ["Paper-Trail", "Paper Trail on GitHub"],
   ],
   [
+    "parallax",
+    "Parallax",
+    [["parallax.zip", "Trace checker, HTTP API and two-pod experiment"]],
+    ["Parallax", "Parallax on GitHub"],
+  ],
+  [
     "keyframe",
     "Keyframe",
     [["keyframe.zip", "Secret rotation model, CLI and Kubernetes lab"]],

@@ -22,6 +22,8 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+          cache: maven
+          cache-dependency-path: projects/geometry-engine/pom.xml
       - name: Test the downloadable geometry toolkit
         working-directory: projects/geometry-engine
         run: |
@@ -45,8 +47,15 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: NikolaT24/Geometry-Java-Project
-          ref: 9e3ee04a60f33306accf110567e4faa0660cba5e
+          ref: ac18617eb0226b19c3204b01165bf7ee3050da4c
           path: upstream/geometry
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: NikolaT24/Parallax
+          ref: 31cd1a96d712224f0307410ef5cfe3a94a4aa30d
+          path: upstream/parallax
+      - name: Compare the downloadable Parallax project with its tested revision
+        run: diff -ru --exclude=.git upstream/parallax src/parallax
       - name: Compare bundled Java sources, tests and Maven configuration with Geometry Lab
         run: |
           diff -ru upstream/geometry/src projects/geometry-engine/src
@@ -54,7 +63,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: NikolaT24/Eventy_OOP_Practicum
-          ref: 946247c6b06a240ad0b1432a9df30021e727b215
+          ref: cf0c2755ae96f1e12b17fc321dec8d068abfa25b
           path: upstream/eventy
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -68,7 +77,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: NikolaT24/Data-Mining
-          ref: d519a4a23eb0ecb290f69d93d8f8a02058c7f1b7
+          ref: 9a23410c9b69ca4230e38e04f454ba54c6fc6a2c
           path: upstream/mining
           sparse-checkout: |
             Practicum/Final-Project/mega-data-mining-suite.py

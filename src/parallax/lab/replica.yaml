@@ -1,0 +1,55 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ROLE
+spec:
+  selector:
+    app: parallax
+    replica: ROLE
+  ports:
+    - port: 8080
+      targetPort: http
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ROLE
+  labels:
+    app: parallax
+    replica: ROLE
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  enableServiceLinks: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: register
+      image: parallax:local
+      imagePullPolicy: Never
+      args: ["ROLE"]
+      ports:
+        - name: http
+          containerPort: 8080
+      readinessProbe:
+        httpGet:
+          path: /ready
+          port: http
+        periodSeconds: 2
+        timeoutSeconds: 2
+      resources:
+        requests:
+          cpu: 50m
+          memory: 48Mi
+        limits:
+          cpu: "1"
+          memory: 256Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: ["ALL"]

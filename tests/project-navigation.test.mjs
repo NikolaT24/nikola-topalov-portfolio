@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { casePage } from "../scripts/cases.mjs";
+import { parallaxPage } from "../scripts/parallax.mjs";
 import { keyframePage } from "../scripts/keyframe.mjs";
 import { evidencePage } from "../scripts/evidence-page.mjs";
 import { workIndex } from "../scripts/exhibition.mjs";
@@ -12,6 +13,7 @@ const cases = new Map(
 );
 cases.set("paper-trail", evidencePage);
 cases.set("keyframe", keyframePage);
+cases.set("parallax", parallaxPage);
 const order = Array.from(
   workIndex().matchAll(/data-work-row="([^"]+)"/g),
   (match) => match[1],

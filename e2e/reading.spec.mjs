@@ -25,9 +25,10 @@ for (const lang of ["", "/de"]) {
     );
     const feature = page.locator("#feature-link");
     const rows = page.locator("[data-work-row]");
-    await expect(rows).toHaveCount(6);
+    await expect(rows).toHaveCount(7);
     for (const id of [
       "paper-trail",
+      "parallax",
       "keyframe",
       "eventy",
       "data-mining",

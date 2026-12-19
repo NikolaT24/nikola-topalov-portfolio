@@ -41,6 +41,17 @@ export const works = [
     action: "Compare the searches",
   },
   {
+    id: "parallax",
+    title: "Parallax",
+    category: "Distributed systems",
+    groups: "engineering",
+    stack: "TypeScript · HTTP · Kubernetes",
+    premise: "A star appears. One request later, it’s gone.",
+    outcome: "Move a read. Test six orders against two Kubernetes pods.",
+    target: "experiment",
+    action: "Replay the incident",
+  },
+  {
     id: "keyframe",
     title: "Keyframe",
     category: "Kubernetes Secret rotation",
@@ -48,7 +59,7 @@ export const works = [
     stack: "Docker · Kubernetes · TypeScript",
     premise: "Three pods. Three updated files. One failed login.",
     outcome:
-      "I replayed 4,096 schedules to find the difference between a Secret reaching a pod and the application actually using it.",
+      "I tested 4,096 schedules to see when a pod actually uses a new Secret.",
     target: "experiment",
     action: "Replay the rotation",
   },
@@ -58,7 +69,7 @@ export const works = [
     stack: "TypeScript · REST · Java Swing",
     premise: "The order went through. The reply never came.",
     outcome:
-      "A buyer retries a 12-unit order in my REST simulation. A plain retry records 24 units. Reusing the request key returns the original order and keeps the total at 12.",
+      "Retry a 12-unit order. A plain retry records 24 units. Reuse the request key and the total stays at 12.",
     target: "lost-reply",
     action: "Replay the timeout",
   },

@@ -15,7 +15,12 @@ import { coverDescriptions, projectCover } from "../scripts/project-covers.mjs";
 test("each case study has a self-contained, titled print", () => {
   assert.deepEqual(
     Object.keys(coverDescriptions).sort(),
-    ["paper-trail", "keyframe", ...projects.map(({ id }) => id)].sort(),
+    [
+      "paper-trail",
+      "parallax",
+      "keyframe",
+      ...projects.map(({ id }) => id),
+    ].sort(),
   );
   for (const id of Object.keys(coverDescriptions)) {
     const svg = projectCover(id);

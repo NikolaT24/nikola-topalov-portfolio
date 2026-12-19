@@ -1,0 +1,12 @@
+/dist/
+/node_modules/
+/coverage/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.kubeconfig
+kubeconfig
+.idea/
+.vscode/

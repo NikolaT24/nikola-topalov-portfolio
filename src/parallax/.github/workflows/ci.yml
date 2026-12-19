@@ -1,0 +1,28 @@
+name: Check Parallax
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+      - run: npm test
+      - run: npm run build
+      - name: Validate generated browser modules
+        run: for file in dist/*.js; do node --check "$file"; done
+      - name: Replay a stale replica over HTTP
+        run: node lab/driver.mjs
+      - name: Build the cluster runner
+        run: |
+          go install sigs.k8s.io/kind@v0.30.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+          kubectl version --client
+      - name: Compare local and primary reads across two Kubernetes pods
+        run: bash lab/run.sh

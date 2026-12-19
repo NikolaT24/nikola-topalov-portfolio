@@ -1,3 +1,4 @@
+import { wholeInput } from "../whole-input.ts";
 import { mountCycle } from "../structures/cycle-client.ts";
 import { mountPersistent } from "../structures/persistent-client.ts";
 import { mountReadAtlas } from "../structures/read-atlas.ts";
@@ -85,14 +86,23 @@ const treeForm = get<HTMLFormElement>("#ds-tree-form");
 const shapeField = get<HTMLSelectElement>('[name="shape"]', treeForm);
 const operationField = get<HTMLSelectElement>('[name="operation"]', treeForm);
 const targetField = get<HTMLInputElement>("#ds-target");
+targetField.addEventListener("input", () => targetField.setCustomValidity(""));
 treeForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  if (!treeForm.reportValidity()) return;
+  const key = wholeInput(targetField.value, -99, 99);
+  targetField.setCustomValidity(
+    key === null
+      ? document.documentElement.lang === "de"
+        ? "Geben Sie eine ganze Zahl zwischen −99 und 99 ein."
+        : "Enter an integer between −99 and 99."
+      : "",
+  );
+  if (!treeForm.reportValidity() || key === null) return;
   tree({
     kind: "tree",
     shape: shapeField.value === "chain" ? "chain" : "balanced",
     op: operationField.value === "insert" ? "insert" : "search",
-    key: targetField.valueAsNumber,
+    key,
   });
 });
 function openRun() {
@@ -106,6 +116,7 @@ function openRun() {
   } else {
     shapeField.value = run.shape;
     operationField.value = run.op;
+    targetField.setCustomValidity("");
     targetField.value = String(run.key);
     tree(run, step);
   }

@@ -12,8 +12,9 @@ import { isUtf8 } from "node:buffer";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
-import { zipSync, unzipSync, strToU8 } from "fflate";
+import { deflateSync, zipSync, unzipSync, strToU8 } from "fflate";
 import { stationStyles } from "./atlas.mjs";
+import { parallaxPage } from "./parallax.mjs";
 import { keyframePage } from "./keyframe.mjs";
 import { home } from "./home.mjs";
 import { archiveReadmePath, filesPage } from "./file-index.mjs";
@@ -104,7 +105,7 @@ async function walk(dir, base = "") {
       /\.(?:log|py[co])$/.test(entry.name)
     )
       continue;
-    const rel = path.join(base, entry.name),
+    const rel = path.posix.join(base, entry.name),
       full = path.join(dir, entry.name);
     if (entry.isDirectory()) out.push(...(await walk(full, rel)));
     else if (entry.isFile()) out.push(rel);
@@ -302,7 +303,9 @@ asset(
   await from("scripts/paper-trail/llm.mjs"),
   types[".txt"],
 );
+asset("/parallax.css", await from("src/parallax/styles.css"), types[".css"]);
 const pages = new Map([
+  ["/work/parallax/", parallaxPage()],
   ["/", home()],
   ["/resume/", resumePage()],
   ["/work/paper-trail/", evidencePage()],
@@ -392,11 +395,13 @@ for (const [path, html] of pages)
       localizedPage(
         path === "/work/paper-trail/" && language !== "en"
           ? evidencePage(language)
-          : path === "/work/keyframe/" && language !== "en"
-            ? keyframePage(language)
-            : path === "/resume/" && language !== "en"
-              ? resumePage(language)
-              : html,
+          : path === "/work/parallax/" && language !== "en"
+            ? parallaxPage(language)
+            : path === "/work/keyframe/" && language !== "en"
+              ? keyframePage(language)
+              : path === "/resume/" && language !== "en"
+                ? resumePage(language)
+                : html,
         path,
         language,
       ),
@@ -432,6 +437,7 @@ asset(
       "/resume/",
       "/files/",
       "/work/paper-trail/",
+      "/work/parallax/",
       "/work/keyframe/",
       ...projects.map((p) => "/work/" + p.id + "/"),
       ...labPaths,
@@ -468,6 +474,16 @@ async function packed(files, extra = {}, storeVerbatim = new Set()) {
     mtime: new Date("2024-01-02T12:00:00Z"),
   });
 }
+const parallaxEntries = {};
+for (const name of await walk(path.join(root, "src/parallax"))) {
+  if (!name.startsWith("dist/"))
+    parallaxEntries[name] = await from("src/parallax/" + name);
+}
+asset(
+  "/downloads/parallax.zip",
+  await packed([], parallaxEntries),
+  types[".zip"],
+);
 const rotationFiles = [
   "model.ts",
   "model.test.mjs",
@@ -739,13 +755,44 @@ const offsets = storedMedia
     return { route, offset, length: bytes.length };
   })
   .sort((a, b) => a.offset - b.offset);
+// A project file compressed with the same settings has identical payloads
+// in both ZIPs, even though its path and local header differ. Keep one copy.
+// Match bytes directly so a compressor change falls back to literal storage.
+for (const [prefix, route] of [
+  ["src/parallax/", "/downloads/parallax.zip"],
+  [geometryDirectory + "/", "/downloads/geometry-engine.zip"],
+  ["src/keyframe/", "/downloads/keyframe.zip"],
+  ["src/evidence/", "/downloads/paper-trail.zip"],
+  ["scripts/paper-trail/standalone/", "/downloads/paper-trail.zip"],
+]) {
+  const archive = Buffer.from(assets[route].bytes, "base64");
+  for (const file of sourceFiles.filter((file) => file.startsWith(prefix))) {
+    const compressed = Buffer.from(deflateSync(await from(file), { level: 9 }));
+    if (compressed.length < 500) continue;
+    const offset = portfolioZip.indexOf(compressed);
+    const start = archive.indexOf(compressed);
+    const length = compressed.length;
+    if (
+      offset < 0 ||
+      start < 0 ||
+      offsets.some(
+        (entry) =>
+          entry.offset < offset + length &&
+          offset < entry.offset + entry.length,
+      )
+    )
+      continue;
+    offsets.push({ route, start, offset, length });
+  }
+}
+offsets.sort((a, b) => a.offset - b.offset);
 let position = 0;
 const parts = [];
-for (const { route, offset, length } of offsets) {
+for (const { route, offset, length, start } of offsets) {
   if (offset < position) throw Error("Overlapping ZIP entries: " + route);
   parts.push(
     { bytes: portfolioZip.subarray(position, offset).toString("base64") },
-    { route },
+    start === undefined ? { route } : { route, start, end: start + length },
   );
   position = offset + length;
 }

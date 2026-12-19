@@ -14,7 +14,12 @@ type Action = {
 };
 const paperTrail = { id: "paper-trail", title: "Paper Trail" };
 const keyframe = { id: "keyframe", title: "Keyframe" };
-const terminalProjects = [paperTrail, keyframe, ...projects];
+const terminalProjects = [
+  paperTrail,
+  { id: "parallax", title: "Parallax" },
+  keyframe,
+  ...projects,
+];
 const profileActions = [
   { label: "GitHub", group: "Profile", href: github },
   { label: "LinkedIn", group: "Profile", href: linkedin },
@@ -33,6 +38,13 @@ const commands: Action[] = [
     label: "The lost reply · API retries and idempotency",
     group: "Project",
     href: "/work/procurement-workbench/#lost-reply",
+  },
+  {
+    label: "Parallax · Distributed systems",
+    alias:
+      "linearizability Linearisierbarkeit distributed systems concurrency Kubernetes trace debugging AI review REST",
+    group: "Project",
+    href: "/work/parallax/",
   },
   {
     label: "Keyframe · Kubernetes Secret rotation",

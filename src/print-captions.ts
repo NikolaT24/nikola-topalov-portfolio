@@ -6,6 +6,10 @@ export const printCaptions: Readonly<
     "The invoice demo",
     "In this fictional case, invoice INV-204 bills for 14 units. The signed warehouse receipt GR-118 records 12.",
   ],
+  parallax: [
+    "The vanishing star",
+    "A sees the new image. B starts later and sees the old one. The write is still in flight. Can both reads be right?",
+  ],
   keyframe: [
     "The last old key",
     "At tick 4, all three volumes hold v2. Pod C still signs in with v1. Change a single read and the login succeeds.",

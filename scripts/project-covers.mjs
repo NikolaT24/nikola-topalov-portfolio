@@ -9,6 +9,8 @@ const mono = "'Courier New',monospace";
 const sans = "Arial,Helvetica,sans-serif";
 const serif = "Georgia,'Times New Roman',serif";
 export const coverDescriptions = {
+  parallax:
+    "During one write, A sees a new star. After A finishes, B reads the old sky without it.",
   keyframe:
     "At tick 4, every pod has file v2. Processes A and B have loaded v2. Process C still uses v1.",
   "paper-trail":
@@ -184,6 +186,14 @@ function dataMining() {
 }
 
 const renderers = new Map([
+  [
+    "parallax",
+    () =>
+      readFileSync(
+        new URL("../src/parallax/parallax.svg", import.meta.url),
+        "utf8",
+      ),
+  ],
   [
     "keyframe",
     () =>

@@ -31,6 +31,8 @@ const copy = {
       "Bulgarian (native), English C1, German C1, French B2, Russian B1, Spanish B1",
     skip: "Skip to content",
     cases: [
+      "A star appears and then vanishes. Change the timing of one read and check the replies from two Kubernetes pods.",
+      "A Kubernetes Secret has changed on disk. Follow four readers to see which ones still use the old credential.",
       "Who will buy again within 30 days? I compared customer rankings on UCI Online Retail. Gradient boosting led on ROC AUC (0.705). Among the first 511 customers, purchase frequency identified 396 repeat buyers and boosting identified 375.",
       "A buyer orders 12 units, the server saves the order and the screen times out. In my REST simulation, a plain retry doubles the order. Reusing the request key returns the original confirmation.",
       "Seat C3 is taken. A group requests it alongside a free seat. Eventy leaves the free seat untouched. Sorting once and using binary search cut median validation time for 4,096 free seats from 21.91 ms to 0.232 ms in a local C++ benchmark.",
@@ -59,6 +61,8 @@ const copy = {
       "Bulgarisch (Muttersprache), Englisch C1, Deutsch C1, Französisch B2, Russisch B1, Spanisch B1",
     skip: "Zum Inhalt",
     cases: [
+      "Ein Stern erscheint und verschwindet wieder. Verschieben Sie einen Lesezugriff und prüfen Sie die Antworten zweier Kubernetes-Pods.",
+      "Ein Kubernetes-Secret wurde auf der Festplatte aktualisiert. Prüfen Sie, welche der vier Zugriffsarten noch den alten Wert liefert.",
       "Wer kauft innerhalb von 30 Tagen erneut ein? Bei UCI Online Retail erzielte Gradient Boosting die höchste ROC-AUC (0,705). Unter den ersten 511 Kunden fand die Sortierung nach Kaufhäufigkeit 396 Wiederkäufer, Gradient Boosting 375.",
       "Ein Käufer bestellt zwölf Stück. Der Server speichert die Bestellung, die Antwort bleibt aus. In meiner REST-Simulation verdoppelt eine erneute Anfrage die Menge. Mit demselben Schlüssel erhält der Käufer die ursprüngliche Bestätigung.",
       "Eine Gruppe möchte einen freien Platz und den bereits belegten Platz C3 gemeinsam buchen. Eventy lehnt die Anfrage als Ganzes ab. Durch einmaliges Sortieren und anschließende Binärsuche sank die mediane Prüfzeit für 4.096 freie Plätze im lokalen C++-Benchmark von 21,91 auf 0,232 ms.",
@@ -68,6 +72,8 @@ const copy = {
 };
 
 const exhibits = [
+  ["Parallax", "/work/parallax/#experiment"],
+  ["Keyframe", "/work/keyframe/#experiment"],
   ["Data Mining Suite", "/work/data-mining/#case-evidence"],
   ["Procurement Workbench", "/work/procurement-workbench/#lost-reply"],
   ["Eventy", "/work/eventy/#performance"],

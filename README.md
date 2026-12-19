@@ -12,6 +12,7 @@ I built this portfolio around questions you can investigate yourself. Each exper
 
 | Question | Live experiment | Implementation |
 | --- | --- | --- |
+| Can one sky appear in two different versions? | [Replay Parallax](https://nikolatopalov.com/work/parallax/#experiment) | [Exact checker](https://github.com/NikolaT24/Parallax/blob/main/src/checker.ts) · [Kubernetes run](https://github.com/NikolaT24/Parallax/actions/runs/50446168020/job/155653628052) |
 | Can three updated files still leave a pod using the old credential? | [Replay Keyframe](https://nikolatopalov.com/work/keyframe/) | [TypeScript checker](https://github.com/NikolaT24/Keyframe/blob/main/model.ts) · [Docker and Kubernetes lab](https://github.com/NikolaT24/Keyframe/tree/main/lab) |
 | Can a German query find evidence in English records? | [Replay the same search in both languages](https://nikolatopalov.com/work/paper-trail/?compare=delivery-after#translation) | [Retrieval and citations](src/evidence/model.ts) |
 | What if the server saved an order but the reply never arrived? | [Retry the request](https://nikolatopalov.com/work/procurement-workbench/#lost-reply) | [SQLite transaction](scripts/lost-reply/sqlite.mjs) |
@@ -19,7 +20,9 @@ I built this portfolio around questions you can investigate yourself. Each exper
 | When does a purchase count beat a trained model? | [Resize the customer shortlist](https://nikolatopalov.com/work/data-mining/) | [Holdout results](scripts/forecast-results.json) |
 | Can rounding erase a left turn? | [Edit three points](https://nikolatopalov.com/engineering/precision/) | [Exact orientation test](src/engineering/precision.ts) |
 
-## Three results you can reproduce
+## Four results you can reproduce
+
+**Parallax.** A sees a new star. B asks later and gets the old sky. Both reads overlap the same write, but none of the six possible orders explains the results. Move B’s start one tick earlier to touch A’s finish. The contradiction survives. Move it one more tick and exactly one order works, **B → W → A**. [Inspect the two-pod experiment](https://github.com/NikolaT24/Parallax/tree/main/lab) or [check an AI-proposed explanation](https://github.com/NikolaT24/Parallax/blob/main/docs/review.md).
 
 **Keyframe.** At tick 4 in the [rotation model](https://github.com/NikolaT24/Keyframe), 3,096 of 4,096 polling schedules still have a stale reader. Compare two runs with identical file delivery, then change how pods read the Secret. The [kind experiment](https://github.com/NikolaT24/Keyframe/blob/main/lab/observed.json) records what one running container actually observed. Its elapsed seconds are independent of the model's ticks.
 
@@ -202,7 +205,7 @@ The engineering bench previews three experiments. The concurrency and precision 
 <details>
 <summary><strong>Project results and benchmark commands</strong></summary>
 
-- **Geometry Engine.** Download the Java project from its case study. Run `mvn verify`, then the JAR named in its README. Move the fourth point in the interactive diagram and compare the measurements with the Java program. The site packages the same Java sources and tests as [Geometry Lab](https://github.com/NikolaT24/Geometry-Java-Project/tree/9e3ee04a60f33306accf110567e4faa0660cba5e).
+- **Geometry Engine.** Download the Java project from its case study. Run `mvn verify`, then the JAR named in its README. Move the fourth point in the interactive diagram and compare the measurements with the Java program. The site packages the same Java sources and tests as [Geometry Lab](https://github.com/NikolaT24/Geometry-Java-Project/tree/ac18617eb0226b19c3204b01165bf7ee3050da4c).
 - **Eventy.** The C++ harness checks that an occupied seat invalidates an entire reservation. The benchmark below compares the original and revised implementations on the same batches.
 - **Data Mining.** The [repeat-purchase study](https://github.com/NikolaT24/Data-Mining/tree/main/repurchase) uses 541,909 invoice lines and a time-based holdout. The ten interactive queue sizes in the portfolio use its published aggregate results. A separate Python runner evaluates a logistic classifier on five folds of the synthetic training set. It reports mean ROC AUC of 0.89178 and mean F1 of 0.55915. The script includes the command to reproduce the run.
 
@@ -241,7 +244,7 @@ Run these commands from the portfolio root with Git and uv. Both scripts specify
 ```sh
 work=$(mktemp -d)
 git clone --no-checkout https://github.com/NikolaT24/Data-Mining.git "$work/mining"
-git -C "$work/mining" checkout --detach d519a4a23eb0ecb290f69d93d8f8a02058c7f1b7
+git -C "$work/mining" checkout --detach 9a23410c9b69ca4230e38e04f454ba54c6fc6a2c
 suite="$work/mining/Practicum/Final-Project/mega-data-mining-suite.py"
 uv run --script public/downloads/mining-baseline.py
 uv run --script public/downloads/mining-baseline.py "$suite"

@@ -23,6 +23,7 @@ const englishPages = [
   "/linkedin/",
   "/work/paper-trail/",
   "/work/keyframe/",
+  "/work/parallax/",
   ...projects.map((p) => "/work/" + p.id + "/"),
   "/engineering/concurrency/",
   "/engineering/precision/",
@@ -99,6 +100,7 @@ for (const route of pages) {
 // Keep the directory, featured projects, and reproducible downloads in sync.
 const repositories = [
   "Keyframe",
+  "Parallax",
   "nikola-topalov-portfolio",
   "Attendance-List",
   "Computer-Networks",
@@ -137,6 +139,7 @@ for (const prefix of ["", "/de"]) {
     "mining-baseline.py",
     "geometry-engine.zip",
     "paper-trail.zip",
+    "parallax.zip",
     "keyframe.zip",
     "procurement-workbench.zip",
   ]) {
@@ -746,6 +749,23 @@ const sourceArchives = new Map([
       "keyframe.svg",
     ],
   ],
+  [
+    "parallax.zip",
+    [
+      "api.mjs",
+      "cli.mjs",
+      "demo.mjs",
+      "page.mjs",
+      "src/scene.ts",
+      "src/checker.ts",
+      "src/explore.ts",
+      "lab/driver.mjs",
+      "lab/server.mjs",
+      "lab/run.sh",
+      "review.mjs",
+      "parallax.svg",
+    ],
+  ],
   ["paper-trail.zip", ["src/evidence/model.ts", "server/evidence.ts"]],
   ["lost-reply.zip", ["src/retry.ts", "scripts/lost-reply/cli.mjs"]],
 ]);
@@ -802,12 +822,17 @@ for (const [name, required] of sourceArchives) {
       expected,
       name + " must include the current " + path,
     );
-  if (name === "keyframe.zip") {
+  if (name === "keyframe.zip" || name === "parallax.zip") {
     for (const entry of required)
       assert.deepEqual(
         files[entry],
         new Uint8Array(
-          await readFile(new URL("../src/keyframe/" + entry, import.meta.url)),
+          await readFile(
+            new URL(
+              "../src/" + name.slice(0, -4) + "/" + entry,
+              import.meta.url,
+            ),
+          ),
         ),
       );
   }

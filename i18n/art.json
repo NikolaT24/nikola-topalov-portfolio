@@ -204,5 +204,6 @@
     "око",
     "Auge"
   ],
-  ["At tick 4, every pod has file v2. Processes A and B have loaded v2. Process C still uses v1.", "", "Bei Takt 4 enthält jede Datei v2. Die Prozesse A und B haben v2 geladen. Prozess C verwendet noch v1."]
+  ["At tick 4, every pod has file v2. Processes A and B have loaded v2. Process C still uses v1.", "", "Bei Takt 4 enthält jede Datei v2. Die Prozesse A und B haben v2 geladen. Prozess C verwendet noch v1."],
+  ["During one write, A sees a new star. After A finishes, B reads the old sky without it.", "", "Während eines Schreibvorgangs sieht A einen neuen Stern. Danach liest B das alte Bild ohne den Stern."]
 ]

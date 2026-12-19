@@ -1,0 +1,20 @@
+{
+  "name": "parallax-register-lab",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Reproduce a new-old inversion across replicas. Find the smallest conflict between observed values and real-time order.",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Nikola Topalov",
+  "engines": {
+    "node": ">=24.3.0"
+  },
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.mjs lab/*.test.mjs",
+    "start": "node --disable-warning=ExperimentalWarning demo.mjs",
+    "build": "node --disable-warning=ExperimentalWarning demo.mjs --build",
+    "api": "node api.mjs",
+    "replay": "node lab/driver.mjs",
+    "cluster": "bash lab/run.sh"
+  }
+}
