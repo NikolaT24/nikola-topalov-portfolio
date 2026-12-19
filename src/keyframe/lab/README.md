@@ -26,6 +26,8 @@ The first command needs only Node. It exercises file replacement, pinned inodes,
 | SIGHUP handled      | new           | new               | old         | old       |
 | Replacement Pod     | new           | new               | new         | new       |
 
+[Recorded observations](observed.json) from [the first cluster run](https://github.com/NikolaT24/nikola-topalov-portfolio/actions/runs/50440643718/job/155635853742) match the four rows above. In that run the file first showed the new marker at +65 seconds, the cache at +66 seconds, and all four readers at +70 seconds. These are sample times for one trial. The browser's tick counts come from a separate model.
+
 The table gives the expected states. The script prints elapsed seconds at observation time. The probe samples every 250 ms and writes a line only when its categorical observations change. The runner polls the latest line every two seconds and checks the container restart count at each stage. The first three observations must come from the original Pod. The fourth must come from a different one.
 
 A normal Secret volume updates [eventually](https://kubernetes.io/docs/concepts/configuration/secret/#using-secrets-as-files-from-a-pod). The probe reopens the file on every sample. The cache reloads only when this application handles SIGHUP. A successful reload **before** the new file arrives can still load the old generation. This is covered by a deterministic test instead of racing the kubelet.

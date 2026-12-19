@@ -41,5 +41,7 @@
   ["Read file", "Прочетете файла", "Datei lesen"],
   ["Open PDF", "Отворете PDF", "PDF öffnen"],
   ["Download", "Изтегляне", "Herunterladen"],
-  ["E-invoice reference checks in Python", "Проверка на референциите в електронни фактури с Python", "Referenzprüfung für E-Rechnungen mit Python"]
+  ["E-invoice reference checks in Python", "Проверка на референциите в електронни фактури с Python", "Referenzprüfung für E-Rechnungen mit Python"],
+  ["Secret rotation model, CLI and Kubernetes lab", "", "Modell zur Secret-Rotation, CLI und Kubernetes-Labor"],
+  ["Keyframe on GitHub", "", "Keyframe auf GitHub"]
 ]

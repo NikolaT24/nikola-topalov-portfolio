@@ -14,6 +14,7 @@ import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import { zipSync, unzipSync, strToU8 } from "fflate";
 import { stationStyles } from "./atlas.mjs";
+import { keyframePage } from "./keyframe.mjs";
 import { home } from "./home.mjs";
 import { archiveReadmePath, filesPage } from "./file-index.mjs";
 import { linkedinPage } from "./linkedin.mjs";
@@ -305,6 +306,7 @@ const pages = new Map([
   ["/", home()],
   ["/resume/", resumePage()],
   ["/work/paper-trail/", evidencePage()],
+  ["/work/keyframe/", keyframePage()],
   ...engineeringPages(),
   ...projects.map((project) => [
     "/work/" + project.id + "/",
@@ -390,9 +392,11 @@ for (const [path, html] of pages)
       localizedPage(
         path === "/work/paper-trail/" && language !== "en"
           ? evidencePage(language)
-          : path === "/resume/" && language !== "en"
-            ? resumePage(language)
-            : html,
+          : path === "/work/keyframe/" && language !== "en"
+            ? keyframePage(language)
+            : path === "/resume/" && language !== "en"
+              ? resumePage(language)
+              : html,
         path,
         language,
       ),
@@ -428,6 +432,7 @@ asset(
       "/resume/",
       "/files/",
       "/work/paper-trail/",
+      "/work/keyframe/",
       ...projects.map((p) => "/work/" + p.id + "/"),
       ...labPaths,
     ]
@@ -463,6 +468,31 @@ async function packed(files, extra = {}, storeVerbatim = new Set()) {
     mtime: new Date("2024-01-02T12:00:00Z"),
   });
 }
+const rotationFiles = [
+  "model.ts",
+  "model.test.mjs",
+  "cli.mjs",
+  "cli.test.mjs",
+  "README.md",
+  "keyframe.svg",
+  "lab/README.md",
+  "lab/.dockerignore",
+  "lab/Dockerfile",
+  "lab/observed.json",
+  "lab/deployment.yaml",
+  "lab/probe.mjs",
+  "lab/probe.test.mjs",
+  "lab/run.sh",
+];
+const rotationEntries = {};
+for (const name of rotationFiles)
+  rotationEntries[name] = await from("src/keyframe/" + name);
+asset(
+  "/downloads/keyframe.zip",
+  await packed([], rotationEntries),
+  types[".zip"],
+);
+
 const geometryDirectory = "projects/geometry-engine";
 const geometryFiles = [
   ".gitignore",

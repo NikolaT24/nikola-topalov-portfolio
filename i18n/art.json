@@ -203,5 +203,6 @@
     "eye",
     "око",
     "Auge"
-  ]
+  ],
+  ["At tick 4, every pod has file v2. Processes A and B have loaded v2. Process C still uses v1.", "", "Bei Takt 4 enthält jede Datei v2. Die Prozesse A und B haben v2 geladen. Prozess C verwendet noch v1."]
 ]

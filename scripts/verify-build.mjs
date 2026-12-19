@@ -22,6 +22,7 @@ const englishPages = [
   "/files/",
   "/linkedin/",
   "/work/paper-trail/",
+  "/work/keyframe/",
   ...projects.map((p) => "/work/" + p.id + "/"),
   "/engineering/concurrency/",
   "/engineering/precision/",
@@ -97,6 +98,7 @@ for (const route of pages) {
 }
 // Keep the directory, featured projects, and reproducible downloads in sync.
 const repositories = [
+  "nikola-topalov-portfolio",
   "Attendance-List",
   "Computer-Networks",
   "Data-Mining",
@@ -134,6 +136,7 @@ for (const prefix of ["", "/de"]) {
     "mining-baseline.py",
     "geometry-engine.zip",
     "paper-trail.zip",
+    "keyframe.zip",
     "procurement-workbench.zip",
   ]) {
     assert.ok(
@@ -724,6 +727,24 @@ const sourceArchives = new Map([
       "src/test/java/com/nikolat24/geometry/app/GeometryLabAppTest.java",
     ],
   ],
+  [
+    "keyframe.zip",
+    [
+      "model.ts",
+      "model.test.mjs",
+      "cli.mjs",
+      "cli.test.mjs",
+      "lab/README.md",
+      "lab/run.sh",
+      "lab/.dockerignore",
+      "lab/Dockerfile",
+      "lab/observed.json",
+      "lab/probe.mjs",
+      "lab/probe.test.mjs",
+      "lab/deployment.yaml",
+      "keyframe.svg",
+    ],
+  ],
   ["paper-trail.zip", ["src/evidence/model.ts", "server/evidence.ts"]],
   ["lost-reply.zip", ["src/retry.ts", "scripts/lost-reply/cli.mjs"]],
 ]);
@@ -780,6 +801,15 @@ for (const [name, required] of sourceArchives) {
       expected,
       name + " must include the current " + path,
     );
+  if (name === "keyframe.zip") {
+    for (const entry of required)
+      assert.deepEqual(
+        files[entry],
+        new Uint8Array(
+          await readFile(new URL("../src/keyframe/" + entry, import.meta.url)),
+        ),
+      );
+  }
   if (name === "geometry-engine.zip") {
     const algorithms =
       "src/main/java/com/nikolat24/geometry/algorithms/GeometryAlgorithms.java";

@@ -1,3 +1,4 @@
+import { printCaptions } from "../src/print-captions.ts";
 import { projects } from "../src/catalog.ts";
 import { benchmarkHighlight } from "./eventy-benchmark.mjs";
 import { aboutReveal } from "./about-reveal.mjs";
@@ -36,11 +37,20 @@ export const works = [
     premise: "Can a title lead you to the right contract?",
     outcome:
       "I indexed 18,760 UK tender descriptions. On 7,665 held-out titles, my model moved 126 correct results to first place and displaced 19 that BM25 had ranked first.",
-    captionTitle: "The invoice demo",
-    caption:
-      "In this fictional case, invoice INV-204 bills for 14 units. The signed warehouse receipt GR-118 records 12.",
     target: "contracts",
     action: "Compare the searches",
+  },
+  {
+    id: "keyframe",
+    title: "Keyframe",
+    category: "Kubernetes Secret rotation",
+    groups: "engineering",
+    stack: "Docker · Kubernetes · TypeScript",
+    premise: "Three pods. Three updated files. One failed login.",
+    outcome:
+      "I replayed 4,096 schedules to find the difference between a Secret reaching a pod and the application actually using it.",
+    target: "experiment",
+    action: "Replay the rotation",
   },
   {
     id: "procurement-workbench",
@@ -49,9 +59,6 @@ export const works = [
     premise: "The order went through. The reply never came.",
     outcome:
       "A buyer retries a 12-unit order in my REST simulation. A plain retry records 24 units. Reusing the request key returns the original order and keeps the total at 12.",
-    captionTitle: "Two ledgers after a timeout",
-    caption:
-      "Both servers saved the first order. Only the server that remembers its request key can send the same receipt twice.",
     target: "lost-reply",
     action: "Replay the timeout",
   },
@@ -61,9 +68,6 @@ export const works = [
     stack: "C++23 · Performance",
     premise: "A1 is free. C3 is taken. Book them together.",
     outcome: `Eventy leaves A1 free when the group booking fails. Sorting once cut median validation time for a ${benchmarkHighlight.size}-seat batch from ${benchmarkHighlight.original} ms to ${benchmarkHighlight.patched} ms in my local C++ benchmark.`,
-    captionTitle: "One booking for the whole group",
-    caption:
-      "The occupied seat cancels the group request. I checked the faster validator against a reference implementation on 2,000 batches.",
     target: "performance",
     action: "Inspect the benchmark",
   },
@@ -74,9 +78,6 @@ export const works = [
     premise: "Can moving one point double the area?",
     outcome:
       "I built a Java 17 library that computes convex hulls. Move the fourth point from (1, 1) to (4, 3) and a triangle of area 6 becomes a rectangle of area 12. All 36 JUnit tests pass.",
-    captionTitle: "Four points, three vertices",
-    caption:
-      "The point (1, 1) lies inside the triangle. Only the three outer points determine its area of 6 square units.",
     target: "hull-example",
     action: "Compare the two shapes",
   },
@@ -87,9 +88,6 @@ export const works = [
     premise: "Who buys again within 30 days?",
     outcome:
       "I ranked 2,559 customers from UCI Online Retail. Gradient boosting had the highest ROC AUC (0.705). In the top 511, purchase frequency found 21 more repeat buyers.",
-    captionTitle: "Three ways to rank customers",
-    caption:
-      "With 511 customers on each list, purchase frequency found 396 repeat buyers, gradient boosting 375 and recency 282.",
     target: "case-evidence",
     action: "Change the list size",
   },
@@ -144,8 +142,8 @@ export function workIndex() {
     <div class="index-spread">
       <div class="index-rows">${works.map((project) => projectRow(project, project === first)).join("")}</div>
       <figure class="index-feature">
-        <a id="feature-link" href="/work/${first.id}/" aria-label="Open the ${first.title} case study" tabindex="-1">${works.map((p) => `<img class="index-art" data-work-art="${p.id}" data-title="${p.captionTitle}" data-caption="${p.caption}" ${p === first ? 'data-current="" ' : ""}src="${p.image}" width="${p.width}" height="${p.height}" alt="" loading="lazy" decoding="async">`).join("")}</a>
-        <figcaption><span class="feature-title" id="feature-title">${first.captionTitle}</span><span id="feature-caption">${first.caption}</span></figcaption>
+        <a id="feature-link" href="/work/${first.id}/" aria-label="Open the ${first.title} case study" tabindex="-1">${works.map((p) => `<img class="index-art" data-work-art="${p.id}" ${p === first ? 'data-current="" ' : ""}src="${p.image}" width="${p.width}" height="${p.height}" alt="" loading="lazy" decoding="async">`).join("")}</a>
+        <figcaption><span class="feature-title" id="feature-title">${printCaptions[first.id][0]}</span><span id="feature-caption">${printCaptions[first.id][1]}</span></figcaption>
       </figure>
     </div><p class="sr" id="filter-status" role="status"></p>
   </div></section>`;

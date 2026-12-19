@@ -1,0 +1,39 @@
+{
+  "run": 50440643718,
+  "job": 155635853742,
+  "commit": "dd688e841814336816b9c494c5dbd957120a1613",
+  "observations": [
+    {
+      "stage": "startup",
+      "seconds": 0,
+      "volume": "old",
+      "loaded": "old",
+      "environment": "old",
+      "subPath": "old"
+    },
+    {
+      "stage": "projected",
+      "seconds": 65,
+      "volume": "new",
+      "loaded": "old",
+      "environment": "old",
+      "subPath": "old"
+    },
+    {
+      "stage": "reloaded",
+      "seconds": 66,
+      "volume": "new",
+      "loaded": "new",
+      "environment": "old",
+      "subPath": "old"
+    },
+    {
+      "stage": "replaced",
+      "seconds": 70,
+      "volume": "new",
+      "loaded": "new",
+      "environment": "new",
+      "subPath": "new"
+    }
+  ]
+}

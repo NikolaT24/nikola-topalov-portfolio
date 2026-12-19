@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { evidenceSources } from "../src/evidence/model.ts";
 import { initialBookedSeats } from "../src/domain.ts";
 import { replayRetry, retryFixture } from "../src/retry.ts";
@@ -8,6 +9,8 @@ const mono = "'Courier New',monospace";
 const sans = "Arial,Helvetica,sans-serif";
 const serif = "Georgia,'Times New Roman',serif";
 export const coverDescriptions = {
+  keyframe:
+    "At tick 4, every pod has file v2. Processes A and B have loaded v2. Process C still uses v1.",
   "paper-trail":
     "Invoice INV-204 bills for fourteen units. Signed receipt GR-118 records twelve for the same order. Two outlined boxes mark the €49 discrepancy.",
   "geometry-engine":
@@ -181,6 +184,14 @@ function dataMining() {
 }
 
 const renderers = new Map([
+  [
+    "keyframe",
+    () =>
+      readFileSync(
+        new URL("../src/keyframe/keyframe.svg", import.meta.url),
+        "utf8",
+      ),
+  ],
   ["paper-trail", paperTrail],
   ["geometry-engine", geometry],
   ["eventy", eventy],

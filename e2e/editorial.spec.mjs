@@ -43,7 +43,7 @@ test("project focus and filtering keep the artwork, destination and accessible d
   await page.goto("/#work");
   const work = page.locator("#work");
   const outcomes = work.locator(".row-outcome");
-  await expect(outcomes).toHaveCount(5);
+  await expect(outcomes).toHaveCount(6);
   await expect(work.locator("[data-work-art][data-current]")).toHaveAttribute(
     "src",
     /\/media\/prints\/paper-trail\.svg/,
@@ -54,6 +54,7 @@ test("project focus and filtering keep the artwork, destination and accessible d
   await work.getByRole("button", { name: "Engineering", exact: true }).click();
   await expect(work.locator("[data-work-row]:visible h3")).toHaveText([
     "Paper Trail",
+    "Keyframe",
     "Procurement Workbench",
     "Eventy",
     "Geometry Engine",
@@ -137,7 +138,7 @@ test.describe("printed fallback", () => {
   }) => {
     await page.goto("/");
     const work = page.locator("#work");
-    await expect(work.locator("[data-work-row]:visible")).toHaveCount(5);
+    await expect(work.locator("[data-work-row]:visible")).toHaveCount(6);
     await expect(
       work.getByRole("group", { name: "Filter projects" }),
     ).toHaveCount(0);

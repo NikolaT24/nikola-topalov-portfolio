@@ -24,5 +24,12 @@
   ["Three ways to rank customers", "", "Drei Ranglisten im Vergleich"],
   ["With 511 customers on each list, purchase frequency found 396 repeat buyers, gradient boosting 375 and recency 282.", "", "Jede Liste umfasst 511 Kunden. Die Sortierung nach Kaufhäufigkeit fand 396 Wiederkäufer, Gradient Boosting 375 und die Sortierung nach dem letzten Kauf 282."],
   ["TypeScript · Python · SQLite · RAG prototype", "TypeScript · Python · SQLite · Прототип с RAG", "TypeScript · Python · SQLite · RAG-Prototyp"],
-  ["Compare the searches", "", "Suchverfahren vergleichen"]
+  ["Compare the searches", "", "Suchverfahren vergleichen"],
+  ["Kubernetes Secret rotation", "", "Rotation von Kubernetes-Secrets"],
+  ["Three pods. Three updated files. One failed login.", "", "Drei Pods. Drei aktualisierte Dateien. Eine fehlgeschlagene Anmeldung."],
+  ["I replayed 4,096 schedules to find the difference between a Secret reaching a pod and the application actually using it.", "", "In 4.096 Abläufen habe ich geprüft, wann ein Secret im Pod ankommt und wann die Anwendung es tatsächlich nutzt."],
+  ["The last old key", "", "Der letzte alte Schlüssel"],
+  ["At tick 4, all three volumes hold v2. Pod C still signs in with v1. Change a single read and the login succeeds.", "", "Bei Takt 4 liegt v2 auf allen drei Volumes. Pod C meldet sich noch mit v1 an. Verschiebt man einen Lesezugriff, gelingt die Anmeldung."],
+  ["Replay the rotation", "", "Rotation nachspielen"],
+  ["Open the Keyframe case study", "", "Fallstudie zu Keyframe öffnen"]
 ]

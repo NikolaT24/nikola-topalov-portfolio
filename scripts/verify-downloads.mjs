@@ -33,6 +33,13 @@ async function extract(name) {
 }
 
 try {
+  const rotationDir = await extract("keyframe");
+  execFileSync(
+    process.execPath,
+    ["--test", "cli.test.mjs", "model.test.mjs", "lab/probe.test.mjs"],
+    { cwd: rotationDir, stdio: "inherit" },
+  );
+  execFileSync("bash", ["-n", "lab/run.sh"], { cwd: rotationDir });
   for (const name of [
     "engineering-labs",
     "lost-reply",

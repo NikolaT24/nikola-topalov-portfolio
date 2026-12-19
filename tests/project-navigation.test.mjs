@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { casePage } from "../scripts/cases.mjs";
+import { keyframePage } from "../scripts/keyframe.mjs";
 import { evidencePage } from "../scripts/evidence-page.mjs";
 import { workIndex } from "../scripts/exhibition.mjs";
 import { localizedPage } from "../scripts/localization.mjs";
@@ -10,6 +11,7 @@ const cases = new Map(
   projects.map((project) => [project.id, () => casePage(project)]),
 );
 cases.set("paper-trail", evidencePage);
+cases.set("keyframe", keyframePage);
 const order = Array.from(
   workIndex().matchAll(/data-work-row="([^"]+)"/g),
   (match) => match[1],

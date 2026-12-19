@@ -18,6 +18,12 @@ const groups = [
     ["Paper-Trail", "Paper Trail on GitHub"],
   ],
   [
+    "keyframe",
+    "Keyframe",
+    [["keyframe.zip", "Secret rotation model, CLI and Kubernetes lab"]],
+    ["nikola-topalov-portfolio/tree/main/src/keyframe", "Keyframe on GitHub"],
+  ],
+  [
     "procurement-workbench",
     "Procurement Workbench",
     [

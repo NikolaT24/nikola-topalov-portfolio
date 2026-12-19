@@ -13,7 +13,8 @@ type Action = {
   download?: boolean;
 };
 const paperTrail = { id: "paper-trail", title: "Paper Trail" };
-const terminalProjects = [paperTrail, ...projects];
+const keyframe = { id: "keyframe", title: "Keyframe" };
+const terminalProjects = [paperTrail, keyframe, ...projects];
 const profileActions = [
   { label: "GitHub", group: "Profile", href: github },
   { label: "LinkedIn", group: "Profile", href: linkedin },
@@ -32,6 +33,13 @@ const commands: Action[] = [
     label: "The lost reply · API retries and idempotency",
     group: "Project",
     href: "/work/procurement-workbench/#lost-reply",
+  },
+  {
+    label: "Keyframe · Kubernetes Secret rotation",
+    alias:
+      "Docker Kubernetes K8s credential management key rotation Secrets container kind subPath Secret-Rotation",
+    group: "Project",
+    href: "/work/keyframe/",
   },
   {
     label: "Paper Trail · RAG and vector search",
