@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: keyframe
+spec:
+  replicas: 1
+  minReadySeconds: 3
+  selector:
+    matchLabels:
+      app: keyframe
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: keyframe
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: probe
+          image: keyframe-probe:local
+          imagePullPolicy: Never
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 20m
+              memory: 48Mi
+            limits:
+              cpu: 500m
+              memory: 192Mi
+          env:
+            - name: INJECTED_MARKER
+              valueFrom:
+                secretKeyRef:
+                  name: rotation
+                  key: marker
+          volumeMounts:
+            - name: rotation
+              mountPath: /probe/live
+              readOnly: true
+            - name: rotation
+              mountPath: /probe/pinned
+              subPath: marker
+              readOnly: true
+      volumes:
+        - name: rotation
+          secret:
+            secretName: rotation
+            defaultMode: 288 # 0440, readable by the Pod's fsGroup

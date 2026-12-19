@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="900" height="560" viewBox="0 0 900 560" role="img"
+     aria-labelledby="keyframe-title keyframe-description">
+  <title id="keyframe-title">Keyframe</title>
+  <desc id="keyframe-description">At tick 4, every pod has file v2. Processes A and B have loaded v2. Process C still uses v1.</desc>
+  <defs>
+    <linearGradient id="ink" x2="0" y2="1">
+      <stop stop-color="#292532"/>
+      <stop offset="1" stop-color="#181722"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0.8" y2="1">
+      <stop stop-color="#cfbeff" stop-opacity=".24"/>
+      <stop offset=".48" stop-color="#c5afff" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#b39cf4" stop-opacity=".19"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".85" y2="1">
+      <stop stop-color="#fbf4ff"/>
+      <stop offset="1" stop-color="#b8a6e3"/>
+    </linearGradient>
+    <linearGradient id="violet" x2=".92" y2=".88">
+      <stop stop-color="#f4eeff"/>
+      <stop offset=".55" stop-color="#d0bbff"/>
+      <stop offset="1" stop-color="#ad8ef9"/>
+    </linearGradient>
+    <linearGradient id="peach" x2=".92" y2=".88">
+      <stop stop-color="#fff5df"/>
+      <stop offset=".55" stop-color="#ffc995"/>
+      <stop offset="1" stop-color="#ff995f"/>
+    </linearGradient>
+    <radialGradient id="lilac-light">
+      <stop stop-color="#bb9dff" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#9868f7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="amber-light">
+      <stop stop-color="#ffc078" stop-opacity=".53"/>
+      <stop offset="1" stop-color="#ff9a5d" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#bba9d9" opacity=".18"/>
+    </pattern>
+    <g id="pod">
+      <path d="M-116 0 0-58 116 0V175L0 233-116 175Z" fill="url(#glass)" stroke="#b0a1cb" stroke-width="1.7"/>
+      <path d="M-116 175 0 117 116 175M0-58V117" fill="none" stroke="#998bb0" stroke-dasharray="4 5"/>
+      <path d="M-116 0 0 58 116 0M0 58V233" fill="none" stroke="#cab9ed" stroke-opacity=".42" stroke-width="1.6"/>
+      <path d="M-116 0 0-58 116 0 0 58Z" fill="#d0baff" fill-opacity=".08"/>
+      <path d="M-116 15V0l18-9M116 15V0l-18-9M-116 160v15l18 9M116 160v15l-18 9M-18 224l18 9 18-9"
+            fill="none" stroke="#e6daff" stroke-width="2.4"/>
+      <path d="M-80 32v111M80 32v111" stroke="#c5aff9" stroke-dasharray="3 5" stroke-width="1.5"/>
+      <ellipse cy="157" rx="136" ry="73" fill="url(#lilac-light)"/>
+      <!-- The folded plane is the mounted file. -->
+      <path d="M-93 158 0 204.5 59 175V184L0 213.5-93 167Z" fill="#76649a" stroke="#d7cbff" stroke-width="1.5"/>
+      <path d="M-93 158 0 111.5 59 141V175L0 204.5Z" fill="url(#paper)"/>
+      <path d="M-93 158 0 111.5 59 141V175L0 204.5Z" stroke="#f6efff" fill="none" stroke-width="1.8"/>
+      <path d="M59 141 25 158 59 175Z" fill="#8771ae" stroke="#f6efff" stroke-width="1.8"/>
+      <text x="-6" y="169" fill="#2b2140" font-size="35" font-weight="bold">v2</text>
+      <path d="M-38 178l-24-12M-32 175l-21-10" stroke="#736286" stroke-width="2"/>
+    </g>
+    <path id="pins" d="M12-6v-8M24-12v-8M36-18v-8M48-24v-8M60-30v-8M72-36v-8"/>
+    <g id="chip">
+      <g fill="none" stroke="currentColor" stroke-width="5">
+        <use xlink:href="#pins" transform="translate(-84 12)"/>
+        <use xlink:href="#pins" transform="translate(84 12) scale(-1 1)"/>
+      </g>
+      <path d="M-90 14 0 59 90 14V30L0 75-90 30Z" fill="#211e2c" stroke="currentColor" stroke-width="2"/>
+      <path d="M-90 14 0 59V75L-90 30Z" fill="currentColor" fill-opacity=".26"/>
+      <path d="M-90 14 0-31 90 14 0 59Z" stroke="currentColor" stroke-width="2"/>
+      <path d="M-77 14 0-24.5 77 14 0 52.5Z" fill="none" stroke="#39314d" stroke-opacity=".5" stroke-width="1.4"/>
+      <g stroke="currentColor" stroke-width="4" opacity=".8">
+        <use xlink:href="#pins" transform="translate(0 81)"/>
+        <use xlink:href="#pins" transform="translate(0 81) scale(-1 1)"/>
+      </g>
+      <circle cx="-62" cy="14" r="2.8" fill="#282137"/>
+    </g>
+    <g id="loaded">
+      <use xlink:href="#pod"/>
+      <ellipse cy="13" rx="143" ry="101" fill="url(#lilac-light)"/>
+      <use xlink:href="#chip" fill="url(#violet)" color="#eee5ff"/>
+      <text y="28" fill="#2b2140" font-size="43" font-weight="bold">v2</text>
+    </g>
+  </defs>
+
+  <rect width="900" height="560" fill="url(#ink)"/>
+  <rect x="42" y="91" width="816" height="370" fill="url(#grid)"/>
+  <path d="M42 78H858" stroke="#82768e"/>
+  <text x="42" y="57" fill="#fbf5ee" font-family="Arial, Helvetica, sans-serif" font-size="28">Keyframe</text>
+  <g font-family="'Courier New', monospace" text-anchor="middle" fill="#f3edff">
+    <g transform="translate(590 48)">
+      <path d="M0-7V7M17-4V4M34-4V4M51-4V4M85-4V4M102-4V4M119-4V4M136-7V7M153-4V4M170-4V4" stroke="#b1a3c4" stroke-width="2"/>
+      <path d="M68-11V11" stroke="#ffc792" stroke-width="4"/>
+      <text x="268" y="8" text-anchor="end" font-size="24">t = 4</text>
+    </g>
+    <g stroke="#b9a7dc" stroke-width="2" fill="none">
+      <path d="M172 439v41q0 12 12 12h201M728 439v41q0 12-12 12H515M450 439v24"/>
+      <circle cx="172" cy="452" r="4" fill="#d8c6fe"/>
+      <circle cx="450" cy="452" r="4" fill="#d8c6fe"/>
+      <circle cx="728" cy="452" r="4" fill="#d8c6fe"/>
+    </g>
+    <g transform="translate(450 492)">
+      <rect x="-65" y="-29" width="130" height="58" rx="29" fill="#343040" stroke="#c1addf" stroke-width="2"/>
+      <path d="M-40-14h14l8 8v20h-22ZM-26-14v8h8M-35 1h12M-35 7h9" fill="none" stroke="#e1d3fa" stroke-width="2" stroke-linejoin="round"/>
+      <text x="17" y="11" font-size="33">v2</text>
+    </g>
+    <g font-size="32">
+      <text x="172" y="129">A</text>
+      <text x="450" y="129">B</text>
+      <text x="728" y="129" fill="#ffcc99">C</text>
+    </g>
+    <use xlink:href="#loaded" x="172" y="206"/>
+    <use xlink:href="#loaded" x="450" y="206"/>
+    <g transform="translate(728 206)">
+      <use xlink:href="#pod"/>
+      <ellipse cy="13" rx="143" ry="101" fill="url(#amber-light)"/>
+      <use xlink:href="#chip" fill="url(#peach)" color="#ffe7c0"/>
+      <text y="28" fill="#3c201f" font-size="43" font-weight="bold">v1</text>
+    </g>
+  </g>
+</svg>

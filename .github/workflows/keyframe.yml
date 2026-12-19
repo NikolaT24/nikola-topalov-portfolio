@@ -1,0 +1,32 @@
+name: Keyframe cluster experiment
+on:
+  push:
+    paths: ['src/keyframe/**', '.github/workflows/keyframe.yml']
+  pull_request:
+    paths: ['src/keyframe/**', '.github/workflows/keyframe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rotation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: src/keyframe
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Check every modeled cut and exercise the probe process
+        run: node --test model.test.mjs cli.test.mjs lab/probe.test.mjs
+      - name: Prepare kind for a disposable cluster
+        run: |
+          go install sigs.k8s.io/kind@v0.30.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+          kubectl version --client
+      - name: Observe Secret projection, SIGHUP and replacement
+        run: bash lab/run.sh

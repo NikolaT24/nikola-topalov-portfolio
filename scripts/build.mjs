@@ -693,7 +693,9 @@ for (const dir of [
 // and the website. Store their bytes once in the Worker and reuse them when
 // serving the archive. Offsets and ETag refer to the conventional, complete ZIP.
 const storedMedia = sourceFiles.filter((file) =>
-  /^public\/media\/.*\.(jpg|webp|png)$/.test(file),
+  /^public\/(?:media\/.*\.(?:jpg|webp|png)|fonts\/.*\.woff2|downloads\/.*\.pdf)$/.test(
+    file,
+  ),
 );
 const portfolioZip = Buffer.from(
   await packed(sourceFiles, {}, new Set(storedMedia)),
