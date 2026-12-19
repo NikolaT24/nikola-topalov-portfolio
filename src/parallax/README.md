@@ -21,7 +21,7 @@ flowchart LR
   A -->|"real time"| B
 ```
 
-[Move B’s start to tick 2](https://nikolatopalov.com/work/parallax/?start=2&mode=local#experiment). A has finished, so the cycle remains. [Move it one tick earlier](https://nikolatopalov.com/work/parallax/?start=1&mode=local#experiment). Now the calls overlap and the order $B \to W \to A$ is possible. The values haven’t changed.
+[Move B’s start to tick 2](https://nikolatopalov.com/work/parallax/?start=2&mode=local#experiment). A has finished, so the cycle remains. [Move it one tick earlier](https://nikolatopalov.com/work/parallax/?start=1&mode=local#experiment). Now the calls overlap and the order **B → W → A** is possible. The values haven’t changed.
 
 ## Reproduce the incident
 
@@ -51,13 +51,26 @@ Run `npm run cluster` on a Linux development host with Docker, kind, kubectl, ta
 
 The [checker](src/checker.ts) accepts up to twelve completed operations on one read/write register. Each operation has an invocation and a response on one timeline. If one call ends when another begins, the first precedes the second. An overlapping pair may take effect in either order if the observed values allow it.
 
-For each remaining set $S$ and current register value $x$, the checker considers the writes and the reads that return $x$. Choosing operation $i$ next reverses exactly those of its real-time predecessors $P_i$ still in $S$. The future depends only on the remaining calls and the updated value. A bit mask and a memoization table keep equivalent prefixes from repeating the search.
+In the telescope example, **B → W → A** explains both values. It reverses just one pair, **A → B**, because A finished before B began. The cycle rules out a cost of zero, so the minimum is **1**.
 
-$$
-D(S,x)=\min_{i\,\mathrm{eligible}}\bigl(|S\cap P_i|+D(S\setminus\lbrace i\rbrace,v_i)\bigr).
-$$
+### How the checker finds the minimum
 
-The empty suffix costs zero. An unreachable suffix costs infinity. With $n$ calls, the worst-case bounds are $O(n^2 2^n)$ time and $O(n 2^n)$ space.
+Let **S** be the set of calls still to place and **x** the current register value. The checker can choose any remaining write or any remaining read that returned **x**.
+
+For each eligible call **i**, it adds two costs.
+
+- **Now.** Let **P(i)** contain the calls that finished at or before the start of **i**. Choosing **i** next reverses one pair for each of those calls still in **S**. Their count is **|S ∩ P(i)|**.
+- **Later.** Remove **i** from **S** and solve the smaller problem. The register value after the call, **v(i)**, is the new value for a write and **x** for a read.
+
+The checker takes the smallest sum over all eligible choices and calls it **D(S, x)**.
+
+> **D(S, x) = min [ |S ∩ P(i)| + D(S − {i}, v(i)) ]**
+
+An empty set costs zero. If no order can explain the remaining reads, the cost is infinite. The checker stores **S** as a bit mask and caches each result by **(S, x)**.
+
+For **n** calls, the worst-case bounds are **O(n² · 2ⁿ)** time and **O(n · 2ⁿ)** space.
+
+### How to read the result
 
 - **Zero** gives a witness that satisfies both time and values.
 - **Positive** gives the fewest observed precedence pairs a value-compatible order must reverse. This is diagnostic evidence. It does not identify a faulty service or tell you how to edit the timestamps.
