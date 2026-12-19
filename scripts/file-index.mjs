@@ -21,7 +21,7 @@ const groups = [
     "keyframe",
     "Keyframe",
     [["keyframe.zip", "Secret rotation model, CLI and Kubernetes lab"]],
-    ["nikola-topalov-portfolio/tree/main/src/keyframe", "Keyframe on GitHub"],
+    ["Keyframe", "Keyframe on GitHub"],
   ],
   [
     "procurement-workbench",
@@ -81,6 +81,7 @@ const groups = [
     "portfolio",
     "Portfolio",
     [["nikola-topalov-portfolio-source.zip", "Complete portfolio source"]],
+    ["nikola-topalov-portfolio", "Portfolio on GitHub"],
   ],
 ];
 

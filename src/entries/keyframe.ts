@@ -1,5 +1,5 @@
 import "../app.ts";
-import { get, all } from "../dom.ts";
+import { get, all, versionText } from "../dom.ts";
 import { experimentLink } from "../engineering/experiment-link.ts";
 import {
   initial,
@@ -37,7 +37,7 @@ function render(next: Scenario, sync = true) {
   stat.textContent = result.stat;
   limit.textContent = result.limit;
   runs.innerHTML = result.panels;
-  reason.textContent = result.reason;
+  versionText(reason, result.reason);
   bars.innerHTML = result.bars;
   const earliest = result.report.earliest;
   bound.textContent =

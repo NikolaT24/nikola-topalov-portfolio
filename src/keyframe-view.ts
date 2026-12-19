@@ -44,7 +44,7 @@ function lanes(trace: Trace, cut: number, de: boolean) {
         <i class="kf-mount" style="left:${percent(mount)}"></i>
         ${loaded !== null ? `<i class="kf-load" style="left:${percent(loaded)}"></i>` : ""}
       </span>
-      <span class="kf-version" data-old="${!current}">${current ? "v2" : "v1"}</span></li>`;
+      <span class="kf-version" data-old="${!current}"><var>v</var><sub>${current ? 2 : 1}</sub></span></li>`;
     })
     .join("");
 }

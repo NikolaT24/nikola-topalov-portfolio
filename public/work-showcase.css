@@ -397,3 +397,14 @@
     }
   }
 }
+
+#feature-caption var,
+#feature-caption sub {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+}
+#feature-caption sub {
+  font-size: 0.8em;
+  line-height: 0;
+  vertical-align: sub;
+}

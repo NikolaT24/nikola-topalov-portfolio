@@ -12,7 +12,7 @@ I built this portfolio around questions you can investigate yourself. Each exper
 
 | Question | Live experiment | Implementation |
 | --- | --- | --- |
-| Can three updated files still leave a pod using the old credential? | [Replay Keyframe](https://nikolatopalov.com/work/keyframe/) | [TypeScript checker](src/keyframe/model.ts) · [Docker and Kubernetes lab](src/keyframe/lab/) |
+| Can three updated files still leave a pod using the old credential? | [Replay Keyframe](https://nikolatopalov.com/work/keyframe/) | [TypeScript checker](https://github.com/NikolaT24/Keyframe/blob/main/model.ts) · [Docker and Kubernetes lab](https://github.com/NikolaT24/Keyframe/tree/main/lab) |
 | Can a German query find evidence in English records? | [Replay the same search in both languages](https://nikolatopalov.com/work/paper-trail/?compare=delivery-after#translation) | [Retrieval and citations](src/evidence/model.ts) |
 | What if the server saved an order but the reply never arrived? | [Retry the request](https://nikolatopalov.com/work/procurement-workbench/#lost-reply) | [SQLite transaction](scripts/lost-reply/sqlite.mjs) |
 | Can two people both reserve the last seat? | [Change the order of operations](https://nikolatopalov.com/engineering/concurrency/) | [Scheduler](src/engineering/concurrency.ts) · [C++ thread test](public/downloads/seat-race.cpp) |
@@ -21,7 +21,7 @@ I built this portfolio around questions you can investigate yourself. Each exper
 
 ## Three results you can reproduce
 
-**Keyframe.** At tick 4 in the [rotation model](src/keyframe/), 3,096 of 4,096 polling schedules still have a stale reader. Compare two runs with identical file delivery, then change how pods read the Secret. The [kind experiment](src/keyframe/lab/observed.json) records what one running container actually observed. Its elapsed seconds are independent of the model's ticks.
+**Keyframe.** At tick 4 in the [rotation model](https://github.com/NikolaT24/Keyframe), 3,096 of 4,096 polling schedules still have a stale reader. Compare two runs with identical file delivery, then change how pods read the Secret. The [kind experiment](https://github.com/NikolaT24/Keyframe/blob/main/lab/observed.json) records what one running container actually observed. Its elapsed seconds are independent of the model's ticks.
 
 **Search ranking.** On 7,665 held-out UK tender titles, BM25 ranked the correct record first 4,679 times. Reranking the top 20 candidates with gradient boosting raised that to 4,786. It recovered 126 matches and lost 19, a net gain of 107. The [evaluation](scripts/paper-trail/standalone/benchmark/README.md) and [raw results](scripts/paper-trail/standalone/benchmark/results.json) cover public procurement data. The invoice above is a separate fictional example.
 

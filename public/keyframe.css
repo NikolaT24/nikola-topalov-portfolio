@@ -265,7 +265,7 @@
   color: #d3cede;
   font-size: 0.91rem;
 }
-.kf-legend span {
+.kf-legend > span {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -621,4 +621,18 @@
     font-size: 0.8rem;
     padding-inline: 0.1rem;
   }
+}
+
+main var,
+main var + sub {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+}
+main var {
+  font-size: 1.12em;
+}
+main var + sub {
+  font-size: 0.8em;
+  line-height: 0;
+  vertical-align: sub;
 }

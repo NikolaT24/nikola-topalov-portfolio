@@ -98,6 +98,7 @@ for (const route of pages) {
 }
 // Keep the directory, featured projects, and reproducible downloads in sync.
 const repositories = [
+  "Keyframe",
   "nikola-topalov-portfolio",
   "Attendance-List",
   "Computer-Networks",

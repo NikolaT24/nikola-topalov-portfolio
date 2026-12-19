@@ -20,6 +20,12 @@ test("the project and its claims survive static generation in both languages", (
         .includes(format(4096)),
     );
     assert.ok(body.includes(format(3096)));
+    const repository = "https://github.com/NikolaT24/Keyframe";
+    assert.ok(body.includes('href="' + repository + '"'));
+    assert.ok(body.includes('href="' + repository + '/tree/main/lab"'));
+    assert.ok(body.includes("<var>v</var><sub>1</sub>"));
+    assert.ok(body.includes("<var>v</var><sub>2</sub>"));
+    assert.ok(!body.includes("tree/main/src/keyframe"));
     assert.ok(
       body.includes("/actions/runs/" + record.run + "/job/" + record.job),
     );

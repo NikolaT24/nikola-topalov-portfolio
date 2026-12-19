@@ -1,6 +1,6 @@
 import { printCaptions } from "./print-captions.ts";
 import { translateText } from "./localize.ts";
-import { all, get } from "./dom.ts";
+import { all, get, versionText } from "./dom.ts";
 
 /** Each row remains a normal case-study link. Its focus or pointer selects the illustrated preview. */
 export function mountProjectIndex() {
@@ -35,7 +35,7 @@ export function mountProjectIndex() {
       if (selected) {
         const [title, description] = printCaptions[id];
         featureTitle.textContent = translateText(title);
-        caption.textContent = translateText(description);
+        versionText(caption, translateText(description));
       }
     }
     const link = get<HTMLAnchorElement>("h3 a", row);

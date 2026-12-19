@@ -4,7 +4,7 @@ import { projectNavigation } from "./project-navigation.mjs";
 import { initial, modes, present } from "../src/keyframe-view.ts";
 import { github } from "../src/catalog.ts";
 const project = github + "/nikola-topalov-portfolio";
-const code = project + "/tree/main/src/keyframe";
+const code = github + "/Keyframe";
 const run = project + "/actions/runs/" + record.run + "/job/" + record.job;
 const stages = {
   startup: ["Startup", "Start"],
@@ -28,6 +28,9 @@ export function keyframePage(language = "en") {
   const de = language === "de";
   const t = (en, german) => (de ? german : en);
   const result = present(initial, de);
+  const versions = (text) =>
+    text.replace(/\bv([12])\b/g, "<var>v</var><sub>$1</sub>");
+  const prose = (en, german) => versions(t(en, german));
   const options = [
     t("Poll every 4 ticks", "Alle 4 Takte lesen"),
     t("Read per request", "Bei jeder Anfrage lesen"),
@@ -62,7 +65,7 @@ export function keyframePage(language = "en") {
         <div class="kf-layout">
           <div class="kf-controls" id="kf-controls" hidden>
             <div class="kf-slider">
-              <label for="kf-cut">${t("Retire v1 at tick", "v1 sperren bei Takt")} <span id="kf-tick">4</span></label>
+              <label for="kf-cut"><span>${prose("Retire v1 at tick", "v1 sperren bei Takt")}</span> <span id="kf-tick">4</span></label>
               <div id="kf-bars" aria-hidden="true">${result.bars}</div>
               <input type="range" id="kf-cut" min="0" max="10" step="1" value="4" aria-describedby="kf-bars-info">
               <div class="kf-bar-label"><span>0</span><span id="kf-bars-info">${t("Bar height = failures", "Balkenhöhe = Fehlerzahl")}</span><span>10</span></div>
@@ -78,31 +81,31 @@ export function keyframePage(language = "en") {
             <div class="kf-summary" role="status" aria-atomic="true">
               <p id="kf-stat">${result.stat}</p><p id="kf-limit">${result.limit}</p>
             </div>
-            <div class="kf-legend"><span><i class="kf-mount"></i>${t("File gets v2", "Datei erhält v2")}</span><span><i class="kf-load"></i>${t("App uses v2", "App nutzt v2")}</span><span><i class="kf-cut"></i>${t("v1 retired", "v1 gesperrt")}</span></div>
+            <div class="kf-legend"><span><i class="kf-mount"></i><span>${prose("File gets v2", "Datei erhält v2")}</span></span><span><i class="kf-load"></i><span>${prose("App uses v2", "App nutzt v2")}</span></span><span><i class="kf-cut"></i><span>${prose("v1 retired", "v1 gesperrt")}</span></span></div>
             <div id="kf-runs">${result.panels}</div>
-            <p id="kf-reason">${result.reason}</p>
+            <p id="kf-reason">${versions(result.reason)}</p>
             <button type="button" id="kf-bound" class="js-only">${t("Find the first safe tick", "Ersten sicheren Takt finden")}</button>
             <noscript><p>${t("This is the default example. Enable JavaScript to change the timing or use the downloadable CLI.", "Dies ist das Ausgangsbeispiel. Aktivieren Sie JavaScript oder nutzen Sie das herunterladbare CLI, um die Zeiten zu ändern.")}</p></noscript>
           </div>
         </div>
       </section>
       <div class="kf-under">
-        <p>${t("A run fails if any pod uses v1 for a fresh login after retirement. Ticks are model steps, not seconds.", "Ein Ablauf scheitert, wenn ein Pod nach der Sperrung eine neue Anmeldung mit v1 versucht. Takte sind Modellschritte und keine Sekunden.")}</p>
+        <p>${prose("A run fails if any pod uses v1 for a fresh login after retirement. Ticks are model steps, not seconds.", "Ein Ablauf scheitert, wenn ein Pod nach der Sperrung eine neue Anmeldung mit v1 versucht. Takte sind Modellschritte und keine Sekunden.")}</p>
         <details><summary>${t("How I counted the schedules", "Wie ich die Abläufe gezählt habe")}</summary>
-          <p>${t("I publish v2 at tick 0. Each pod has four possible delivery ticks (1–4) and four polling offsets (0–3). That gives 16³ = 4,096 combinations. I keep unused offsets in the count so every policy faces the same inputs. These counts do not estimate real-world failure rates.", "Bei Takt 0 veröffentliche ich v2. Pro Pod gibt es vier mögliche Zustellzeiten (1–4) und vier Lesephasen (0–3). Das ergibt 16³ = 4.096 Kombinationen. Auch ungenutzte Phasen zählen, damit jede Strategie dieselben Eingaben erhält. Daraus lässt sich keine reale Fehlerquote ableiten.")}</p>
-          <p>${t("Each tick delivers files, processes reads, replaces any scheduled pod, retires v1 if due and tests a new login. A poll at the exact moment of delivery sees v2. With polling, 10 of 16 choices per pod succeed by tick 4. That leaves 4,096 − 10³ = 3,096 failing schedules.", "Jeder Takt beginnt mit der Zustellung. Danach folgen Lesen, geplanter Pod-Ersatz, gegebenenfalls die Sperre von v1 und eine neue Anmeldung. Wer bei Zustellung liest, erhält v2. Bei periodischem Lesen funktionieren bis Takt 4 je Pod 10 von 16 Varianten. Damit scheitern 4.096 − 10³ = 3.096 Abläufe.")}</p>
-          <p>${t("In the last two modes, A and B keep polling. C has a separate full volume for observation but reads its credential from the environment or a subPath mount. Replacement starts A, B and C with v2 at ticks 5, 6 and 7. I assume instant replacement and exclude existing sessions, delayed shutdown and failed rollouts.", "In den letzten beiden Modi lesen A und B weiterhin alle vier Takte. C hat ein separates Volume zur Beobachtung, nutzt aber die Umgebungsvariable oder einen subPath-Mount. Die Ersatz-Pods A, B und C starten bei 5, 6 und 7 mit v2. Ich nehme einen sofortigen Wechsel an. Bestehende Sitzungen, verzögertes Herunterfahren und fehlgeschlagene Rollouts bleiben außen vor.")}</p>
+          <p>${prose("I publish v2 at tick 0. Each pod has four possible delivery ticks (1–4) and four polling offsets (0–3). That gives 16³ = 4,096 combinations. I keep unused offsets in the count so every policy faces the same inputs. These counts do not estimate real-world failure rates.", "Bei Takt 0 veröffentliche ich v2. Pro Pod gibt es vier mögliche Zustellzeiten (1–4) und vier Lesephasen (0–3). Das ergibt 16³ = 4.096 Kombinationen. Auch ungenutzte Phasen zählen, damit jede Strategie dieselben Eingaben erhält. Daraus lässt sich keine reale Fehlerquote ableiten.")}</p>
+          <p>${prose("Each tick delivers files, processes reads, replaces any scheduled pod, retires v1 if due and tests a new login. A poll at the exact moment of delivery sees v2. With polling, 10 of 16 choices per pod succeed by tick 4. That leaves 4,096 − 10³ = 3,096 failing schedules.", "Jeder Takt beginnt mit der Zustellung. Danach folgen Lesen, geplanter Pod-Ersatz, gegebenenfalls die Sperre von v1 und eine neue Anmeldung. Wer bei Zustellung liest, erhält v2. Bei periodischem Lesen funktionieren bis Takt 4 je Pod 10 von 16 Varianten. Damit scheitern 4.096 − 10³ = 3.096 Abläufe.")}</p>
+          <p>${prose("In the last two modes, A and B keep polling. C has a separate full volume for observation but reads its credential from the environment or a subPath mount. Replacement starts A, B and C with v2 at ticks 5, 6 and 7. I assume instant replacement and exclude existing sessions, delayed shutdown and failed rollouts.", "In den letzten beiden Modi lesen A und B weiterhin alle vier Takte. C hat ein separates Volume zur Beobachtung, nutzt aber die Umgebungsvariable oder einen subPath-Mount. Die Ersatz-Pods A, B und C starten bei 5, 6 und 7 mit v2. Ich nehme einen sofortigen Wechsel an. Bestehende Sitzungen, verzögertes Herunterfahren und fehlgeschlagene Rollouts bleiben außen vor.")}</p>
           <p>${t("Replay these settings in the extracted ZIP with Node.js 24.3 or later.", "Mit Node.js ab 24.3 lässt sich der Lauf im entpackten ZIP wiederholen.")}</p><code id="kf-cli">node cli.mjs poll 4</code>
         </details>
       </div>
       <section class="kf-cluster" id="cluster" aria-labelledby="kf-cluster-title">
         <div><p class="kf-topic">${t("Docker · kind · Kubernetes", "Docker · kind · Kubernetes")}</p>
         <h2 id="kf-cluster-title">${t("One Secret, <em>four readers</em>", "Ein Secret, <em>vier Leser</em>")}</h2>
-        <p>${t("I rotated a synthetic marker in a disposable cluster. After 65 seconds the file showed v2. My process still held v1 until it handled SIGHUP. Only the replacement pod saw v2 through all four readers.", "Ich habe in einem temporären Cluster einen Testwert gewechselt. Nach 65 Sekunden zeigte die Datei v2. Mein Prozess behielt v1, bis er SIGHUP verarbeitete. Erst im Ersatz-Pod lieferten alle vier Zugriffe v2.")}</p>
-        <div class="kf-links"><a ${externalHref(run)}>${t("Run log", "Laufprotokoll")}</a><a ${externalHref(code + "/lab")}>${t("Run the lab", "Labor ausführen")}</a></div></div>
+        <p>${prose("I rotated a synthetic marker in a disposable cluster. After 65 seconds the file showed v2. My process still held v1 until it handled SIGHUP. Only the replacement pod saw v2 through all four readers.", "Ich habe in einem temporären Cluster einen Testwert gewechselt. Nach 65 Sekunden zeigte die Datei v2. Mein Prozess behielt v1, bis er SIGHUP verarbeitete. Erst im Ersatz-Pod lieferten alle vier Zugriffe v2.")}</p>
+        <div class="kf-links"><a ${externalHref(run)}>${t("Run log", "Laufprotokoll")}</a><a ${externalHref(code + "/tree/main/lab")}>${t("Run the lab", "Labor ausführen")}</a></div></div>
         <div class="kf-observations">
         <table><caption class="sr">${t("Observed credential generations by reader", "Beobachtete Versionen nach Zugriff")}</caption><thead><tr><th scope="col">${t("Observation", "Beobachtung")}</th>${[t("File", "Datei"), "Cache", "Env", "subPath"].map((item) => `<th scope="col">${item}</th>`).join("")}</tr></thead>
-        <tbody>${observations.map(([time, en, ger, ...values]) => `<tr><th scope="row"><span>+${time} s</span>${t(en, ger)}</th>${values.map((v) => `<td><span data-v="${v}">v${v}</span></td>`).join("")}</tr>`).join("")}</tbody></table>
+        <tbody>${observations.map(([time, en, ger, ...values]) => `<tr><th scope="row"><span>+${time} s</span>${t(en, ger)}</th>${values.map((v) => `<td><span data-v="${v}"><var>v</var><sub>${v}</sub></span></td>`).join("")}</tr>`).join("")}</tbody></table>
         <p>${t("Times show when this run observed each state. Kubernetes does not promise a fixed delivery time. The lab records versions only and never authenticates against a live service.", "Die Zeiten stammen aus diesem einen Versuch. Kubernetes garantiert keine feste Zustelldauer. Das Labor erfasst nur Versionen und meldet sich bei keinem externen Dienst an.")}</p></div>
       </section>
       ${projectNavigation("keyframe")}

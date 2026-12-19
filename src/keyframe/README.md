@@ -2,7 +2,7 @@
 
 **When can the old credential stop working?** Three pods have the same new file. One process still holds the old version. Keyframe finds two executions where changing a single process's polling phase flips the outcome of a fresh login.
 
-[Interactive experiment](https://nikolatopalov.com/work/keyframe/) · [Deutsch](https://nikolatopalov.com/de/work/keyframe/) · [Docker and Kubernetes experiment](lab/README.md) · [Model](model.ts) · [Independent replay](model.test.mjs)
+[Standalone repository and bilingual demo](https://github.com/NikolaT24/Keyframe) · [Interactive experiment](https://nikolatopalov.com/work/keyframe/) · [Deutsch](https://nikolatopalov.com/de/work/keyframe/) · [Docker and Kubernetes experiment](lab/README.md) · [Model](model.ts) · [Independent replay](model.test.mjs)
 
 ![All three volumes have v2 at tick four. Process C still holds v1.](keyframe.svg)
 
@@ -44,4 +44,4 @@ The ticks are illustrative. Kubernetes places no four-tick bound on Secret deliv
 
 The [separate cluster lab](lab/) uses Docker and kind to observe one Secret through four readers before and after a reload and a rolling replacement. It uses public fixture markers and never connects to a real credential store. See the upstream guidance on [Secret volumes and subPath](https://kubernetes.io/docs/concepts/configuration/secret/#using-secrets-as-files-from-a-pod) and [environment variables](https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/#define-container-environment-variables-using-secret-data).
 
-© 2026 Nikola Topalov. [Personal Portfolio Review License](https://github.com/NikolaT24/nikola-topalov-portfolio/blob/main/LICENSE).
+© 2026 Nikola Topalov. [Personal Portfolio Review License](https://github.com/NikolaT24/Keyframe/blob/main/LICENSE).
