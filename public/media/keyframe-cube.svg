@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img">
+  <title>Container</title>
+  <g stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 1.5 21.5 7v10L12 22.5 2.5 17V7Z"/>
+    <path d="M2.5 7 12 12.5 21.5 7M12 12.5v10M7.25 4.25l9.5 5.5V13"/>
+  </g>
+</svg>

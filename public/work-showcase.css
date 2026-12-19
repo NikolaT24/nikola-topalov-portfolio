@@ -90,6 +90,9 @@
   #work [data-work-row="paper-trail"] {
     --stack-icon: url("/media/icons/sqlite.svg");
   }
+  #work [data-work-row="keyframe"] {
+    --stack-icon: url("/media/keyframe-cube.svg");
+  }
   #work [data-work-row="procurement-workbench"] {
     --stack-icon: url("/media/icons/typescript.svg");
   }

@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { printCaptions } from "../src/print-captions.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { projects } from "../src/catalog.ts";
@@ -102,5 +104,28 @@ test("both project summaries agree with the published experiments in each langua
     ]) {
       assert.ok(cards.includes(`href="${url}${link}"`));
     }
+  }
+});
+
+test("every selected project has an icon mask and a matching caption", async () => {
+  const css = await readFile(
+    new URL("../public/work-showcase.css", import.meta.url),
+    "utf8",
+  );
+  for (const id of Object.keys(coverDescriptions)) {
+    const mask = css
+      .split('[data-work-row="' + id + '"] {')[1]
+      ?.split("}")[0]
+      .match(/--stack-icon:\s*url\("(\/media\/(?:icons\/)?[a-z-]+\.svg)"\)/);
+    assert.ok(mask, id + " needs an icon");
+    const svg = await readFile(
+      new URL("../public" + mask[1], import.meta.url),
+      "utf8",
+    );
+    assert.match(svg, /<svg\b/);
+    assert.ok(
+      printCaptions[id]?.every((text) => text.trim().length > 0),
+      id,
+    );
   }
 });
