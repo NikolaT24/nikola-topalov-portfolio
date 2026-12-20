@@ -52,7 +52,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: NikolaT24/Parallax
-          ref: 37922726ce3aac2d8b4cffbc36566de8ffa53860
+          ref: f804d0b7629c71dcbaeffbcdbd547437197015a7
           path: upstream/parallax
       - name: Compare the downloadable Parallax project with its tested revision
         run: diff -ru --exclude=.git upstream/parallax src/parallax

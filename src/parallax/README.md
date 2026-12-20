@@ -14,12 +14,7 @@ The trap is that the write **hasn’t finished**. Each read, examined alone, is 
 
 The image starts at 0. The only write W publishes 1. A reads 1, so W must take effect before A. B reads 0, so B must take effect before W. But A finishes before B starts. Draw those three constraints and you get a cycle.
 
-```mermaid
-flowchart LR
-  B["B reads 0"] -->|"old value"| W["W publishes 1"]
-  W -->|"new value"| A["A reads 1"]
-  A -->|"real time"| B
-```
+![B must read the old value before W writes. W must write before A reads the new value. A finishes before B starts, closing the cycle.](docs/read-cycle.png)
 
 [Move B’s start to tick 2](https://nikolatopalov.com/work/parallax/?start=2&mode=local#experiment). A has finished, so the cycle remains. [Move it one tick earlier](https://nikolatopalov.com/work/parallax/?start=1&mode=local#experiment). Now the calls overlap and the order **B → W → A** is possible. The values haven’t changed.
 

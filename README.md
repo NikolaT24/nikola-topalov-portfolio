@@ -37,19 +37,7 @@ node scripts/run-labs.mjs verify 42
 
 The two floating-point products round to the same value. Their exact difference is **+1**, so the three points make a left turn. In the seeded check, ordinary arithmetic missed 1,318 of 23,817 cases. The filtered calculation agreed with an independent integer check on all 23,817.
 
-```mermaid
-flowchart TD
-    A["Three bounded integer points"] --> B["Compute the determinant and error bound"]
-    B --> C{"Is the sign certain?"}
-    C -->|Yes| D["Use the floating-point sign"]
-    C -->|No| E["Recompute with BigInt"]
-    D --> F["Return left, right or collinear"]
-    E --> F
-    F --> G{"Matches the shoelace check?"}
-    H["Independent exact calculation"] --> G
-    G -->|Yes| I["Count a match"]
-    G -->|No| J["Record a disagreement"]
-```
+![Use the sign of the determinant if its magnitude exceeds the error bound. Otherwise recompute with BigInt. Compare the result with an independent shoelace calculation and count matches or record mismatches.](public/media/orientation-check.png)
 
 ## Run locally
 
@@ -67,19 +55,7 @@ Open [localhost:4173](http://localhost:4173). Set `PORT` to change the port or `
 
 The build produces English and German HTML, compiles the browser modules and packages the assets with a Fetch API handler. The Node adapter runs the same handler locally.
 
-```mermaid
-flowchart TD
-    A["Browser request"] --> B{"Request path"}
-    B -->|Evidence API| C["Retrieve and cite records"]
-    B -->|Order API| D["Validate and reconcile an invoice"]
-    B -->|Page or asset| E{"Saved comparison or decision?"}
-    E -->|Yes| F["Reconstruct the selected evidence"]
-    E -->|No| G["Look up the requested file"]
-    F --> H["Serve the localized page or asset"]
-    G --> H
-    C --> I["JSON response"]
-    D --> I
-```
+![The evidence and order APIs return JSON. For pages and assets, rebuild the evidence for a saved comparison or decision, or look up the file, then serve the localized result.](public/media/request-routes.png)
 
 ## Verification
 
