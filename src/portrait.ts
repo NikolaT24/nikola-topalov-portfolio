@@ -93,31 +93,3 @@ export function mountCamera() {
     paint();
   }
 }
-
-export function mountPortrait() {
-  const original = get<HTMLAnchorElement>("#full-photograph");
-  const dialog = get<HTMLDialogElement>("#photograph-dialog");
-  if (typeof dialog.showModal !== "function") return;
-  const close = get<HTMLButtonElement>("[data-close-photo]", dialog);
-  original.setAttribute("aria-haspopup", "dialog");
-  original.addEventListener("click", (event) => {
-    if (
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.metaKey ||
-      event.altKey ||
-      event.button !== 0
-    )
-      return;
-    event.preventDefault();
-    dialog.showModal();
-    close.focus({ preventScroll: true });
-  });
-  close.addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
-  });
-  dialog.addEventListener("close", () =>
-    original.focus({ preventScroll: true }),
-  );
-}

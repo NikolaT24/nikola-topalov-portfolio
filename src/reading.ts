@@ -27,31 +27,40 @@ export function mountReading(
   let coverHeight = 1;
   let headHeight = 0;
   let dateOffset = 0;
+  let pageHeight = 0;
+  let contactHeight = 0;
+  let width = innerWidth;
+  let viewport = innerHeight;
   let pageEnd = 0;
   let closing = 1;
   let frame = 0;
   let dirty = true;
   let lastScroll = NaN;
-  let firstEffect = 0;
+  let timelineStart = 0;
+  let timelineVisible = false;
 
+  function viewportChanged() {
+    viewport = innerHeight;
+    pageEnd = pageHeight - viewport;
+    closing = Math.max(1, Math.min(viewport, contactHeight));
+    timelineStart = Math.min(
+      (milestones[0]?.top ?? Infinity) - viewport,
+      pageEnd - closing,
+    );
+  }
   function measure() {
+    width = innerWidth;
     coverHeight = Math.max(1, cover.offsetHeight);
     headHeight = mast.offsetHeight;
     dateOffset =
       parseFloat(getComputedStyle(get(".timeline-date"), "::before").top) || 0;
-    pageEnd = document.documentElement.scrollHeight - innerHeight;
-    closing = Math.max(1, Math.min(innerHeight, contact.offsetHeight));
+    pageHeight = document.documentElement.scrollHeight;
+    contactHeight = contact.offsetHeight;
     projects = spread.matches
       ? rows.filter((row) => !row.hidden).map(bounds)
       : [];
     milestones = stops.map(bounds);
-    // Stacked cards need no scroll frames until the timeline or footer approaches.
-    firstEffect = spread.matches
-      ? 0
-      : Math.min(
-          (milestones[0]?.top ?? Infinity) - innerHeight,
-          pageEnd - closing,
-        );
+    viewportChanged();
     dirty = false;
   }
 
@@ -64,18 +73,28 @@ export function mountReading(
   function render() {
     frame = 0;
     if (!motion.matches) return;
-    if (dirty) measure();
+    const reflow = dirty;
+    if (reflow) measure();
     const y = scrollY;
-    if (spread.matches) progress(plate, "--unwind", y / coverHeight);
-    progress(contact, "--return", 1 - (pageEnd - y) / closing);
+    if (
+      spread.matches &&
+      (reflow || y < coverHeight || lastScroll < coverHeight)
+    )
+      progress(plate, "--unwind", y / coverHeight);
+    // Avoid work on the timeline and footer during desktop project browsing.
+    const visible = y >= timelineStart;
+    if (reflow || visible || timelineVisible) {
+      timelineVisible = visible;
+      progress(contact, "--return", 1 - (pageEnd - y) / closing);
 
-    // Advance the rule from one date to the next before it reaches eye level.
-    const pen = y + innerHeight * 0.62;
-    for (const { element, top, height } of milestones) {
-      const travel = pen - top - dateOffset;
-      progress(element, "--trace", travel / Math.max(1, height));
-      const ink = travel >= 0 ? "true" : "false";
-      if (element.dataset.inked !== ink) element.dataset.inked = ink;
+      // Advance the rule from one date to the next before it reaches eye level.
+      const pen = y + viewport * 0.62;
+      for (const { element, top, height } of milestones) {
+        const travel = pen - top - dateOffset;
+        progress(element, "--trace", travel / Math.max(1, height));
+        const ink = travel >= 0 ? "true" : "false";
+        if (element.dataset.inked !== ink) element.dataset.inked = ink;
+      }
     }
 
     // Pointer movement and Tab select directly. A resize or caption reflow
@@ -92,24 +111,37 @@ export function mountReading(
       if (
         current &&
         current.top + current.height > y + headHeight &&
-        current.top < y + innerHeight
+        current.top < y + viewport
       ) {
         select(current.element);
         return;
       }
     }
-    const line = y + Math.min(innerHeight * 0.4, 390);
+    const line = y + Math.min(viewport * 0.4, 390);
     const first = projects[0],
       last = projects[projects.length - 1];
-    if (y + innerHeight < first.top || y > last.top + last.height) return;
+    if (y + viewport < first.top || y > last.top + last.height) return;
     const active = projects.find(({ top, height }) => top + height > line);
     select((active ?? last).element);
   }
   function queue() {
     if (frame || !motion.matches) return;
     // Render once when scrolling back above the timeline to reset the ink.
-    if (!dirty && lastScroll < firstEffect && scrollY < firstEffect) return;
+    if (
+      !spread.matches &&
+      !dirty &&
+      !timelineVisible &&
+      scrollY < timelineStart
+    )
+      return;
     frame = requestAnimationFrame(render);
+  }
+  const observed = typeof ResizeObserver === "function";
+  function resizeViewport() {
+    if (!observed || innerWidth !== width) return resize();
+    viewportChanged();
+    // A mobile toolbar can change height several times during a single swipe.
+    queue();
   }
   function resize() {
     dirty = true;
@@ -131,10 +163,10 @@ export function mountReading(
   }
 
   window.addEventListener("scroll", queue, { passive: true });
-  window.addEventListener("resize", resize, { passive: true });
+  window.addEventListener("resize", resizeViewport, { passive: true });
   window.addEventListener("pageshow", reset);
   get(".filters").addEventListener("click", resize);
-  if (typeof ResizeObserver === "function") {
+  if (observed) {
     const observer = new ResizeObserver(resize);
     for (const item of [document.body, cover, list, ...rows, ...stops, contact])
       observer.observe(item);

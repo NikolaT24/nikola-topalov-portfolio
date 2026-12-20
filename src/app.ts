@@ -1,4 +1,5 @@
 import { mountLanguageMenu } from "./language-menu.ts";
+import { prepareToolText } from "./localize.ts";
 import { get, all } from "./dom.ts";
 import { mountEntrances } from "./editorial.ts";
 import { mountWayfinding } from "./wayfinding.ts";
@@ -12,7 +13,10 @@ function openDialog(kind: string, opener: HTMLElement | null) {
   const menu = opener?.closest("details.mobile-nav");
   const returnTo = menu?.querySelector("summary") ?? opener;
   dialogModule ??= import("./dialogs.ts");
-  void dialogModule.then((m) => m.openTool(kind, returnTo));
+  void Promise.all([
+    dialogModule,
+    prepareToolText()?.catch(() => undefined),
+  ]).then(([m]) => m.openTool(kind, returnTo));
 }
 all<HTMLButtonElement>("[data-open]").forEach((button) =>
   button.addEventListener("click", () =>

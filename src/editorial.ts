@@ -129,6 +129,7 @@ export function mountEntrances(): void {
   for (const node of all(
     "[data-reveal], .index-link, .profile-section .bio, .profile-academic > li, .profile-evidence, #notebook-title, .notebook-row, .bench-intro h2, .lab-section .section-title, .map-section h2, .lab-chapter h2, .case-section h2, .contact-grid h2",
   )) {
+    if (!spread.matches && node.matches(".index-link")) continue;
     // Nodes in a closed notebook have no box until the reader opens it.
     if (
       !node.getClientRects().length ||

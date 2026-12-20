@@ -378,3 +378,11 @@
   line-height: 0;
   vertical-align: sub;
 }
+
+/* Reserve the exact filter height while the homepage module starts. */
+@media screen and (scripting: enabled) {
+  #work .filters[hidden] {
+    visibility: hidden;
+    display: flex !important;
+  }
+}

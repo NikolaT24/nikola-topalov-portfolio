@@ -1,40 +1,72 @@
 import "./app.ts";
-import { mountAtlas } from "./atlas-client.ts";
+import { prepareToolText } from "./localize.ts";
 import { mountReading } from "./reading.ts";
 import { mountProjectIndex } from "./editorial.ts";
-import { mountAboutReveal } from "./about-reveal.ts";
-import { mountCamera, mountPortrait } from "./portrait.ts";
-import { mountPrint } from "./turn-print.ts";
-import { mountHomeBench } from "./engineering/home-client.ts";
-import { mountLab } from "./lab.ts";
+import { mountAboutReveal, mountPortrait } from "./about-reveal.ts";
 
 const gallery = mountProjectIndex();
 mountPortrait();
 mountAboutReveal();
 mountReading(gallery.rows, gallery.select);
 
-const mounts: Record<string, () => void> = {
-  bench: mountHomeBench,
-  map: mountAtlas,
-  lab: () => {
-    mountCamera();
-    mountLab();
-    mountPrint();
+// The server renders every study. Only fetch the interactive controls for
+// the chapter the reader is about to open, including direct links.
+const chapters: Record<string, () => Promise<() => void>> = {
+  bench: async () =>
+    (await import("./engineering/home-client.ts")).mountHomeBench,
+  map: async () => (await import("./atlas-client.ts")).mountAtlas,
+  lab: async () => {
+    const [camera, lab, print] = await Promise.all([
+      import("./portrait.ts"),
+      import("./lab.ts"),
+      import("./turn-print.ts"),
+    ]);
+    return () => {
+      camera.mountCamera();
+      lab.mountLab();
+      print.mountPrint();
+    };
   },
 };
 
-// Native disclosures also expose the printed studies when scripts are disabled.
 for (const chapter of document.querySelectorAll<HTMLDetailsElement>(
   "[data-notebook]",
 )) {
-  let initialized = false;
-  function enhance() {
-    if (!chapter.open || initialized) return;
-    mounts[chapter.dataset.notebook!]();
-    initialized = true;
+  const load = chapters[chapter.dataset.notebook!];
+  const summary = chapter.querySelector("summary")!;
+  // A fast tap on a deep link must not reach an unbound control. The static
+  // study links remain available if a module cannot load.
+  const controls = chapter.querySelectorAll<HTMLElement>(
+    ".lab-tabs, .lab-controls, [data-home-study], [data-home-option], [data-strip-step]",
+  );
+  for (const control of controls) control.inert = true;
+  let pending: Promise<(() => void) | null> | undefined;
+  function prepare() {
+    return (pending ??= Promise.all([load(), prepareToolText()])
+      .then(([mount]) => mount)
+      .catch(() => {
+        pending = undefined;
+        return null;
+      }));
   }
+  async function enhance() {
+    if (!chapter.open || chapter.hasAttribute("aria-busy")) return;
+    chapter.setAttribute("aria-busy", "true");
+    const mount = await prepare();
+    chapter.removeAttribute("aria-busy");
+    if (!chapter.open) return;
+    for (const control of controls) {
+      control.inert = false;
+      if (!control.matches("a")) control.hidden = !mount;
+    }
+    if (!mount) return;
+    chapter.removeEventListener("toggle", enhance);
+    mount();
+  }
+  summary.addEventListener("pointerdown", prepare, { once: true });
+  summary.addEventListener("focus", prepare, { once: true });
   chapter.addEventListener("toggle", enhance);
-  enhance();
+  void enhance();
 }
 
 // Some embedded browsers don't expand a closed ancestor on fragment navigation.

@@ -54,7 +54,28 @@ function localizeNode(node: Node) {
   }
 }
 
-export function installLocale(language: Locale, phrases: Phrase[]) {
+// Static copy is already localized in the HTML. Load the larger vocabulary
+// for interactive studies and commands alongside their first use.
+let toolText: (() => Promise<Phrase[]>) | undefined;
+let loading: Promise<void> | undefined;
+export function prepareToolText() {
+  if (!toolText) return;
+  return (loading ??= toolText()
+    .then((entries) => {
+      translate = makeTranslator(entries, locale);
+      toolText = undefined;
+    })
+    .finally(() => {
+      loading = undefined;
+    }));
+}
+
+export function installLocale(
+  language: Locale,
+  phrases: Phrase[],
+  tools?: () => Promise<Phrase[]>,
+) {
+  toolText = tools;
   locale = language;
   translate = makeTranslator(phrases, language);
   const observer = new MutationObserver((changes) => {

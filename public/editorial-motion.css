@@ -22,7 +22,7 @@
     ) {
     --entrance-travel: 10px;
     --entrance-opacity: 0.75;
-    animation: editorial-arrive 650ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation: editorial-arrive 490ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
     animation-delay: var(--entrance-delay, 0ms);
   }
   .recruiter-intro > h1 {
@@ -44,7 +44,7 @@
   }
 
   .editorial-enter {
-    animation: editorial-arrive 580ms cubic-bezier(0.16, 1, 0.3, 1);
+    animation: editorial-arrive 430ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   .editorial-enter:focus-within,
   .recruiter-intro > .recruiter-actions:focus-within {
@@ -52,10 +52,10 @@
   }
 
   #work #feature-link .index-art {
-    transform: translateX(0.6%) scale(1.025);
+    transform: scale(1.012);
     transition:
-      opacity 290ms ease-in-out,
-      transform 530ms cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 190ms ease-out,
+      transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   #work #feature-link .index-art[data-current] {
     transform: none;
@@ -94,9 +94,9 @@
     }
   }
   .folio-home .editorial-enter {
-    --entrance-travel: clamp(1rem, 2.8vh, 1.65rem);
-    --entrance-opacity: 0.64;
-    animation-duration: 680ms;
+    --entrance-travel: clamp(0.6rem, 1.6vh, 1rem);
+    --entrance-opacity: 0.8;
+    animation-duration: 480ms;
   }
   .folio-home .index-link.editorial-enter {
     --entrance-travel: 0px;
@@ -106,6 +106,15 @@
   }
   .folio-home summary:focus-within .notebook-row.editorial-enter {
     animation: none;
+  }
+}
+
+/* Short travel on a handheld screen keeps type close to its reading position. */
+@media screen and (max-width: 840px), screen and (hover: none) {
+  .folio-home .editorial-enter {
+    --entrance-travel: 6px;
+    --entrance-opacity: 0.88;
+    animation-duration: 320ms;
   }
 }
 

@@ -48,8 +48,11 @@ export function mountLab(): void {
   }
   let frame = 0;
   function schedule() {
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(paint);
+    if (!frame)
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        paint();
+      });
   }
   function bind() {
     if (study === "projection") {

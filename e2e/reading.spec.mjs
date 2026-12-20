@@ -237,3 +237,77 @@ test("reflow after expanding a chapter preserves the footer and native history",
   await expect(contact.locator(".mail-link")).toBeInViewport();
   await expect(page).toHaveURL(/#notebook$/);
 });
+
+test("the portrait and projects work before the notebook code downloads", async ({
+  page,
+}) => {
+  const requests = [];
+  page.on("request", (request) => {
+    const path = new URL(request.url()).pathname;
+    if (
+      /\/(home-tools|home-client|atlas-client|lab|turn-print)\.js$/.test(path)
+    )
+      requests.push(path.split("/").pop());
+  });
+  await page.goto("/de/");
+  await page.locator("#about-progress").press("End");
+  await expect(page.locator("#about-reveal")).toHaveAttribute(
+    "data-phase",
+    "biography",
+  );
+  await page.locator("#about-progress").press("Home");
+  await page.locator('[data-filter="data"]').click();
+  await expect(page.locator("[data-work-row]:visible")).toHaveCount(2);
+  expect(requests).toEqual([]);
+
+  const bench = page.locator('[data-notebook="bench"]');
+  await bench.locator("summary").click();
+  await bench.locator('[data-home-option="1"]').click();
+  await expect(bench.locator('[data-home-option="1"]')).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await bench.locator("summary").click();
+  await bench.locator("summary").click();
+  await expect(bench.locator('[data-home-option="1"]')).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  expect(requests.sort()).toEqual(["home-client.js", "home-tools.js"]);
+});
+
+test("mobile toolbar resizes reuse section positions during the first swipe", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile", "Phone viewport only");
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  await readAt(page.locator(".index-thumb").first(), 0.9);
+  const settle = () =>
+    page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        ),
+    );
+  await settle();
+  await page.evaluate(() => {
+    window.sectionReads = 0;
+    const rect = Element.prototype.getBoundingClientRect;
+    Element.prototype.getBoundingClientRect = function () {
+      if (this.matches("#work, #profile, #notebook, #contact, .timeline li"))
+        window.sectionReads++;
+      return rect.call(this);
+    };
+  });
+  const { width, height } = page.viewportSize();
+  for (const delta of [16, 32, 48, 16, 0]) {
+    await page.evaluate(() =>
+      window.scrollBy({ top: 20, behavior: "instant" }),
+    );
+    await page.setViewportSize({ width, height: height + delta });
+    await settle();
+  }
+  expect(await page.evaluate(() => window.sectionReads)).toBe(0);
+  await expect(page.locator("#about-progress")).toHaveValue("0");
+});

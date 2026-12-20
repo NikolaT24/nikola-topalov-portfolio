@@ -1,3 +1,5 @@
+import { get } from "./dom.ts";
+
 const bounded = (n: number) => Math.min(1, Math.max(0, n));
 function ease(start: number, end: number, value: number) {
   const x = bounded((value - start) / (end - start));
@@ -6,7 +8,7 @@ function ease(start: number, end: number, value: number) {
 
 type Grain = { color: string; release: number; driftX: number; driftY: number };
 type GrainRow = { start: number; grains: Grain[] };
-type Screen = { raster: HTMLCanvasElement; rows: GrainRow[] };
+type Screen = { raster: HTMLCanvasElement; rows: GrainRow[]; touch: boolean };
 const sweep = 0.53;
 const scatter = 0.055;
 const flightTime = 0.205;
@@ -17,7 +19,13 @@ function sample(
   width: number,
   height: number,
 ): Screen | null {
-  const columns = Math.min(96, Math.max(32, Math.round(width / 4.5)));
+  // Keep the original photo sharp. Only the brief dissolve uses a coarser
+  // grid on touch screens, where thousands of small fills can miss a frame.
+  const touch = matchMedia("(pointer: coarse)").matches;
+  const columns = Math.min(
+    touch ? 64 : 96,
+    Math.max(32, Math.round(width / (touch ? 6.5 : 4.5))),
+  );
   const count = Math.max(
     1,
     Math.min(180, Math.round((columns * height) / width)),
@@ -56,7 +64,7 @@ function sample(
     }
     rows.push({ start, grains });
   }
-  return { raster, rows };
+  return { raster, rows, touch };
 }
 
 /** Still cells are drawn in strips; only the moving front needs individual grains. */
@@ -81,7 +89,7 @@ function portraitScreen(canvas: HTMLCanvasElement, image: HTMLImageElement) {
           return false;
         }
         const scale = Math.min(
-          2,
+          screen.touch ? 1.5 : 2,
           devicePixelRatio || 1,
           960 / rect.width,
           1200 / rect.height,
@@ -185,6 +193,8 @@ export function mountAboutReveal() {
   let progress = sheet.open ? 1 : 0;
   let frame = 0;
   let destination: number | undefined;
+  let photoAvailable: boolean | undefined;
+  let bioVisible: boolean | undefined;
 
   function paint() {
     const grains =
@@ -192,7 +202,7 @@ export function mountAboutReveal() {
       progress < 0.985 &&
       !reduced.matches &&
       screen.draw(progress);
-    canvas.hidden = !grains;
+    canvas.toggleAttribute("hidden", !grains);
     if (grains) {
       canvas.style.opacity = String(
         ease(0.015, 0.25, progress) * (1 - ease(0.88, 0.985, progress)),
@@ -222,8 +232,9 @@ export function mountAboutReveal() {
       "--cover-turn",
       String(reduced.matches ? 0 : -14 * progress),
     );
-    root!.dataset.phase =
+    const phase =
       progress === 0 ? "portrait" : progress === 1 ? "biography" : "dissolve";
+    if (root!.dataset.phase !== phase) root!.dataset.phase = phase;
     // A native drag owns the thumb. Write back only during button playback.
     if (destination !== undefined)
       slider.value = String(Math.round(progress * 1000) / 10);
@@ -237,12 +248,18 @@ export function mountAboutReveal() {
     );
     // The pixel canvas covers the full-photo affordance before the image fades.
     // A user who pauses the slider here shouldn't open an invisible link.
-    figure.inert = progress >= (grains ? 0.23 : 0.4);
-    figure.setAttribute("aria-hidden", String(figure.inert));
-    figure.toggleAttribute("data-unavailable", figure.inert);
+    const available = progress < (grains ? 0.23 : 0.4);
+    if (photoAvailable !== available) {
+      photoAvailable = available;
+      figure.inert = !available;
+      figure.setAttribute("aria-hidden", String(!available));
+      figure.toggleAttribute("data-unavailable", !available);
+    }
     setBiographyVisibility(progress >= 0.67);
   }
   function setBiographyVisibility(visible: boolean) {
+    if (bioVisible === visible) return;
+    bioVisible = visible;
     biography.inert = !visible;
     biography.setAttribute("aria-hidden", String(!visible));
     toggle.setAttribute("aria-expanded", String(visible));
@@ -259,7 +276,7 @@ export function mountAboutReveal() {
     destination = to;
     const start = progress;
     const began = performance.now();
-    const duration = reduced.matches ? 0 : 810 * Math.abs(to - start);
+    const duration = reduced.matches ? 0 : 650 * Math.abs(to - start);
     function tick(now: number) {
       const elapsed = duration ? bounded((now - began) / duration) : 1;
       progress = start + (to - start) * ease(0, 1, elapsed);
@@ -348,4 +365,43 @@ export function mountAboutReveal() {
   root.querySelector<HTMLElement>(".about-controls")!.hidden = false;
   root.dataset.enhanced = "";
   paint();
+}
+
+export function mountPortrait() {
+  const original = get<HTMLAnchorElement>("#full-photograph");
+  const dialog = get<HTMLDialogElement>("#photograph-dialog");
+  if (typeof dialog.showModal !== "function") return;
+  const close = get<HTMLButtonElement>("[data-close-photo]", dialog);
+  original.setAttribute("aria-haspopup", "dialog");
+  // Start the full print on intent, without delaying a tap or downloading it
+  // for every visitor who scrolls past the portrait.
+  const full = get<HTMLImageElement>("img", dialog);
+  function prepare() {
+    if (full.loading === "lazy") full.loading = "eager";
+  }
+  original.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") prepare();
+  });
+  original.addEventListener("focus", prepare, { once: true });
+  original.addEventListener("click", (event) => {
+    if (
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.metaKey ||
+      event.altKey ||
+      event.button !== 0
+    )
+      return;
+    event.preventDefault();
+    prepare();
+    dialog.showModal();
+    close.focus({ preventScroll: true });
+  });
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () =>
+    original.focus({ preventScroll: true }),
+  );
 }

@@ -326,26 +326,32 @@ for (const language of translatedLanguages) {
   }
   for (const path of [...pages.keys(), "/files/", "/404.html"]) {
     const groups = pageAreas(path);
-    const imports = groups
-      .map(
-        (group, index) =>
-          "import area" +
-          index +
-          " from '../../phrases/" +
-          language +
-          "/" +
-          group +
-          ".js';",
-      )
-      .join("\n");
-    const start =
-      "import {installLocale} from '../../localize.js';\n" +
-      imports +
-      "\ninstallLocale('" +
-      language +
-      "',[" +
-      groups.map((_, index) => "...area" + index).join(",") +
-      "]);";
+    const imports = groups.map(
+      (group, index) =>
+        `import area${index} from '../../phrases/${language}/${group}.js';`,
+    );
+    const entries = groups.map((_, index) => "...area" + index);
+    const initial = (_, index) =>
+      path !== "/" ||
+      !["art", "cases", "structures", "labs"].includes(groups[index]);
+    // Keep dictionary precedence identical when the first tool is opened.
+    // The browser reuses the already-loaded modules from the same release.
+    if (path === "/") {
+      asset(
+        `/js/locale/${language}/home-tools.js`,
+        imports.join("\n") + "\nexport default [" + entries.join(",") + "];",
+        types[".js"],
+      );
+    }
+    const tools =
+      path === "/"
+        ? ", async () => (await import('./home-tools.js')).default"
+        : "";
+    const start = [
+      "import {installLocale} from '../../localize.js';",
+      ...imports.filter(initial),
+      `installLocale('${language}',[${entries.filter(initial).join(",")}]${tools});`,
+    ].join("\n");
     asset(
       "/js/locale/" + language + "/" + entryKey(path) + ".js",
       start,
