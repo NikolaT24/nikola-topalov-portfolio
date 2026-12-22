@@ -6,11 +6,14 @@ import com.nikolat24.geometry.io.GeometrySerializer;
 import com.nikolat24.geometry.model.Point2D;
 import com.nikolat24.geometry.model.Polygon;
 import com.nikolat24.geometry.util.GeometryException;
+import java.awt.GraphicsEnvironment;
 import java.io.PrintStream;
+import javax.swing.SwingUtilities;
 
 public final class GeometryLabApp {
   private static final String DEMO = "0,0; 4,0; 4,3; 1,5; -1,2";
-  private static final String USAGE = "Usage: java -jar geometry-lab-1.0.0.jar [\"0,0; 4,0; 0,3\"]";
+  private static final String USAGE =
+      "Usage: java -jar geometry-lab-1.0.0.jar [--gui | \"0,0; 4,0; 0,3\"]";
 
   private GeometryLabApp() {}
 
@@ -26,8 +29,18 @@ public final class GeometryLabApp {
     }
     if (args.length == 1 && (args[0].equals("--help") || args[0].equals("-h"))) {
       out.println(USAGE);
+      out.println("Use --gui to open the interactive canvas. Omit arguments for the console demo.");
       out.println(
           "Quote the entire list. Each point is x,y and points are separated by semicolons.");
+      return 0;
+    }
+
+    if (args.length == 1 && args[0].equals("--gui")) {
+      if (GraphicsEnvironment.isHeadless()) {
+        err.println("The canvas needs a graphical desktop. Omit --gui for the console demo.");
+        return 2;
+      }
+      SwingUtilities.invokeLater(GeometryDesktop::open);
       return 0;
     }
 

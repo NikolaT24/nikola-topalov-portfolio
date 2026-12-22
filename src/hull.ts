@@ -60,23 +60,34 @@ export function hullArea(polygon: Point[]): number {
   }, 0);
   return Math.abs(twiceArea) / (2 * scale * scale);
 }
+// A square viewBox keeps angles and distances consistent with the Swing canvas.
+const step = 40,
+  left = 36,
+  bottom = 424;
 export function hullDrawing(points: ReadonlyArray<Point>): string {
-  const hull = convexHull(points),
-    x = (n: number) => 40 + n * 40,
-    y = (n: number) => 212 - n * 18.6;
-  let grid = "";
-  for (let n = 0; n <= 10; n++) grid += `M${x(n)} 26v186M40 ${y(n)}h400`;
+  const hull = convexHull(points);
+  const x = (n: number) => left + n * step;
+  const y = (n: number) => bottom - n * step;
+  let grid = "",
+    ticks = "";
+  for (let n = 0; n <= 10; n++) {
+    grid += `M${x(n)} ${y(10)}V${bottom}M${left} ${y(n)}H${x(10)}`;
+    ticks += `<text x="${x(n)}" y="448">${n}</text><text x="15" y="${y(n) + 5}">${n}</text>`;
+  }
   const vertices = hull.map((p) => x(p.x) + "," + y(p.y)).join(" ");
-  return (
-    `<path d="${grid}" fill="none" stroke="#42443a" stroke-width=".8"/><polygon points="${vertices}" fill="#f66c4830" stroke="#ff8057" stroke-width="2.1"/>` +
-    points
-      .map(
-        (p) =>
-          `<circle cx="${x(p.x)}" cy="${y(p.y)}" r="4.3" fill="${hull.includes(p) ? "#ff8d63" : "#ddd8c9"}" stroke="#1b1b16" stroke-width="1"/>`,
-      )
-      .join("") +
-    '<g fill="#c6c3b4" font-family="monospace" font-size="12"><text x="34" y="229">0</text><text x="430" y="229">10</text><text x="15" y="30">10</text></g>'
-  );
+  const shape =
+    hull.length >= 3
+      ? `<polygon points="${vertices}" fill="#63e2c123"/>`
+      : hull.length === 2
+        ? `<polyline points="${vertices}" fill="none"/>`
+        : "";
+  const markers = points.map((p) => {
+    const style = hull.includes(p)
+      ? 'fill="#152030" stroke="#63e2c1" stroke-width="2.5"'
+      : 'fill="#ffbf65"';
+    return `<circle cx="${x(p.x)}" cy="${y(p.y)}" r="5" ${style}/>`;
+  });
+  return `<path d="${grid}" fill="none" stroke="#34475c"/><g text-anchor="middle" fill="#b5c7dc" font-size="14">${ticks}</g><g stroke="#63e2c1" stroke-width="2.5" stroke-linejoin="round">${shape}</g>${markers.join("")}`;
 }
 export function hullReadout(points: ReadonlyArray<Point>): string {
   const hull = convexHull(points);
@@ -93,13 +104,15 @@ export function mountHull(): void {
   let points = [...hullStart];
   const chart = get<SVGSVGElement>("#hull-plot"),
     message = get("#hull-result"),
-    undo = get<HTMLButtonElement>("#hull-undo");
+    undo = get<HTMLButtonElement>("#hull-undo"),
+    clear = get<HTMLButtonElement>("#hull-clear"),
+    form = get<HTMLFormElement>("#hull-form");
   function paint(note = "") {
     chart.innerHTML = hullDrawing(points);
     const description = hullReadout(points);
     chart.setAttribute("aria-label", "Convex hull: " + description);
     message.textContent = note + description;
-    undo.disabled = points.length === 0;
+    undo.disabled = clear.disabled = points.length === 0;
   }
   function add(x: number, y: number) {
     if (
@@ -123,7 +136,7 @@ export function mountHull(): void {
     points.push(point);
     paint();
   }
-  get<HTMLFormElement>("#hull-form").onsubmit = (e) => {
+  form.onsubmit = (e) => {
     e.preventDefault();
     add(
       get<HTMLInputElement>("#hull-x").valueAsNumber,
@@ -136,13 +149,18 @@ export function mountHull(): void {
     const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(
       transform.inverse(),
     );
-    add((p.x - 40) / 40, (212 - p.y) / 18.6);
+    add((p.x - left) / step, (bottom - p.y) / step);
   });
   undo.onclick = () => {
     points.pop();
     paint();
   };
+  clear.onclick = () => {
+    points = [];
+    paint();
+  };
   get<HTMLButtonElement>("#hull-reset").onclick = () => {
+    form.reset();
     points = [...hullStart];
     paint();
   };

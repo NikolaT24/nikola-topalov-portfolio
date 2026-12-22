@@ -14,7 +14,7 @@
   ["Text transformations", "", "Textumwandlungen"],
   ["Attendance list", "", "Anwesenheitsliste"],
   ["DBSCAN cluster assignment check", "", "Prüfung der DBSCAN-Clusterzuordnung"],
-  ["Java geometry toolkit and JUnit tests", "Геометрични алгоритми на Java и тестове с JUnit", "Geometriebibliothek in Java mit JUnit-Tests"],
+  ["Geometry Lab desktop app, Java library and tests", "", "Geometry Lab mit Desktopanwendung, Java-Bibliothek und Tests"],
   ["Project files — Nikola Topalov", "Файлове към проектите — Никола Топалов", "Projektdateien — Nikola Topalov"],
   ["You may inspect and test my code privately. Reuse requires my written permission.", "", "Sie dürfen meinen Code privat prüfen und testen. Für die Weiterverwendung benötigen Sie meine schriftliche Erlaubnis."],
   ["Code license", "", "Lizenz für den Quellcode"],

@@ -53,6 +53,7 @@ class GeometryLabAppTest {
   void helpIsNotAnError() {
     assertEquals(0, run("--help"));
     assertTrue(output.toString().contains("Usage:"));
+    assertTrue(output.toString().contains("--gui"));
     assertEquals(0, errors.size());
   }
 

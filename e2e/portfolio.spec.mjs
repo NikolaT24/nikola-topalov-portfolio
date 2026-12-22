@@ -312,9 +312,8 @@ test("only an exterior point increases the convex hull area", async ({
   page,
 }, testInfo) => {
   await page.goto("/work/geometry-engine/");
-  await page
-    .getByText("Try the convex hull algorithm", { exact: true })
-    .click();
+  await page.getByRole("link", { name: "Try the geometry demo" }).click();
+  await expect(page.locator(".hull-panel")).toHaveAttribute("open", "");
   const plot = page.locator("#hull-plot");
   const boundary = plot.locator("polygon");
   const info = page.locator("#hull-result");
@@ -357,6 +356,88 @@ test("only an exterior point increases the convex hull area", async ({
   await check(8, "45.00");
   await expect(boundary).toHaveAttribute("points", original);
 });
+
+for (const locale of ["en", "de"]) {
+  test(
+    locale + " canvas clears, draws a fresh polygon and restores the sample",
+    async ({ page }) => {
+      const german = locale === "de";
+      await page.goto(
+        (german ? "/de" : "") + "/work/geometry-engine/#hull-plot",
+      );
+      const plot = page.locator("#hull-plot");
+      const clear = page.getByRole("button", {
+        name: german ? "Alle Punkte entfernen" : "Remove all points",
+        exact: true,
+      });
+      const last = page.locator("#hull-undo");
+      const result = page.locator("#hull-result");
+      const x = page.locator("#hull-x");
+      const y = page.locator("#hull-y");
+      const enter = async (px, py) => {
+        await x.fill(String(px));
+        await y.fill(String(py));
+        await y.press("Enter");
+      };
+      await expect(plot).toBeVisible();
+      await clear.click();
+      await expect(clear).toBeDisabled();
+      await expect(last).toBeDisabled();
+      await expect(plot.locator("polygon,polyline,circle")).toHaveCount(0);
+      await expect(result).toHaveText(
+        german
+          ? "Punkte: 0 · Eckpunkte der Hülle: 0 · Flächeninhalt: 0,00"
+          : "0 points · 0 hull vertices · area 0.00",
+      );
+      await enter(0, 0);
+      await expect(clear).toBeEnabled();
+      await expect(last).toBeEnabled();
+      await expect(plot.locator("circle")).toHaveCount(1);
+      await expect(plot.locator("polygon,polyline")).toHaveCount(0);
+      await enter(4, 0);
+      await enter(2, 0);
+      await expect(plot.locator("polyline")).toHaveCount(1);
+      await expect(plot.locator("polygon")).toHaveCount(0);
+      await enter(0, 3);
+      await expect(result).toHaveText(
+        german
+          ? "Punkte: 4 · Eckpunkte der Hülle: 3 · Flächeninhalt: 6,00"
+          : "4 points · 3 hull vertices · area 6.00",
+      );
+      await enter(4, 3);
+      await expect(result).toContainText(german ? "12,00" : "12.00");
+      await enter(10.1, 10);
+      await expect(plot.locator("circle")).toHaveCount(5);
+      await clear.click();
+      await page.locator("#hull-reset").click();
+      await expect(plot.locator("circle")).toHaveCount(8);
+      await expect(result).toContainText(german ? "45,00" : "45.00");
+      await expect(x).toHaveValue("9");
+      await expect(y).toHaveValue("9");
+      const desktop = page.locator("#java-canvas");
+      await expect(desktop.getByRole("heading")).toHaveText(
+        german ? "Geometry Lab für den Desktop" : "Geometry Lab for desktop",
+      );
+      await expect(desktop.locator("code")).toContainText(
+        "java -jar target/geometry-lab-1.0.0.jar --gui",
+      );
+      await expect(desktop.locator("a[download]")).toHaveAttribute(
+        "href",
+        "/downloads/geometry-engine.zip",
+      );
+      const preview = desktop.locator("img");
+      await preview.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => preview.evaluate((img) => img.naturalWidth))
+        .toBe(954);
+      await page.setViewportSize({ width: 320, height: 680 });
+      await expect(clear).toBeVisible();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(321);
+    },
+  );
+}
 
 test.describe("Static fallback", () => {
   test.use({ javaScriptEnabled: false });

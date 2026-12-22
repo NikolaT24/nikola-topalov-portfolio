@@ -47,7 +47,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: NikolaT24/Geometry-Java-Project
-          ref: ac18617eb0226b19c3204b01165bf7ee3050da4c
+          ref: e1e478babdb087ef7468646e32f817cb5d1ef137
           path: upstream/geometry
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -60,6 +60,8 @@ jobs:
         run: |
           diff -ru upstream/geometry/src projects/geometry-engine/src
           cmp upstream/geometry/pom.xml projects/geometry-engine/pom.xml
+          cmp upstream/geometry/README.md projects/geometry-engine/README.md
+          diff -ru upstream/geometry/docs projects/geometry-engine/docs
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: NikolaT24/Eventy_OOP_Practicum

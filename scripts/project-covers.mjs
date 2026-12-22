@@ -88,7 +88,7 @@ function geometry() {
     <g transform="translate(605 0)">${label(0, 177, "Area", 27)}
       <text x="-5" y="333" font-family="${serif}" font-size="160">6</text>
       ${label(0, 372, "square units", 23)}</g>
-    <g font-family="${mono}">${label(42, 526, "(0,0)   (4,0)   (0,3)", 19)}${label(857, 526, "36 / 36 JUnit", 19, "end")}</g>`,
+    <g font-family="${mono}">${label(42, 526, "(0,0)   (4,0)   (0,3)", 19)}${label(857, 526, "48 / 48 JUnit", 19, "end")}</g>`,
   );
 }
 

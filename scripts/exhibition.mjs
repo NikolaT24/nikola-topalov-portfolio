@@ -85,10 +85,10 @@ export const works = [
   {
     id: "geometry-engine",
     groups: "engineering",
-    stack: "Java 17 · JUnit",
+    stack: "Java 17 · Swing",
     premise: "Can moving one point double the area?",
     outcome:
-      "I built a Java 17 library that computes convex hulls. Move the fourth point from (1, 1) to (4, 3) and a triangle of area 6 becomes a rectangle of area 12. All 36 JUnit tests pass.",
+      "My Java Swing canvas redraws the convex hull as you add points. Move one point from (1, 1) to (4, 3) to double the area. All 48 JUnit tests pass.",
     target: "hull-example",
     action: "Compare the two shapes",
   },

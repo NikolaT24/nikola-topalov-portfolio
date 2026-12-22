@@ -306,3 +306,106 @@
     padding-right: 0.35rem;
   }
 }
+
+/* The grid and markers use the same colours as the Swing canvas. */
+#hull-plot {
+  background: #152030;
+  max-height: 28rem;
+  touch-action: manipulation;
+  scroll-margin-top: 8rem;
+}
+#hull-result {
+  color: #b6f5e1;
+  background: #152030;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.hull-panel .demo-controls {
+  background: #152030;
+  color: #f1f6fc;
+}
+.hull-panel .point-fields label {
+  min-width: 0;
+  flex: 1;
+  color: #d6e0ec;
+}
+.hull-panel .point-fields input {
+  color: #f1f6fc;
+  background: #0d1520;
+  border-color: #70869e;
+  min-height: 2.8rem;
+  font-size: 1rem;
+}
+.hull-panel .demo-controls p {
+  color: #c0cede;
+}
+#hull-form .button {
+  background: #63e2c1;
+  color: #0d1520;
+  width: 100%;
+}
+#hull-form .button:hover {
+  background: #8befd6;
+}
+.hull-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.hull-actions .button {
+  flex: 1 1 auto;
+  padding-inline: 0.8rem;
+  background: #233349;
+  color: #f1f6fc;
+  border-color: #586f86;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.hull-actions .button:enabled:hover {
+  background: #314963;
+}
+.hull-actions .button:disabled {
+  transform: none;
+  cursor: default;
+  background: transparent;
+  color: #94a8bf;
+  border-color: #36495e;
+}
+#hull-reset {
+  color: #c8d8ec;
+  display: block;
+  margin: 0.6rem auto 0;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+#java-canvas .case-story {
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+}
+#java-canvas article > * + * {
+  margin-top: 1rem;
+}
+#java-canvas .source-code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#java-canvas figure {
+  margin: 0;
+}
+#java-canvas figure a {
+  display: block;
+  cursor: zoom-in;
+}
+#java-canvas img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0.5rem;
+  border: 1px solid #495d70;
+}
+@media (max-width: 53rem) {
+  #java-canvas .case-story,
+  .hull-panel .demo-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

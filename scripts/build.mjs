@@ -364,7 +364,40 @@ for (const name of Object.keys(assets)
   .sort())
   clientHash.update(name + "=" + assets[name].etag + "\n");
 const clientVersion = clientHash.digest("hex").slice(0, 16);
+const geometryDirectory = "projects/geometry-engine";
+const geometryFiles = [
+  ".gitignore",
+  "README.md",
+  "docs/hulls.svg",
+  "docs/canvas.png",
+  "pom.xml",
+  ...(await walk(path.join(root, geometryDirectory, "src"))).map(
+    (file) => "src/" + file,
+  ),
+];
+const geometryEntries = {};
+for (const file of geometryFiles)
+  geometryEntries[file] = await from(geometryDirectory + "/" + file);
+asset(
+  "/downloads/GeometryAlgorithms.java",
+  geometryEntries[
+    "src/main/java/com/nikolat24/geometry/algorithms/GeometryAlgorithms.java"
+  ],
+  types[".java"],
+);
+// The Java download and both text editions share one published test count.
+// verify-build checks it independently against the tests in the packaged sources.
+const geometryTestCount = geometryEntries["README.md"]
+  .toString()
+  .match(/\b(\d+) JUnit tests\b/)?.[1];
+if (!geometryTestCount) throw Error("Missing Geometry Lab test count");
 function documentAsset(route, markup) {
+  if (route === "/resume/" || route === "/de/resume/") {
+    markup = markup.replace(
+      /\b\d+(?= JUnit(?: tests|-Tests)\b)/g,
+      geometryTestCount,
+    );
+  }
   const versioned = markup.replace(
     /(src|href)="\/(js\/[a-z0-9/-]+\.js|[a-z][a-z-]*\.css)"/g,
     (_, attr, file) => attr + '="/client/' + clientVersion + "/" + file + '"',
@@ -506,31 +539,32 @@ asset(
   types[".zip"],
 );
 
-const geometryDirectory = "projects/geometry-engine";
-const geometryFiles = [
-  ".gitignore",
-  "README.md",
-  "docs/hulls.svg",
-  "pom.xml",
-  ...(await walk(path.join(root, geometryDirectory, "src"))).map(
-    (file) => "src/" + file,
-  ),
-];
-const geometryEntries = {};
-for (const file of geometryFiles)
-  geometryEntries[file] = await from(geometryDirectory + "/" + file);
-asset(
-  "/downloads/GeometryAlgorithms.java",
-  geometryEntries[
-    "src/main/java/com/nikolat24/geometry/algorithms/GeometryAlgorithms.java"
+// Both source archives and the case study use the same unmodified Swing capture.
+const canvasPath = "docs/canvas.png";
+const canvas = geometryEntries[canvasPath];
+const javaZip = Buffer.from(
+  await packed([], {
+    ...geometryEntries,
+    [canvasPath]: [canvas, { level: 0 }],
+  }),
+);
+const javaRoute = "/downloads/geometry-engine.zip";
+asset(javaRoute, javaZip, types[".zip"]);
+const canvasOffset = javaZip.indexOf(canvas);
+if (canvasOffset < 0)
+  throw Error("Missing geometry canvas in the Java download");
+assets["/media/geometry-canvas.png"] = {
+  mime: types[".png"],
+  etag:
+    '"' + createHash("sha256").update(canvas).digest("hex").slice(0, 24) + '"',
+  parts: [
+    {
+      route: javaRoute,
+      start: canvasOffset,
+      end: canvasOffset + canvas.length,
+    },
   ],
-  types[".java"],
-);
-asset(
-  "/downloads/geometry-engine.zip",
-  await packed([], geometryEntries),
-  types[".zip"],
-);
+};
 
 const projectTestWorkflow =
   "name: Run project tests\non: [push, pull_request]\npermissions:\n  contents: read\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: '24'\n      - run: npm test\n";
@@ -740,8 +774,9 @@ const storedMedia = sourceFiles.filter((file) =>
     file,
   ),
 );
+const canvasSource = geometryDirectory + "/" + canvasPath;
 const portfolioZip = Buffer.from(
-  await packed(sourceFiles, {}, new Set(storedMedia)),
+  await packed(sourceFiles, {}, new Set([...storedMedia, canvasSource])),
 );
 const offsets = storedMedia
   .map((file) => {
@@ -755,31 +790,32 @@ const offsets = storedMedia
 // A project file compressed with the same settings has identical payloads
 // in both ZIPs, even though its path and local header differ. Keep one copy.
 // Match bytes directly so a compressor change falls back to literal storage.
-for (const [prefix, route] of [
-  ["src/parallax/", "/downloads/parallax.zip"],
-  [geometryDirectory + "/", "/downloads/geometry-engine.zip"],
-  ["src/keyframe/", "/downloads/keyframe.zip"],
-  ["src/evidence/", "/downloads/paper-trail.zip"],
-  ["scripts/paper-trail/standalone/", "/downloads/paper-trail.zip"],
-]) {
-  const archive = Buffer.from(assets[route].bytes, "base64");
-  for (const file of sourceFiles.filter((file) => file.startsWith(prefix))) {
-    const compressed = Buffer.from(deflateSync(await from(file), { level: 9 }));
-    if (compressed.length < 500) continue;
-    const offset = portfolioZip.indexOf(compressed);
+const archives = Object.entries(assets)
+  .filter(([route, asset]) => route.endsWith(".zip") && asset.bytes)
+  .map(([route, asset]) => [route, Buffer.from(asset.bytes, "base64")]);
+for (const file of sourceFiles) {
+  if (storedMedia.includes(file)) continue;
+  const compressed =
+    file === canvasSource
+      ? canvas
+      : Buffer.from(deflateSync(await from(file), { level: 9 }));
+  const length = compressed.length;
+  if (length < 500) continue;
+  for (const [route, archive] of archives) {
     const start = archive.indexOf(compressed);
-    const length = compressed.length;
+    if (start < 0) continue;
+    const offset = portfolioZip.indexOf(compressed);
     if (
-      offset < 0 ||
-      start < 0 ||
-      offsets.some(
+      offset >= 0 &&
+      !offsets.some(
         (entry) =>
           entry.offset < offset + length &&
           offset < entry.offset + entry.length,
       )
-    )
-      continue;
-    offsets.push({ route, start, offset, length });
+    ) {
+      offsets.push({ route, start, offset, length });
+    }
+    break;
   }
 }
 offsets.sort((a, b) => a.offset - b.offset);

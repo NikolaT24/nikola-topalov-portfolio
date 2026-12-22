@@ -7,7 +7,7 @@ import {
 } from "./invoice-review.mjs";
 import { evidencePanel } from "./evidence.mjs";
 import { readFileSync } from "node:fs";
-import { hullPanel } from "./geometry-study.mjs";
+import { desktopCase, geometryDesktop, hullPanel } from "./geometry-study.mjs";
 import { retryStudy } from "./retry-study.mjs";
 import { caseResult } from "./case-results.mjs";
 import { chapterNavigation, page, escape, externalHref } from "./layout.mjs";
@@ -38,7 +38,7 @@ const examples = {
       "private static void appendBoundaryPoint",
     ),
     "/downloads/geometry-engine.zip",
-    "Download the Java library and tests",
+    "Download the Java canvas and library",
   ],
   eventy: [
     "C++23 · SeatingPlan::canReserve",
@@ -105,7 +105,8 @@ const demoActions = {
   "procurement-workbench": "Review an invoice",
   "data-mining": "Compare the rankings",
 };
-export function casePage(project) {
+export function casePage(entry) {
+  const project = entry.id === "geometry-engine" ? desktopCase(entry) : entry;
   const direct = project.id === "procurement-workbench";
   const forecast = project.id === "data-mining";
   const downloads = {
@@ -140,6 +141,8 @@ export function casePage(project) {
     );
   } else if (evidence) chapters.push(["#case-evidence", "Evidence"]);
   if (!direct) chapters.push(["#demo", "Demo"]);
+  if (project.id === "geometry-engine")
+    chapters.push(["#java-canvas", "Java Swing"]);
   chapters.push(["#architecture", "Architecture"]);
   return page({
     title: project.title + " — Nikola Topalov",
@@ -151,7 +154,7 @@ export function casePage(project) {
     body: `<main id="main" class="case-page" data-project="${project.id}"><div class="case-cap"><div class="wrap"><div class="case-bread"><a href="/#work">Selected work</a><span>/</span><span>${project.category}</span></div>
   <div class="case-head"><div><p class="case-type">${project.tags.join(" · ")}</p><h1>${project.title}</h1><p class="case-blurb">${project.blurb}</p><div class="actions"><a class="button primary" href="${direct ? "#client-review" : forecast ? "#case-evidence" : "#demo"}">${icon("play")}${demoActions[project.id]}</a>${sourceAction}</div></div>${caseResult(project.id)}</div>
   </div></div>${chapterNavigation("Case study sections", chapters)}<div class="wrap">${direct ? invoiceReview() : ""}${project.id === "eventy" ? benchmarkPanel() : ""}${evidence}<section class="case-section" id="demo"><p class="eyebrow"><span></span>Interactive demonstration</p><h2>${project.demo}</h2><p class="section-copy">${project.demoNote}</p><noscript><p>Enable JavaScript to operate this demo. The case study and downloads below work without it.</p></noscript>${project.id === "geometry-engine" ? hullPanel() : ""}<div class="demo-layout">${instrument(project.id)}</div></section>
-  ${direct ? retryStudy() + desktopReview() : ""}<section class="case-section" id="architecture"><p class="eyebrow"><span></span>Implementation</p><h2>Architecture and testing</h2><div class="case-story"><article><h3>Architecture</h3><p>${project.design}</p><div class="stage-list">${project.stages.map(([label, body]) => `<details><summary>${label}</summary><p>${body}</p></details>`).join("")}</div></article><article><h3>Engineering challenge</h3><p>${project.challenge}</p><h3>Testing &amp; evidence</h3><p>${project.testing}</p><details class="proof"><summary>${forecast ? "Synthetic classifier code" : "Implementation excerpt"}</summary><p class="code-label">${snippet[0]}</p><pre class="source-code" tabindex="0"><code>${escape(snippet[1])}</code></pre><a class="text-link" href="${snippet[2]}" download>${snippet[3]}</a>${direct ? ' <a class="text-link" href="/files/#procurement-workbench">View project files</a>' : ""}</details></article></div></section>
+  ${direct ? retryStudy() + desktopReview() : ""}${project.id === "geometry-engine" ? geometryDesktop() : ""}<section class="case-section" id="architecture"><p class="eyebrow"><span></span>Implementation</p><h2>Architecture and testing</h2><div class="case-story"><article><h3>Architecture</h3><p>${project.design}</p><div class="stage-list">${project.stages.map(([label, body]) => `<details><summary>${label}</summary><p>${body}</p></details>`).join("")}</div></article><article><h3>Engineering challenge</h3><p>${project.challenge}</p><h3>Testing &amp; evidence</h3><p>${project.testing}</p><details class="proof"><summary>${forecast ? "Synthetic classifier code" : "Implementation excerpt"}</summary><p class="code-label">${snippet[0]}</p><pre class="source-code" tabindex="0"><code>${escape(snippet[1])}</code></pre><a class="text-link" href="${snippet[2]}" download>${snippet[3]}</a>${direct ? ' <a class="text-link" href="/files/#procurement-workbench">View project files</a>' : ""}</details></article></div></section>
   ${project.id === "geometry-engine" ? `<p class="case-followthrough">Portfolio extension · <a href="/engineering/precision/">Test a near-collinear triangle in the precision lab</a></p>` : project.id === "eventy" ? `<p class="case-followthrough">Portfolio extension · <a href="/engineering/concurrency/">Reproduce double booking with two native C++ threads</a></p>` : ""}${projectNavigation(project.id)}</div></main>`,
   });
 }

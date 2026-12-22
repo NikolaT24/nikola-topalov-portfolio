@@ -71,7 +71,7 @@ test("the printed figures agree with the live project fixtures", () => {
   const geometry = projectCover("geometry-engine");
   assert.ok(geometry.includes(">(0,0)   (4,0)   (0,3)</text>"));
   assert.ok(geometry.includes(">(1,1)</text>"));
-  assert.ok(geometry.includes(">36 / 36 JUnit</text>"));
+  assert.ok(geometry.includes(">48 / 48 JUnit</text>"));
 });
 
 test("both project summaries agree with the published experiments in each language", () => {

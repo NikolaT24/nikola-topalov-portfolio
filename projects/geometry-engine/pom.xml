@@ -12,7 +12,7 @@
     <packaging>jar</packaging>
 
     <name>Geometry Lab</name>
-    <description>Planar geometry algorithms and a command-line convex hull calculator for Java 17.</description>
+    <description>Java 17 geometry library, interactive Swing canvas and command-line convex hull calculator.</description>
 
     <properties>
         <maven.compiler.release>17</maven.compiler.release>

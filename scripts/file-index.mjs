@@ -57,7 +57,10 @@ const groups = [
     "geometry-engine",
     "Geometry Engine",
     [
-      ["geometry-engine.zip", "Java geometry toolkit and JUnit tests"],
+      [
+        "geometry-engine.zip",
+        "Geometry Lab desktop app, Java library and tests",
+      ],
       ["GeometryAlgorithms.java", "Convex hull and intersection algorithms"],
     ],
     ["Geometry-Java-Project", "Geometry Lab on GitHub"],

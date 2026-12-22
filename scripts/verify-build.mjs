@@ -750,6 +750,10 @@ const sourceArchives = new Map([
       "pom.xml",
       ".gitignore",
       "docs/hulls.svg",
+      "docs/canvas.png",
+      "src/main/java/com/nikolat24/geometry/app/GeometryDesktop.java",
+      "src/main/java/com/nikolat24/geometry/app/HullCanvas.java",
+      "src/test/java/com/nikolat24/geometry/app/GeometryDesktopTest.java",
       "src/main/java/com/nikolat24/geometry/model/Triangle.java",
       "src/test/java/com/nikolat24/geometry/GeometryInvariantsTest.java",
       "src/test/java/com/nikolat24/geometry/app/GeometryLabAppTest.java",
@@ -861,6 +865,18 @@ for (const [name, required] of sourceArchives) {
       );
   }
   if (name === "geometry-engine.zip") {
+    const screenshot = await fetchPath("/media/geometry-canvas.png");
+    assert.equal(screenshot.headers.get("content-type"), "image/png");
+    assert.deepEqual(
+      new Uint8Array(await screenshot.arrayBuffer()),
+      files["docs/canvas.png"],
+    );
+    for (const prefix of ["", "/de"]) {
+      const page = documents.get(prefix + "/work/geometry-engine/");
+      assert.ok(page.includes('id="hull-clear"'));
+      assert.ok(page.includes('id="java-canvas"'));
+      assert.ok(page.includes("java -jar target/geometry-lab-1.0.0.jar --gui"));
+    }
     const algorithms =
       "src/main/java/com/nikolat24/geometry/algorithms/GeometryAlgorithms.java";
     const source = await fetchPath("/downloads/GeometryAlgorithms.java");
