@@ -27,7 +27,7 @@ function profile() {
     </div>
     <div class="profile-history">
     <ol class="timeline" aria-label="Experience and education">
-      <li><span class="timeline-date">2026–2026</span><div><h3>SAP Labs Bulgaria</h3><span>Business Network Intern – Solution Support Associate</span><p>Became familiar with SAP Joule and worked with cXML documents and Jira during onboarding for SAP Business Network support.</p></div></li>
+      <li><span class="timeline-date">2026</span><div><h3>SAP Labs Bulgaria</h3><span>Business Network Intern – Solution Support Associate</span><p>Worked with cXML documents and Jira during SAP Business Network support training and became familiar with SAP Joule.</p></div></li>
       <li><span class="timeline-date">2023–2026</span><div><h3>Geometry Teaching Assistant</h3><span>Sofia University · Faculty of Mathematics and Informatics</span><p>Taught projective geometry and built interactive materials for geometric constructions and proofs.</p></div></li>
       <li><span class="timeline-date">2022–present</span><div><h3>BSc in Software Engineering</h3><span>Sofia University “St. Kliment Ohridski”</span></div></li>
       <li><span class="timeline-date">2020–2026</span><div><h3>Landika Ltd.</h3><span>Landscape architecture &amp; project management</span><p>Translated client and contractor decisions into 2D and 3D AutoCAD drawings.</p></div></li>

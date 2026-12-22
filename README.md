@@ -237,7 +237,7 @@ English uses the original URLs. German uses the same page paths under `/de/`. Ol
 
 Bilingual editorial catalogs live in `i18n/`. The first and third columns supply English and German respectively. The middle column is unused. For computed labels, the first field may be an object with an anchored regular expression. Static pages and interactive updates use the same translation rules in `src/language.ts`. Preserve code, input values, math and raw API responses when adding translations. The localized résumé PDFs and social cards live in `public/downloads/` and `public/media/`.
 
-To regenerate both résumés after `npm ci`, install ReportLab 4, FontTools, Brotli and PyMuPDF in a Python environment. Both languages use the same project list in `scripts/resume.py`.
+To regenerate both résumés after `npm ci`, install ReportLab 4, FontTools, Brotli and PyMuPDF in a Python environment. Both PDFs use the project list in `scripts/resume.py`. The PDFs and web pages share the work history in `scripts/resume-positions.json`. Keep the German translations in `i18n/resume.json` in sync.
 
 ```sh
 python3 -B scripts/resume.py public/downloads/Nikola-Topalov-Resume.pdf

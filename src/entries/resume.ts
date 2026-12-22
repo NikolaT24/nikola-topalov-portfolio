@@ -60,8 +60,6 @@ for (const options of all(".cv-options")) {
       }
     };
   }
-  // Ask the platform whether it accepts PDF files before offering its
-  // native sheet. Only fetch this visitor's chosen language, on demand.
   if (!navigator.share || !navigator.canShare || typeof File === "undefined")
     continue;
   const pdf = (body: BlobPart) =>

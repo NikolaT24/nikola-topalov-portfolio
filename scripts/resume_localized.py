@@ -16,26 +16,17 @@ from reportlab.pdfgen.canvas import Canvas
 
 from resume import (
     BOLD, SANS, SERIF, BLUE, BODY, INK, MUTED, A4, PAGE_HEIGHT, MARGIN, RIGHT,
-    RAIL_START, MAIN_END, ROOT, PDF_REVISION, EMAIL, PHONE, LINKEDIN, GITHUB,
+    RAIL_START, MAIN_END, ROOT, POSITIONS, PDF_REVISION, EMAIL, PHONE, LINKEDIN, GITHUB,
     background, line, load_fonts as load_portfolio_fonts, measure, paragraph,
     project_list, text,
 )
 
 PRINT_COPY = {
     "de": {
-        "editorial": "Gemeinsam mit promovierten Kollegen verfasse, prüfe und redigiere ich mathematische Beiträge.",
+        "editorial": "Ich schreibe und redigiere Artikel und begutachte mit promovierten Kollegen eingereichte Beiträge.",
         "subject": "Verteilte Systeme, Informationssuche und maschinelles Lernen",
     },
 }
-
-POSITIONS = (
-    ("SAP Labs Bulgaria", "Business Network Intern – Solution Support Associate · 2026–2026",
-     "Became familiar with SAP Joule and worked with cXML documents and Jira during onboarding for SAP Business Network support."),
-    ("Sofia University", "Geometry Teaching Assistant · 2023–2026",
-     "Taught projective geometry and wrote interactive exercises for students to test constructions and build proofs."),
-    ("Landika Ltd.", "Landscape Architecture & Project Management · 2020–2026",
-     "Coordinated design changes with clients and contractors and incorporated them into 2D and 3D AutoCAD drawings."),
-)
 
 
 def load_fonts(directory: Path) -> None:
@@ -75,15 +66,18 @@ def primary_column(c, copy, language):
     y = section_title(c, MARGIN, 188, copy["Selected projects"], MAIN_END, 19.8)
     y = project_list(c, y, language)
     y = section_title(c, MARGIN, y + 8, copy["Experience"], MAIN_END, 19.8)
-    for institution, details, description in POSITIONS:
+    for job in POSITIONS:
+        details = f"{job['role']} · {job['dates']}"
         role, dates = copy[details].rsplit(" · ", 1)
-        title_end = text(c, MARGIN, y, copy[institution], BOLD, 11.6)
+        if dates != job["dates"]:
+            raise ValueError(f"Translated dates differ for {job['employer']}")
+        title_end = text(c, MARGIN, y, copy[job["employer"]], BOLD, 11.6)
         date_start = MAIN_END - measure(dates, SANS, 9.1)
         assert title_end + 6 < date_start
         text(c, date_start, y, dates, SANS, 9.1, MUTED)
         y = paragraph(c, MARGIN, y + 14, role, width, face=BOLD, size=9.3,
                       leading=12.3, color=BLUE)
-        y = paragraph(c, MARGIN, y + 15, copy[description], width,
+        y = paragraph(c, MARGIN, y + 15, copy[job["description"]], width,
                       size=9.75, leading=13) + 22
     if y - 22 > PAGE_HEIGHT - 32:
         raise ValueError(f"{language}: main column exceeds page at {y-22:.1f} pt")

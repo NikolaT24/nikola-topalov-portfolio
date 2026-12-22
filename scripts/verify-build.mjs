@@ -306,14 +306,8 @@ for (const prefix of ["", "/de"]) {
   const pdf =
     "/downloads/Nikola-Topalov-Resume" + (prefix ? "-de" : "") + ".pdf";
   const svg = "/media/resume-" + (prefix ? "de" : "en") + ".svg";
-  assert.ok(markup.includes('class="pdf" href="' + pdf + "?v="));
-  assert.ok(resume.includes('src="' + svg + "?v="));
   assert.ok(resume.includes('class="cv-switch" href="#preview"'));
   assert.ok(resume.includes('class="cv-switch" href="#main"'));
-  assert.equal(
-    resume.split('class="cv-download" href="' + pdf + "?v=").length - 1,
-    2,
-  );
   const attachment = await fetchPath(pdf);
   assert.match(attachment.headers.get("content-disposition"), /^attachment;/);
   const inline = await fetchPath(pdf + "?view=inline");
@@ -324,7 +318,24 @@ for (const prefix of ["", "/de"]) {
     pdf + " differs when opened",
   );
   const digest = createHash("sha256").update(bytes).digest("hex");
+  const revision = digest.slice(0, 12);
+  const download = pdf + "?v=" + revision;
+  const open = pdf + "?view=inline&amp;v=" + revision;
+  assert.ok(markup.includes('class="pdf" href="' + download + '"'));
+  assert.ok(documents.get(prefix + "/").includes('href="' + download + '"'));
+  assert.equal(
+    resume.split('class="cv-download" href="' + download + '" download')
+      .length - 1,
+    2,
+    download,
+  );
+  assert.equal(resume.split('href="' + open + '"').length - 1, 2, open);
   const drawing = await (await fetchPath(svg)).text();
+  const previewVersion = createHash("sha256")
+    .update(drawing)
+    .digest("hex")
+    .slice(0, 12);
+  assert.ok(resume.includes('src="' + svg + "?v=" + previewVersion + '"'));
   assert.ok(
     drawing.startsWith("<!-- pdf-sha256 " + digest + " -->"),
     "Refresh the PDF preview with scripts/resume-preview.py",

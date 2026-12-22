@@ -10,6 +10,7 @@ import {
 import { escape, externalHref, languageRows, page } from "./layout.mjs";
 import { works } from "./exhibition.mjs";
 import { icon } from "./icons.mjs";
+import positions from "./resume-positions.json" with { type: "json" };
 import resumeLinks from "./resume-links.json" with { type: "json" };
 
 const projectEvidence = [
@@ -65,8 +66,8 @@ function projectEntry([id, stack, outcome, fragment = ""]) {
   return `<article class="cv-entry"><h3><a href="/work/${id}/${fragment}">${escape(title)}</a></h3><p class="cv-meta">${escape(stack)}</p><p>${escape(outcome)}</p>${referenceCheck}</article>`;
 }
 
-function position(title, employer, dates, description) {
-  return `<article class="cv-entry"><h3>${escape(employer)}</h3><p class="cv-meta">${escape(title)} · ${dates}</p><p>${escape(description)}</p></article>`;
+function position({ role, employer, dates, description }) {
+  return `<article class="cv-entry"><h3>${escape(employer)}</h3><p class="cv-meta">${escape(role)} · ${escape(dates)}</p><p>${escape(description)}</p></article>`;
 }
 
 // All essential actions are plain links so they work in a limited in-app browser.
@@ -125,9 +126,7 @@ export function resumePage(language = "en") {
       <div class="cv-contact">${fileActions()}<p>Sofia, Bulgaria</p><a href="mailto:${email}">${email}</a><a href="${phoneHref}">${phone}</a><div class="cv-social"><a ${externalHref(github)}>GitHub</a><a ${externalHref(linkedin)}>LinkedIn</a></div></div></header>
       <div class="cv-columns"><div class="cv-main"><section aria-labelledby="cv-projects"><h2 id="cv-projects">Selected projects</h2>${projectEvidence.map(projectEntry).join("")}</section>
       <section aria-labelledby="cv-experience"><h2 id="cv-experience">Experience</h2>
-      ${position("Business Network Intern – Solution Support Associate", "SAP Labs Bulgaria", "2026–2026", "Became familiar with SAP Joule and worked with cXML documents and Jira during onboarding for SAP Business Network support.")}
-      ${position("Geometry Teaching Assistant", "Sofia University", "2023–2026", "Taught projective geometry and wrote interactive exercises for students to test constructions and build proofs.")}
-      ${position("Landscape Architecture & Project Management", "Landika Ltd.", "2020–2026", "Coordinated design changes with clients and contractors and incorporated them into 2D and 3D AutoCAD drawings.")}
+      ${positions.map(position).join("")}
       </section></div><div class="cv-rail">
       <section aria-labelledby="cv-education"><h2 id="cv-education">Education</h2><p class="cv-meta">2022–present</p><h3>BSc in Software Engineering</h3><p>Sofia University “St. Kliment Ohridski”<br>Faculty of Mathematics and Informatics</p></section>
       <section aria-labelledby="cv-skills"><h2 id="cv-skills">Technical skills</h2><dl class="cv-skills"><dt>Programming</dt><dd>Python, TypeScript, Java, C++, SQL</dd><dt>Machine learning &amp; data</dt><dd>scikit-learn, pandas, SQLite, PostgreSQL</dd><dt>APIs &amp; tools</dt><dd>Docker, Kubernetes, Linux, REST, Git, GitHub Actions</dd></dl></section>

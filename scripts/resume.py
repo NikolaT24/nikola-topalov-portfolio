@@ -6,6 +6,7 @@ Usage: python scripts/resume.py public/downloads/Nikola-Topalov-Resume.pdf
 from __future__ import annotations
 
 import argparse
+import json
 from io import BytesIO
 from pathlib import Path
 
@@ -19,7 +20,8 @@ from reportlab.pdfgen.canvas import Canvas
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PDF_REVISION = "20261219"
+POSITIONS = json.loads((ROOT / "scripts/resume-positions.json").read_text(encoding="utf-8"))
+PDF_REVISION = "20261222"
 PORTFOLIO = "https://nikolatopalov.com"
 GITHUB = "https://github.com/NikolaT24"
 LINKEDIN = "https://www.linkedin.com/in/nikola-topalov/"
@@ -116,26 +118,26 @@ def project_link(c: Canvas, top: float, title: str, url: str, size=12.35) -> Non
 
 PROJECTS = (
     ("Paper Trail", "paper-trail", "", "Python · TypeScript · SQLite",
-     "Reranked BM25 results with gradient boosting. On 7,665 UK tender titles, correct first matches rose from 4,679 to 4,786.",
-     "Bei 7.665 britischen Ausschreibungstiteln erhöhte Gradient Boosting die Zahl korrekter Ersttreffer von 4.679 auf 4.786."),
+     "Reranked BM25 results with gradient boosting. On 7,665 held-out UK tender titles, correct top results rose from 4,679 to 4,786.",
+     "Bei 7.665 britischen Ausschreibungstiteln lieferte BM25 4.679 korrekte Ersttreffer. Mit Gradient Boosting stieg die Zahl auf 4.786."),
     ("Parallax", "parallax", "#experiment", "TypeScript · HTTP · Kubernetes",
-     "Reproduced a stale read across two pods. Verified a linearizability checker against exhaustive search on 3,712 histories.",
-     "Zwei Pods lieferten erst den neuen, dann den alten Wert. Ich prüfte meinen Algorithmus an 3.712 Abläufen per vollständiger Suche."),
+     "Built a linearizability checker and reproduced a stale read across two pods. The checker matched exhaustive search on 3,712 test cases.",
+     "Ich prüfte Lese- und Schreibzugriffe auf Linearisierbarkeit. In 3.712 Tests stimmten die Ergebnisse mit der vollständigen Suche überein."),
     ("Keyframe", "keyframe", "#experiment", "Docker · Kubernetes · TypeScript",
-     "Simulated Secret rotation across three pods. At tick 4, at least one pod still used the old credential in 3,096 of 4,096 schedules.",
-     "Ich simulierte den Wechsel eines Kubernetes-Secrets. In Schritt 4 nutzte in 3.096 von 4.096 Fällen noch ein Pod die alten Zugangsdaten."),
+     "Simulated credential rotation across three pods. At tick 4, at least one pod still used the old credential in 3,096 of 4,096 schedules.",
+     "Ich simulierte den Wechsel der Zugangsdaten für drei Pods. In 3.096 von 4.096 Abläufen nutzte in Schritt 4 noch ein Pod die alten Daten."),
     ("Procurement Workbench", "procurement-workbench", "#lost-reply", "TypeScript · REST · Java Swing",
-     "Reproduced a duplicate order after a timeout in SQLite. Reusing the idempotency key kept the order at 12 units instead of 24.",
-     "Im SQLite-Test verdoppelte ein erneuter Aufruf nach einem Timeout die Bestellung. Mit demselben Idempotenzschlüssel blieb es bei 12 Stück."),
+     "Prevented duplicate orders after a timeout. In a SQLite test, retrying with the same idempotency key kept the total at 12 units instead of 24.",
+     "Ein Idempotenzschlüssel verhinderte im SQLite-Test eine Doppelbestellung nach einem Timeout. Es blieb bei 12 statt 24 Stück."),
     ("Data Mining Suite", "data-mining", "#case-evidence", "Python · scikit-learn",
-     "Ranked 2,559 customers by likelihood of buying again. In the top 511, purchase frequency found 396 repeat buyers and boosting found 375.",
-     "Unter den 511 höchstplatzierten Kunden fand ich nach Kaufhäufigkeit 396 Wiederkäufer, mit Gradient Boosting 375."),
+     "Ranked 2,559 customers. In the top 511, purchase frequency found 396 repeat buyers, compared with 375 for gradient boosting.",
+     "Ich sortierte 2.559 Kunden nach Kaufhäufigkeit. Unter den ersten 511 waren 396 Wiederkäufer, beim Ranking mit Gradient Boosting 375."),
     ("Eventy", "eventy", "#performance", "C++23",
      "Sorted each reservation batch once. In a local benchmark with 4,096 seats, median validation time fell from 21.91 ms to 0.232 ms.",
      "Durch einmaliges Sortieren pro Anfrage sank die mediane Prüfzeit für 4.096 Plätze im lokalen Test von 21,91 ms auf 0,232 ms."),
     ("Geometry Engine", "geometry-engine", "#case-evidence", "Java 17 · Maven · JUnit",
-     "Built a library that computes convex hulls in O(n log n) time. Verified that shuffling 100 point sets preserved every hull.",
-     "Meine Bibliothek berechnet konvexe Hüllen in O(n log n). Bei 100 Punktmengen blieb die Hülle nach dem Mischen jeweils gleich."),
+     "Implemented an O(n log n) convex hull algorithm. Tested 100 point sets to verify that changing the input order preserved each hull.",
+     "Meine Bibliothek berechnet konvexe Hüllen in O(n log n). Bei 100 Punktmengen blieb die Hülle auch nach dem Mischen der Punkte gleich."),
 )
 
 
@@ -228,7 +230,7 @@ def sidebar(c: Canvas) -> None:
     heading(650, "Academic work")
     text(c, x, 676, "Editorial Board Member", BOLD, 10.65)
     text(c, x, 691, "Mathematics Plus", SANS, 10.4, BODY)
-    last = paragraph(c, x, 707, "I write on a range of math topics, collaborate with PhD colleagues, and edit and review submissions.",
+    last = paragraph(c, x, 707, "I write and edit articles and review submissions with colleagues who hold PhDs.",
                      width, size=9.6, leading=12.4)
     text(c, x, last + 19, "Medalist", BOLD, 10.65)
     bottom = paragraph(c, x, last + 35, "Bulgarian National Mathematical Olympiad", width, size=10.05, leading=13.5)
@@ -254,12 +256,9 @@ def main_column(c: Canvas) -> None:
     top = project_list(c, top, "en")
 
     top = section(c, MARGIN, top + 11, "Experience", MAIN_END)
-    top = experience(c, top, "SAP Labs Bulgaria", "Business Network Intern – Solution Support Associate", "2026–2026",
-                     "Became familiar with SAP Joule and worked with cXML documents and Jira during onboarding for SAP Business Network support.")
-    top = experience(c, top, "Sofia University", "Geometry Teaching Assistant", "2023–2026",
-                     "Taught projective geometry and wrote interactive exercises for students to test constructions and build proofs.")
-    bottom = experience(c, top, "Landika Ltd.", "Landscape Architecture & Project Management", "2020–2026",
-                        "Coordinated design changes with clients and contractors and incorporated them into 2D and 3D AutoCAD drawings.") - 26
+    for job in POSITIONS:
+        top = experience(c, top, job["employer"], job["role"], job["dates"], job["description"])
+    bottom = top - 26
     if bottom > PAGE_HEIGHT - 36:
         raise ValueError(f"Résumé exceeds the safe page area at {bottom:.1f} pt")
 
