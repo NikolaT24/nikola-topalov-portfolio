@@ -54,7 +54,7 @@ function notebook() {
     [
       "map",
       "Technical map",
-      "Follow an invoice from the API to the buyer’s screen.",
+      "Follow an API request or see how AccentMirror tracks your pitch.",
       graph,
     ],
     [

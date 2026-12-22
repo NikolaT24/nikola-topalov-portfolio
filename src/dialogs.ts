@@ -135,6 +135,12 @@ const commands: Action[] = [
     group: "Engineering",
     href: "/?route=ui#map",
   },
+  {
+    label: "Speech processing · AccentMirror",
+    alias: "Web Audio DTW pitch tracking Sprachsignalverarbeitung Tonhöhe",
+    group: "Engineering",
+    href: "/?route=speech#map",
+  },
   { label: "Spoken languages", group: "Profile", href: "/#profile-languages" },
   {
     label: "Profile and experience",

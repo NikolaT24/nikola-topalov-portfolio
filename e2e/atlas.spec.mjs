@@ -119,12 +119,62 @@ test("mobile visitors can open the complete diagram and return to one route", as
   ).toBeVisible();
 });
 
+test("the speech route connects recording, alignment and pitch to the local demo", async ({
+  page,
+}) => {
+  for (const [prefix, route, alignment, pitch] of [
+    ["", "Speech processing", "Time alignment", "Pitch tracking"],
+    ["/de", "Sprachsignalverarbeitung", "Zeitabgleich", "Tonhöhenverlauf"],
+  ]) {
+    await page.goto(prefix + "/#map");
+    const map = page.locator("#map");
+    const detail = map.locator("#concept-detail");
+    const evidence = detail.getByRole("link");
+    const studio = prefix + "/accentmirror/#studio";
+    await map.getByRole("button", { name: route, exact: true }).click();
+    await expect(detail.getByRole("heading")).toHaveText("AccentMirror");
+    await expect(evidence).toHaveAttribute("href", studio);
+    await map
+      .getByRole("button", { name: "AccentMirror", exact: true })
+      .focus();
+    await page.keyboard.press("Home");
+    await expect(detail.getByRole("heading")).toHaveText("Web Audio");
+    await page.keyboard.press("ArrowRight");
+    await expect(detail.getByRole("heading")).toHaveText(alignment);
+    await expect(evidence).toHaveAttribute(
+      "href",
+      prefix + "/accentmirror/#alignment",
+    );
+    await page.keyboard.press("ArrowRight");
+    await page.reload();
+    await expect(detail.getByRole("heading")).toHaveText(pitch);
+    await expect(evidence).toHaveAttribute(
+      "href",
+      prefix + "/accentmirror/#intonation",
+    );
+    await evidence.click();
+    await expect(page.locator("#intonation:target")).toBeVisible();
+    await page.locator('.voice-links a[href*="route=speech"]').click();
+    await expect(map.locator('[data-route="speech"]')).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await expect(evidence).toHaveAttribute("href", studio);
+    await evidence.click();
+    await expect(page.locator("#studio:target #am-record")).toBeEnabled();
+    await expect(page.locator("#am-sample")).toBeEnabled();
+  }
+});
+
 test.describe("map with JavaScript disabled", () => {
   test.use({ javaScriptEnabled: false });
-  test("all six routes still lead to project evidence", async ({ page }) => {
+  test("all seven routes still lead to project evidence", async ({ page }) => {
     await page.goto("/#map");
     const directory = page.locator(".atlas-directory");
-    await expect(directory.getByRole("heading")).toHaveCount(6);
+    await expect(directory.getByRole("heading")).toHaveCount(7);
+    await expect(
+      directory.getByRole("link", { name: "AccentMirror", exact: true }),
+    ).toHaveAttribute("href", "/accentmirror/#studio");
     await expect(
       directory.getByRole("link", { name: "Java Swing", exact: true }),
     ).toHaveAttribute("href", "/work/procurement-workbench/#desktop-client");

@@ -1,4 +1,5 @@
 import { casePage } from "../scripts/cases.mjs";
+import { accentMirrorPage } from "../scripts/accentmirror.mjs";
 import { home } from "../scripts/home.mjs";
 import { evidencePage } from "../scripts/evidence-page.mjs";
 import { engineeringPages } from "../scripts/engineering.mjs";
@@ -16,7 +17,7 @@ import {
   clusterError,
 } from "../src/domain.ts";
 import { orbitPaths } from "../src/orbits.ts";
-import { projects } from "../src/catalog.ts";
+import { projectPath, projects } from "../src/catalog.ts";
 import { stations, routes, stationIds, routesFor } from "../src/atlas.ts";
 import { readFile } from "node:fs/promises";
 const close = (a, b) =>
@@ -197,6 +198,7 @@ test("all project and knowledge graph destinations exist", async () => {
   );
   assert.equal(destinations.size, projects.length);
   destinations.set("/work/paper-trail/", evidencePage());
+  destinations.set(projectPath("accentmirror"), accentMirrorPage());
   destinations.set("/", home());
   for (const [path, markup] of engineeringPages())
     destinations.set(path, markup);

@@ -35,7 +35,19 @@ export function mountAtlas() {
     return button;
   });
   plot.append(...buttons);
-  const routeButtons = all<HTMLButtonElement>("[data-route]", panel);
+  // Build controls only when the map opens. The directory doubles as the
+  // localized text source and remains usable without client scripts.
+  const headings = all("h3", directory);
+  const routeButtons = routes.map((route, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.route = route.id;
+    button.style.setProperty("--route-ink", route.color);
+    button.textContent = headings[index].textContent;
+    button.addEventListener("click", () => select(route, route.initial));
+    return button;
+  });
+  get(".atlas-switchboard", panel).append(...routeButtons);
   const tracks = all<SVGPathElement>("[data-track]", panel);
   const inspector = get("#concept-detail", panel);
   const heading = get("h3", inspector);
@@ -106,10 +118,6 @@ export function mountAtlas() {
     select(route, topic, false, false);
   }
 
-  for (const button of routeButtons) {
-    const route = routes.find((r) => r.id === button.dataset.route)!;
-    button.addEventListener("click", () => select(route, route.initial));
-  }
   for (const button of buttons) {
     const id = button.dataset.concept as StationId;
     button.addEventListener("click", () => {

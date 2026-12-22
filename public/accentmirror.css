@@ -168,9 +168,14 @@
   letter-spacing: -0.04em;
 }
 .voice-notes p {
+  scroll-margin-top: 6rem;
   margin-bottom: 1rem;
   line-height: 1.6;
   color: #d7d4ee;
+}
+.voice-notes p:target {
+  border-inline-start: 2px solid #a5ecff;
+  padding-inline-start: 0.875rem;
 }
 .voice-links {
   color: #a5ecff;
