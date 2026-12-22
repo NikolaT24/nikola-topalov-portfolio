@@ -133,7 +133,6 @@ for (const file of publicFiles)
     await from("public/" + file),
     types[path.extname(file)] || "application/octet-stream",
   );
-// Share editorial styles and motion across the portfolio.
 asset(
   "/engineering.css",
   Buffer.concat([
@@ -375,7 +374,6 @@ function documentAsset(route, markup) {
     (_, file, preview) =>
       `href="${file}${preview ? "?view=inline&amp;" : "?"}v=${assets[file].etag.slice(1, 13)}"`,
   );
-  // Keep revised portraits, evidence diagrams and share cards in step with the page text.
   const withCurrentImages = withCurrentPDF.replace(
     /\/media\/(?:resume-(?:en|de)\.svg|portrait-print-(?:460|820)\.webp|nikola-studio\.webp|social-cover(?:-de)?\.jpg|paper-trail-share\.png|prints\/(?:de\/)?[a-z-]+\.svg)(?=["\s])/g,
     (file) => `${file}?v=${assets[file].etag.slice(1, 13)}`,

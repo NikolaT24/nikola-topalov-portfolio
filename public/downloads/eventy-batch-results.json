@@ -4,7 +4,7 @@
     "original": "c19300ca428d4995d5a296d6e24d6c28bbc8efba",
     "patched": "178c0c87e8ff6dc8196c158a21378819b18b4f1c"
   },
-  "comparison": "Unmodified checkouts, alternating the original scan and current sorted search. The patched key denotes the current GitHub revision.",
+  "comparison": "Alternating runs of the original seat scan and the sorted search on the two unmodified revisions listed above.",
   "compiler": "GCC 14.2.0",
   "flags": "-std=c++23 -O2",
   "architecture": "x86_64",
