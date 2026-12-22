@@ -6,6 +6,7 @@ const paths = [
   "/resume/",
   "/work/eventy/",
   "/work/paper-trail/",
+  "/accentmirror/",
   "/work/parallax/",
   "/work/keyframe/",
   "/work/geometry-engine/",

@@ -9,7 +9,8 @@ import { benchmarkHighlight } from "../scripts/eventy-benchmark.mjs";
 import forecast from "../scripts/forecast-results.json" with { type: "json" };
 import contracts from "../scripts/paper-trail/standalone/benchmark/results.json" with { type: "json" };
 import { localizedPage } from "../scripts/localization.mjs";
-import { opening, workIndex } from "../scripts/exhibition.mjs";
+import { linkedinPage } from "../scripts/linkedin.mjs";
+import { opening, workIndex, works } from "../scripts/exhibition.mjs";
 import { coverDescriptions, projectCover } from "../scripts/project-covers.mjs";
 
 test("each case study has a self-contained, titled print", () => {
@@ -112,12 +113,32 @@ test("both project summaries agree with the published experiments in each langua
   }
 });
 
+test("the project card and LinkedIn entry both lead to the localized microphone demo", () => {
+  for (const [locale, path, action] of [
+    ["en", "/accentmirror/", "Try with your microphone"],
+    ["de", "/de/accentmirror/", "Mit dem Mikrofon ausprobieren"],
+  ]) {
+    const gallery = localizedPage(workIndex(), "/", locale);
+    const card = gallery
+      .split('data-work-row="accentmirror"')[1]
+      .split("</article>")[0];
+    const description =
+      locale === "de" ? "Sprachsignalverarbeitung" : "Speech processing";
+    assert.ok(
+      card.includes(`<h3><a href="${path}" aria-description="${description}">`),
+    );
+    assert.ok(card.includes(`href="${path}">${action}</a>`));
+    assert.match(card, /src="\/media\/accentmirror\.jpg" loading="lazy"/);
+    assert.ok(linkedinPage(locale).includes(`href="${path}"`));
+  }
+});
+
 test("every selected project has an icon mask and a matching caption", async () => {
   const css = await readFile(
     new URL("../public/work-showcase.css", import.meta.url),
     "utf8",
   );
-  for (const id of Object.keys(coverDescriptions)) {
+  for (const { id } of works) {
     const mask = css
       .split('[data-work-row="' + id + '"] {')[1]
       ?.split("}")[0]

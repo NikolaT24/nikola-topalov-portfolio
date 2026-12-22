@@ -90,6 +90,9 @@
   #work [data-work-row="paper-trail"] {
     --stack-icon: url("/media/icons/sqlite.svg");
   }
+  #work [data-work-row="accentmirror"] {
+    --stack-icon: url("/media/accentmirror-mic.svg");
+  }
   #work [data-work-row="parallax"] {
     --stack-icon: url("/media/parallax-lens.svg");
   }
@@ -201,6 +204,11 @@
   #work .index-art[data-work-art="paper-trail"],
   #work [data-work-row="paper-trail"] .index-thumb {
     background: #211b2c;
+  }
+  #work .index-art[data-work-art="accentmirror"],
+  #work [data-work-row="accentmirror"] .index-thumb {
+    background: #070e20;
+    object-fit: cover;
   }
   #work .index-feature figcaption {
     display: grid;

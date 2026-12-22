@@ -71,7 +71,9 @@ export function localizedPath(value: string, locale: Locale): string {
     );
   if (
     path === "/" ||
-    /^\/(?:(?:resume|linkedin|files)(?:\/|$)|work\/|engineering\/)/.test(path)
+    /^\/(?:(?:resume|linkedin|files|accentmirror)(?:\/|$)|work\/|engineering\/)/.test(
+      path,
+    )
   )
     return "/" + locale + path + suffix;
   return value;

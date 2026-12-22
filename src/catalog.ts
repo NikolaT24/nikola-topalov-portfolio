@@ -6,6 +6,9 @@ export const linkedin = "https://www.linkedin.com/in/nikola-topalov/";
 export const resumePath = "/downloads/Nikola-Topalov-Resume.pdf";
 export const editorialBoardDescription =
   "I write articles on a range of mathematical topics, collaborate with colleagues who hold PhDs, and edit and review submissions.";
+export function projectPath(id: string) {
+  return id === "accentmirror" ? "/accentmirror/" : `/work/${id}/`;
+}
 export type ProjectId =
   "geometry-engine" | "eventy" | "procurement-workbench" | "data-mining";
 export interface Project {

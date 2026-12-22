@@ -6,6 +6,10 @@ export const printCaptions: Readonly<
     "The invoice demo",
     "In this fictional case, invoice INV-204 bills for 14 units. The signed warehouse receipt GR-118 records 12.",
   ],
+  accentmirror: [
+    "One question, two melodies",
+    "Listen to the Bulgarian question before and after the pitch changes from the English recording are applied.",
+  ],
   parallax: [
     "The vanishing star",
     "A sees the new image. B starts later and sees the old one. The write is still in flight. Can both reads be right?",

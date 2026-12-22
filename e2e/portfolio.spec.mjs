@@ -278,6 +278,7 @@ for (const locale of ["", "/de"]) {
     for (const path of [
       "/",
       "/work/paper-trail/",
+      "/accentmirror/",
       "/work/parallax/",
       "/work/keyframe/",
       "/work/geometry-engine/",

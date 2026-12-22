@@ -43,7 +43,7 @@ test("project focus and filtering keep the artwork, destination and accessible d
   await page.goto("/#work");
   const work = page.locator("#work");
   const outcomes = work.locator(".row-outcome");
-  await expect(outcomes).toHaveCount(7);
+  await expect(outcomes).toHaveCount(8);
   await expect(work.locator("[data-work-art][data-current]")).toHaveAttribute(
     "src",
     /\/media\/prints\/paper-trail\.svg/,
@@ -54,12 +54,28 @@ test("project focus and filtering keep the artwork, destination and accessible d
   await work.getByRole("button", { name: "Engineering", exact: true }).click();
   await expect(work.locator("[data-work-row]:visible h3")).toHaveText([
     "Paper Trail",
+    "AccentMirror",
     "Parallax",
     "Keyframe",
     "Procurement Workbench",
     "Eventy",
     "Geometry Engine",
   ]);
+  const mirror = work.locator('[data-work-row="accentmirror"]');
+  const mic = mirror.getByRole("link", { name: "Try with your microphone" });
+  await expect(mic).toHaveAttribute("href", "/accentmirror/");
+  await mic.focus();
+  await expect(work.locator("#feature-link")).toHaveAttribute(
+    "href",
+    /\/accentmirror\/$/,
+  );
+  await expect(work.locator("[data-work-art][data-current]")).toHaveAttribute(
+    "src",
+    /\/media\/accentmirror\.jpg/,
+  );
+  await expect(work.locator("#feature-caption")).toContainText(
+    "Bulgarian question",
+  );
   const geometry = work.getByRole("link", {
     name: "Geometry Engine",
     exact: true,
@@ -139,7 +155,7 @@ test.describe("printed fallback", () => {
   }) => {
     await page.goto("/");
     const work = page.locator("#work");
-    await expect(work.locator("[data-work-row]:visible")).toHaveCount(7);
+    await expect(work.locator("[data-work-row]:visible")).toHaveCount(8);
     await expect(
       work.getByRole("group", { name: "Filter projects" }),
     ).toHaveCount(0);

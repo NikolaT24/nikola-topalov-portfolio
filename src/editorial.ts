@@ -11,6 +11,16 @@ export function mountProjectIndex() {
   const pictures = all<HTMLImageElement>("[data-work-art]", panel);
   const filters = all<HTMLButtonElement>("[data-filter]", panel);
   const coverLink = get<HTMLAnchorElement>("#feature-link", panel);
+  // Only the first desktop preview is visible without JavaScript. Reuse
+  // each card's localized image URL for the other interactive previews.
+  for (const row of rows.slice(1)) {
+    const source = get<HTMLImageElement>(".index-thumb", row);
+    const picture = source.cloneNode(false) as HTMLImageElement;
+    picture.className = "index-art";
+    picture.dataset.workArt = row.dataset.workRow!;
+    pictures.push(picture);
+    coverLink.append(picture);
+  }
   const caption = get("#feature-caption", panel);
   const featureTitle = get("#feature-title", panel);
   const feature = get(".index-feature", panel);

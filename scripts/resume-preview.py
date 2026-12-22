@@ -25,14 +25,14 @@ for lang in ("en", "de"):
         arrows = [d["rect"] for d in page.get_drawings()
                   if d["type"] == "s" and 3 < d["rect"].width < 5
                   and 3 < d["rect"].height < 5]
-        assert len(arrows) == 7
-        assert len(annotations) == 13
+        assert len(arrows) == 8
+        assert len(annotations) == 14
         for index, item in enumerate(annotations):
             box = item["from"]
             uri = item["uri"]
             assert page.rect.contains(box) and not box.is_empty
             assert not any(box.intersects(a["from"]) for a in annotations[:index])
-            if "/work/" in uri and "#reference-check" not in uri:
+            if ("/work/" in uri or "/accentmirror/" in uri) and "#reference-check" not in uri:
                 # The arrow and its tip must belong to the same link as the title.
                 assert sum(box.contains(r + (-1, -1, 1, 1)) for r in arrows) == 1, uri
             assert uri.startswith(("https://", "mailto:", "tel:"))

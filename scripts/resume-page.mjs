@@ -20,6 +20,11 @@ const projectEvidence = [
     "I indexed 18,760 descriptions from 73,931 UK Contracts Finder records and trained a gradient boosting model to rerank BM25 results. On 7,665 held-out tender titles, correct first matches rose from 4,679 (61.04%) to 4,786 (62.44%). I checked the process ID, award value and notice URL. The model corrected 126 misses and introduced 19 new errors.",
   ],
   [
+    "accentmirror",
+    "JavaScript · Web Audio · ONNX Runtime",
+    "I built a browser demo that transfers the rhythm and intonation of an English recording to synthesized Bulgarian. The audio stays on the device. Across 19 synthetic phrases, the mean absolute error in pitch movement fell from 3.1 to 1.6 semitones.",
+  ],
+  [
     "parallax",
     "TypeScript · HTTP · Kubernetes",
     "I reproduced a stale read across two Kubernetes pods. One request saw a new value and a later request saw the old one. I built a checker that ruled out all six possible orders and compared it with exhaustive search on 3,712 test cases.",
@@ -58,12 +63,17 @@ const projectEvidence = [
 ];
 
 function projectEntry([id, stack, outcome, fragment = ""]) {
-  const { title } = works.find((project) => project.id === id);
+  const title =
+    id === "accentmirror"
+      ? "AccentMirror"
+      : works.find((project) => project.id === id).title;
+  const href =
+    id === "accentmirror" ? "/accentmirror/" : `/work/${id}/${fragment}`;
   const referenceCheck =
     id === "paper-trail"
       ? `<p><a href="/work/paper-trail/#reference-check">Compare two Peppol rules on 24 UBL invoice samples</a></p>`
       : "";
-  return `<article class="cv-entry"><h3><a href="/work/${id}/${fragment}">${escape(title)}</a></h3><p class="cv-meta">${escape(stack)}</p><p>${escape(outcome)}</p>${referenceCheck}</article>`;
+  return `<article class="cv-entry"><h3><a href="${href}">${escape(title)}</a></h3><p class="cv-meta">${escape(stack)}</p><p>${escape(outcome)}</p>${referenceCheck}</article>`;
 }
 
 function position({ role, employer, dates, description }) {

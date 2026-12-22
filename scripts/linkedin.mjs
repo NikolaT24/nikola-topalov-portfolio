@@ -31,6 +31,7 @@ const copy = {
       "Bulgarian (native), English C1, German C1, French B2, Russian B1, Spanish B1",
     skip: "Skip to content",
     cases: [
+      "Ask for the time in English. Hear your intonation in Bulgarian using your microphone or a sample recording.",
       "A star appears and then vanishes. Change the timing of one read and check the replies from two Kubernetes pods.",
       "A Kubernetes Secret has changed on disk. Follow four readers to see which ones still use the old credential.",
       "Who will buy again within 30 days? I compared customer rankings on UCI Online Retail. Gradient boosting led on ROC AUC (0.705). Among the first 511 customers, purchase frequency identified 396 repeat buyers and boosting identified 375.",
@@ -61,6 +62,7 @@ const copy = {
       "Bulgarisch (Muttersprache), Englisch C1, Deutsch C1, Französisch B2, Russisch B1, Spanisch B1",
     skip: "Zum Inhalt",
     cases: [
+      "Fragen Sie auf Englisch nach der Uhrzeit und hören Sie Ihre Satzmelodie auf Bulgarisch. Probieren Sie es mit dem Mikrofon oder einer Beispielaufnahme aus.",
       "Ein Stern erscheint und verschwindet wieder. Verschieben Sie einen Lesezugriff und prüfen Sie die Antworten zweier Kubernetes-Pods.",
       "Ein Kubernetes-Secret wurde auf der Festplatte aktualisiert. Prüfen Sie, welche der vier Zugriffsarten noch den alten Wert liefert.",
       "Wer kauft innerhalb von 30 Tagen erneut ein? Bei UCI Online Retail erzielte Gradient Boosting die höchste ROC-AUC (0,705). Unter den ersten 511 Kunden fand die Sortierung nach Kaufhäufigkeit 396 Wiederkäufer, Gradient Boosting 375.",
@@ -72,6 +74,7 @@ const copy = {
 };
 
 const exhibits = [
+  ["AccentMirror", "/accentmirror/"],
   ["Parallax", "/work/parallax/#experiment"],
   ["Keyframe", "/work/keyframe/#experiment"],
   ["Data Mining Suite", "/work/data-mining/#case-evidence"],

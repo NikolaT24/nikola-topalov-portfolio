@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { accentMirrorPage } from "../scripts/accentmirror.mjs";
 import { casePage } from "../scripts/cases.mjs";
 import { parallaxPage } from "../scripts/parallax.mjs";
 import { keyframePage } from "../scripts/keyframe.mjs";
@@ -12,8 +13,11 @@ const cases = new Map(
   projects.map((project) => [project.id, () => casePage(project)]),
 );
 cases.set("paper-trail", evidencePage);
+cases.set("accentmirror", accentMirrorPage);
 cases.set("keyframe", keyframePage);
 cases.set("parallax", parallaxPage);
+const pathFor = (id) =>
+  id === "accentmirror" ? "/accentmirror/" : "/work/" + id + "/";
 const order = Array.from(
   workIndex().matchAll(/data-work-row="([^"]+)"/g),
   (match) => match[1],
@@ -27,7 +31,7 @@ for (const [lang, prefix, all, next] of [
     assert.equal(order.length, cases.size);
     assert.deepEqual(new Set(order), new Set(cases.keys()));
     for (const [index, id] of order.entries()) {
-      const path = "/work/" + id + "/";
+      const path = pathFor(id);
       const page = localizedPage(cases.get(id)(lang), path, lang);
       const nav = page.match(
         /<nav class="next-work"[^>]*>([\s\S]*?)<\/nav>/,
@@ -38,10 +42,7 @@ for (const [lang, prefix, all, next] of [
         (match) => match[1],
       );
       const successor = order[(index + 1) % order.length];
-      assert.deepEqual(links, [
-        prefix + "/#work",
-        prefix + "/work/" + successor + "/",
-      ]);
+      assert.deepEqual(links, [prefix + "/#work", prefix + pathFor(successor)]);
       assert.ok(nav.includes(all) && nav.includes(next), nav);
     }
   });

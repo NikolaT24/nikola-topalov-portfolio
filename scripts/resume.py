@@ -21,7 +21,7 @@ from reportlab.pdfgen.canvas import Canvas
 
 ROOT = Path(__file__).resolve().parents[1]
 POSITIONS = json.loads((ROOT / "scripts/resume-positions.json").read_text(encoding="utf-8"))
-PDF_REVISION = "20261222"
+PDF_REVISION = "20261223"
 PORTFOLIO = "https://nikolatopalov.com"
 GITHUB = "https://github.com/NikolaT24"
 LINKEDIN = "https://www.linkedin.com/in/nikola-topalov/"
@@ -120,6 +120,9 @@ PROJECTS = (
     ("Paper Trail", "paper-trail", "", "Python · TypeScript · SQLite",
      "Reranked BM25 results with gradient boosting. On 7,665 held-out UK tender titles, correct top results rose from 4,679 to 4,786.",
      "Bei 7.665 britischen Ausschreibungstiteln lieferte BM25 4.679 korrekte Ersttreffer. Mit Gradient Boosting stieg die Zahl auf 4.786."),
+    ("AccentMirror", "accentmirror", "", "JavaScript · Web Audio · ONNX Runtime",
+     "Transferred English intonation to Bulgarian. On 19 synthetic phrases, mean pitch movement error fell from 3.1 to 1.6 semitones.",
+     "Ich übertrug englische Satzmelodien ins Bulgarische. Bei 19 synthetischen Phrasen sank der mittlere Fehler von 3,1 auf 1,6 Halbtöne."),
     ("Parallax", "parallax", "#experiment", "TypeScript · HTTP · Kubernetes",
      "Built a linearizability checker and reproduced a stale read across two pods. The checker matched exhaustive search on 3,712 test cases.",
      "Ich prüfte Lese- und Schreibzugriffe auf Linearisierbarkeit. In 3.712 Tests stimmten die Ergebnisse mit der vollständigen Suche überein."),
@@ -145,18 +148,19 @@ def project_list(c: Canvas, top: float, language: str) -> float:
     german = language == "de"
     prefix = "/de" if german else ""
     for title, slug, fragment, tools, english, deutsch in PROJECTS:
-        url = f"{PORTFOLIO}{prefix}/work/{slug}/{fragment}"
+        path = f"/{slug}/" if slug == "accentmirror" else f"/work/{slug}/{fragment}"
+        url = f"{PORTFOLIO}{prefix}{path}"
         project_link(c, top, title, url, size=12)
         start = MAIN_END - measure(tools, SANS, 9.3)
         if MARGIN + measure(title, BOLD, 12) + 18 > start:
             raise ValueError(f"Project title and tools overlap: {title}")
         text(c, start, top, tools, SANS, 9.3, MUTED)
-        top = paragraph(c, MARGIN, top + 15.5, deutsch if german else english,
-                        MAIN_END - MARGIN, size=9.85 if german else 10.1, leading=13.4)
+        top = paragraph(c, MARGIN, top + 14.5, deutsch if german else english,
+                        MAIN_END - MARGIN, size=9.85 if german else 10.1, leading=12.5)
         if slug == "paper-trail":
             top += 13.5
             reference_check_link(c, top, language)
-        top += 21
+        top += 19.5 if german else 18
     return top
 
 
@@ -168,7 +172,7 @@ def experience(c: Canvas, top: float, employer: str, role: str, date: str, detai
     text(c, date_x, top, date, SANS, 9.3, MUTED)
     text(c, MARGIN, top + 14.3, role, BOLD, 9.5, BLUE)
     last = paragraph(c, MARGIN, top + 30.3, detail, MAIN_END - MARGIN)
-    return last + 26
+    return last + 23
 
 
 def header(c: Canvas) -> None:
@@ -258,7 +262,7 @@ def main_column(c: Canvas) -> None:
     top = section(c, MARGIN, top + 11, "Experience", MAIN_END)
     for job in POSITIONS:
         top = experience(c, top, job["employer"], job["role"], job["dates"], job["description"])
-    bottom = top - 26
+    bottom = top - 23
     if bottom > PAGE_HEIGHT - 36:
         raise ValueError(f"Résumé exceeds the safe page area at {bottom:.1f} pt")
 

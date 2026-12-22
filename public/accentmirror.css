@@ -1,0 +1,217 @@
+.voice-page {
+  background: #10101e;
+  color: #f8f6ff;
+  padding: 3rem 0 5rem;
+  color-scheme: dark;
+}
+.voice-page .wrap {
+  max-width: 1120px;
+}
+.voice-page [hidden] {
+  display: none !important;
+}
+.voice-page h1,
+.voice-page h2,
+.voice-page p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.voice-intro,
+.voice-notes,
+#studio {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.3rem, 4vw, 4rem);
+}
+.voice-intro {
+  padding-bottom: 2.4rem;
+}
+.voice-intro img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+.voice-sub,
+.voice-copy h2,
+#am-results h2 {
+  text-transform: uppercase;
+  font: 500 0.9rem/1.5 var(--mono);
+  letter-spacing: 0.07em;
+  color: #9be5fb;
+}
+.voice-intro h1 {
+  font: 600 clamp(2.4rem, 5.6vw, 4.9rem)/1.12 var(--sans);
+  letter-spacing: -0.06em;
+  margin: 0.55rem 0 0.8rem;
+}
+.voice-intro p {
+  font-size: clamp(1.125rem, 1.7vw, 1.4rem);
+  line-height: 1.45;
+  color: #d7d4ee;
+  max-width: 31ch;
+}
+#studio {
+  padding: clamp(1.1rem, 3vw, 2.4rem);
+  border: 1px solid #49465d;
+  border-radius: 1rem;
+  background: #1d1b32;
+  scroll-margin-top: 6rem;
+}
+#studio .voice-prompt {
+  font: italic clamp(2rem, 3.8vw, 3rem)/1.1 var(--serif);
+  margin: 0.7rem 0 1rem;
+  text-wrap: balance;
+}
+.voice-target {
+  color: #dcceff;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+.voice-actions,
+.voice-links,
+.voice-upload,
+#am-tracking {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+.voice-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 48px;
+  padding: 0.72rem 1.05rem;
+  border-radius: 2rem;
+  color: #fcfaff;
+  background: transparent;
+  border: 1px solid #8e87a9;
+  font: 600 1rem/1.25 var(--sans);
+  cursor: pointer;
+}
+.voice-actions button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.voice-actions button:enabled:hover {
+  border-color: #fff;
+}
+#am-record,
+.voice-actions button[aria-pressed="true"] {
+  background: #a5ecff;
+  color: #101124;
+  border-color: transparent;
+}
+#am-record[data-recording="true"] {
+  background: #ffbfaf;
+}
+#am-status,
+#am-tracking,
+.voice-upload {
+  color: #dad7eb;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-top: 0.85rem;
+}
+#am-tracking meter {
+  width: 60%;
+  height: 1.2rem;
+}
+.voice-upload label,
+.voice-links a,
+.voice-page .voice-sub {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+.voice-upload label {
+  cursor: pointer;
+  position: relative;
+  padding: 0.45rem 0;
+}
+.voice-upload label:focus-within {
+  outline: 2px solid #a5ecff;
+  outline-offset: 3px;
+}
+.voice-upload input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.voice-upload span {
+  color: #bcb8cf;
+  font-size: 0.88rem;
+}
+#am-results {
+  grid-column: 1/-1;
+  border-top: 1px solid #514a66;
+  padding-top: 1.4rem;
+}
+#am-results .voice-actions {
+  margin: 1rem 0;
+}
+#am-player {
+  width: 100%;
+  display: block;
+}
+.voice-notes {
+  align-items: start;
+  padding: clamp(2rem, 5vw, 5rem) 0;
+}
+.voice-notes h2 {
+  font: 500 clamp(1.6rem, 3vw, 2.5rem)/1.2 var(--sans);
+  letter-spacing: -0.04em;
+}
+.voice-notes p {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+  color: #d7d4ee;
+}
+.voice-links {
+  color: #a5ecff;
+  gap: 1.3rem;
+  padding: 0.45rem 0;
+}
+.voice-page .next-work {
+  color: #eeedfa;
+  border-color: #514a66;
+}
+@media (max-width: 780px) {
+  .voice-page {
+    padding-top: 1.5rem;
+  }
+  .voice-intro,
+  .voice-notes,
+  #studio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .voice-intro {
+    padding-bottom: 1.5rem;
+  }
+  .voice-intro img {
+    max-width: 340px;
+    justify-self: start;
+  }
+  .voice-actions button {
+    padding: 0.6rem 0.8rem;
+  }
+  .voice-intro p {
+    max-width: 42ch;
+  }
+}
+@media (max-width: 450px) {
+  .voice-page .wrap {
+    width: calc(100% - 2rem);
+  }
+  .voice-intro img {
+    max-width: 250px;
+  }
+  .voice-actions button {
+    font-size: 0.94rem;
+  }
+}

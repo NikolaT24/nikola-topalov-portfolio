@@ -1,4 +1,11 @@
 [
+  ["Speech processing", "", "Sprachsignalverarbeitung"],
+  ["What would your English sound like in Bulgarian?", "", "Wie würde Ihr Englisch auf Bulgarisch klingen?"],
+  ["Ask for the time in English and hear your intonation in Bulgarian. The recording stays on your device.", "", "Fragen Sie auf Englisch nach der Uhrzeit und hören Sie Ihre Satzmelodie auf Bulgarisch. Die Aufnahme bleibt auf Ihrem Gerät."],
+  ["Try with your microphone", "", "Mit dem Mikrofon ausprobieren"],
+  ["Open the AccentMirror case study", "", "Fallstudie zu AccentMirror öffnen"],
+  ["One question, two melodies", "", "Eine Frage, zwei Melodien"],
+  ["Listen to the Bulgarian question before and after the pitch changes from the English recording are applied.", "", "Hören Sie die bulgarische Frage zuerst im Original und dann mit der Satzmelodie aus der englischen Aufnahme."],
   ["Evidence retrieval", "Търсене на доказателства", "Belegsuche"],
   ["Can a title lead you to the right contract?", "", "Reicht ein Titel, um den richtigen Auftrag zu finden?"],
   ["I indexed 18,760 UK tender descriptions. On 7,665 held-out titles, my model moved 126 correct results to first place and displaced 19 that BM25 had ranked first.", "", "Ich habe 18.760 britische Ausschreibungen indexiert. Bei 7.665 Testanfragen setzte mein Modell 126 richtige Treffer neu auf Platz eins. In 19 Fällen verdrängte es den richtigen Ersttreffer von BM25."],

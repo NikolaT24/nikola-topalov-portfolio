@@ -1,5 +1,5 @@
 import { printCaptions } from "../src/print-captions.ts";
-import { projects } from "../src/catalog.ts";
+import { projectPath, projects } from "../src/catalog.ts";
 import { benchmarkHighlight } from "./eventy-benchmark.mjs";
 import { aboutReveal } from "./about-reveal.mjs";
 import { photographDialog } from "./camera-plate.mjs";
@@ -39,6 +39,20 @@ export const works = [
       "I indexed 18,760 UK tender descriptions. On 7,665 held-out titles, my model moved 126 correct results to first place and displaced 19 that BM25 had ranked first.",
     target: "contracts",
     action: "Compare the searches",
+  },
+  {
+    id: "accentmirror",
+    title: "AccentMirror",
+    category: "Speech processing",
+    groups: "engineering",
+    image: "/media/accentmirror.jpg",
+    width: 1280,
+    height: 670,
+    stack: "JavaScript · Web Audio",
+    premise: "What would your English sound like in Bulgarian?",
+    outcome:
+      "Ask for the time in English and hear your intonation in Bulgarian. The recording stays on your device.",
+    action: "Try with your microphone",
   },
   {
     id: "parallax",
@@ -125,23 +139,22 @@ function projectRow(project, selected) {
     action,
     target,
   } = project;
-  const path = `/work/${id}/`;
+  const path = projectPath(id);
   return `<article class="project-card index-row" data-filter-kind="${groups}" data-work-row="${id}"${selected ? ' data-current=""' : ""}>
     <div class="index-link">
       <img class="index-thumb" src="${image}" loading="lazy" decoding="async" width="${width}" height="${height}" alt="">
       <div class="index-summary">
         <p class="row-stack">${stack}</p>
-        <h3><a href="${path}" aria-describedby="subject-${id}">${title}</a></h3>
-        <span class="sr" id="subject-${id}">${category}</span>
+        <h3><a href="${path}" aria-description="${category}">${title}</a></h3>
         <p class="row-outcome"><strong class="row-premise">${premise}</strong> ${outcome}</p>
         <div class="work-actions">
           ${id === "procurement-workbench" ? `<a class="work-detail-link" href="${path}#client-review">Review an invoice</a>` : ""}
-          <a class="work-detail-link" href="${path}#${target}">${action}</a>
+          <a class="work-detail-link" href="${path}${target ? "#" + target : ""}">${action}</a>
           ${id === "paper-trail" ? `<a class="work-detail-link" href="${path}#decision">Investigate the €49 discrepancy</a><a class="work-detail-link" href="${path}#reference-check">Test two e-invoicing rules</a>` : ""}
         </div>
       </div>
     </div>
-  </article>`;
+  </article>`.replace(/>\s+</g, "><");
 }
 
 export function workIndex() {
@@ -153,7 +166,7 @@ export function workIndex() {
     <div class="index-spread">
       <div class="index-rows">${works.map((project) => projectRow(project, project === first)).join("")}</div>
       <figure class="index-feature">
-        <a id="feature-link" href="/work/${first.id}/" aria-label="Open the ${first.title} case study" tabindex="-1">${works.map((p) => `<img class="index-art" data-work-art="${p.id}" ${p === first ? 'data-current="" ' : ""}src="${p.image}" width="${p.width}" height="${p.height}" alt="" loading="lazy" decoding="async">`).join("")}</a>
+        <a id="feature-link" href="${projectPath(first.id)}" aria-label="Open the ${first.title} case study" tabindex="-1"><img class="index-art" data-work-art="${first.id}" data-current="" src="${first.image}" width="${first.width}" height="${first.height}" alt="" loading="lazy" decoding="async"></a>
         <figcaption><span class="feature-title" id="feature-title">${printCaptions[first.id][0]}</span><span id="feature-caption">${printCaptions[first.id][1]}</span></figcaption>
       </figure>
     </div><p class="sr" id="filter-status" role="status"></p>

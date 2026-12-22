@@ -177,6 +177,15 @@ export function serveAsset(
     "content-security-policy":
       "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'",
   };
+  if (
+    exists &&
+    (target === "/accentmirror/" || target === "/de/accentmirror/")
+  ) {
+    headers["permissions-policy"] =
+      "camera=(), microphone=(self), geolocation=()";
+    headers["content-security-policy"] +=
+      "; media-src 'self' blob:; worker-src 'self'";
+  }
   if (isHomepage) headers.vary = "User-Agent, Referer";
   if (item.mime.includes("text/html")) headers["content-language"] = language;
   const download = exists && target.startsWith("/downloads/");

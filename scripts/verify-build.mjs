@@ -17,6 +17,7 @@ const origin = "https://portfolio.example";
 const fetchPath = async (path) =>
   worker.fetch(new Request(new URL(path, origin)));
 const englishPages = [
+  "/accentmirror/",
   "/",
   "/resume/",
   "/files/",
@@ -99,6 +100,7 @@ for (const route of pages) {
 }
 // Keep the directory, featured projects, and reproducible downloads in sync.
 const repositories = [
+  "AccentMirror",
   "Keyframe",
   "Parallax",
   "nikola-topalov-portfolio",
@@ -355,6 +357,7 @@ for (const prefix of ["", "/de"]) {
       "/",
       "/work/paper-trail/",
       "/work/paper-trail/#reference-check",
+      "/accentmirror/",
       "/work/parallax/#experiment",
       "/work/keyframe/#experiment",
       "/work/procurement-workbench/#lost-reply",
@@ -371,7 +374,9 @@ for (const prefix of ["", "/de"]) {
     .sort();
   assert.deepEqual(
     projectLinks,
-    expected.filter((url) => url.includes("/work/")),
+    expected.filter(
+      (url) => url.includes("/work/") || url.endsWith("/accentmirror/"),
+    ),
     pdf + " project links must match the text version",
   );
   for (const section of [overlay, directory]) {
@@ -730,10 +735,56 @@ for (const path of [
 const bundle = await readFile(
   new URL("../dist/server/index.js", import.meta.url),
 );
+// Keep the original application budget. Account separately for the new
+// project, including the on-demand audio index and the two synthetic clips.
+const script = bundle.toString();
+const manifest = script.match(/^const assets = (\{.*\});$/m)?.[1];
+assert.ok(manifest, "Missing asset manifest");
+const core = JSON.parse(manifest);
+for (const path of Object.keys(core)) {
+  if (path.startsWith("/voice/") || path.includes("accentmirror"))
+    delete core[path];
+}
+const coreBytes = gzipSync(
+  script.replace(manifest, () => JSON.stringify(core)),
+).length;
 assert.ok(
-  gzipSync(bundle).length < 2560 * 1024,
-  "Worker exceeds its 2.5 MiB gzip budget.",
+  coreBytes < 2560 * 1024,
+  "Core exceeds its 2.5 MiB gzip budget: " + coreBytes,
 );
+assert.ok(
+  gzipSync(bundle).length < 3072 * 1024,
+  "Complete Worker exceeds 3 MiB gzip",
+);
+for (const path of pages) {
+  const response = await fetchPath(path);
+  const isStudio = path.endsWith("/accentmirror/");
+  const policy = response.headers.get("permissions-policy");
+  assert.equal(
+    policy,
+    "camera=(), microphone=" +
+      (isStudio ? "(self)" : "()") +
+      ", geolocation=()",
+    path,
+  );
+  if (isStudio)
+    assert.match(
+      response.headers.get("content-security-policy"),
+      /media-src 'self' blob:/,
+    );
+}
+for (const filename of [
+  "demo",
+  "capture",
+  "intonation",
+  "speech",
+  "reflect",
+  "reference",
+  "wav",
+]) {
+  const response = await fetchPath("/voice/" + filename + ".mjs");
+  assert.match(response.headers.get("content-type"), /javascript/);
+}
 const sourceArchives = new Map([
   [
     "nikola-topalov-portfolio-source.zip",

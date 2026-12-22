@@ -20,6 +20,8 @@ for (const [path, résumé] of [
     await expect(search).toBeFocused();
     for (const [query, expected] of [
       ["CV", résumé],
+      ["microphone", "AccentMirror"],
+      ["Mikrofon", "AccentMirror"],
       ["C++", "Eventy"],
       ["Java Maven", "Geometry Engine"],
       ["PCA Python", "Data Mining Suite"],

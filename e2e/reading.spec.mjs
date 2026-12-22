@@ -25,9 +25,10 @@ for (const lang of ["", "/de"]) {
     );
     const feature = page.locator("#feature-link");
     const rows = page.locator("[data-work-row]");
-    await expect(rows).toHaveCount(7);
+    await expect(rows).toHaveCount(8);
     for (const id of [
       "paper-trail",
+      "accentmirror",
       "parallax",
       "keyframe",
       "eventy",
@@ -37,7 +38,8 @@ for (const lang of ["", "/de"]) {
     ]) {
       const row = page.locator(`[data-work-row="${id}"]`);
       await readAt(row, 0.31);
-      const path = lang + "/work/" + id + "/";
+      const path =
+        lang + (id === "accentmirror" ? "/accentmirror/" : "/work/" + id + "/");
       await expect(row.locator("h3 a")).toHaveAttribute("href", path);
       if (await feature.isVisible()) {
         // Both absolute and relative hrefs must resolve to this exact public URL.

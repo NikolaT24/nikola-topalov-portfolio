@@ -95,6 +95,7 @@ const groups = [
 ];
 
 const moreProjects = [
+  ["AccentMirror", "AccentMirror", "JavaScript · Web Audio"],
   [
     "NikolaT24/blob/main/lab/review-budget.ipynb",
     "Review budget notebook",

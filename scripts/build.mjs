@@ -16,6 +16,7 @@ import { deflateSync, zipSync, unzipSync, strToU8 } from "fflate";
 import { stationStyles } from "./atlas.mjs";
 import { parallaxPage } from "./parallax.mjs";
 import { keyframePage } from "./keyframe.mjs";
+import { accentMirrorPage } from "./accentmirror.mjs";
 import { home } from "./home.mjs";
 import { archiveReadmePath, filesPage } from "./file-index.mjs";
 import { linkedinPage } from "./linkedin.mjs";
@@ -53,6 +54,8 @@ await mkdir(path.join(buildDir, "server"), { recursive: true });
 const types = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
+  ".mp3": "audio/mpeg",
+  ".mjs": "text/javascript; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".svg": "image/svg+xml",
   ".webp": "image/webp",
@@ -306,6 +309,7 @@ asset("/parallax.css", await from("src/parallax/styles.css"), types[".css"]);
 const pages = new Map([
   ["/work/parallax/", parallaxPage()],
   ["/", home()],
+  ["/accentmirror/", accentMirrorPage()],
   ["/resume/", resumePage()],
   ["/work/paper-trail/", evidencePage()],
   ["/work/keyframe/", keyframePage()],
@@ -429,9 +433,11 @@ for (const [path, html] of pages)
             ? parallaxPage(language)
             : path === "/work/keyframe/" && language !== "en"
               ? keyframePage(language)
-              : path === "/resume/" && language !== "en"
-                ? resumePage(language)
-                : html,
+              : path === "/accentmirror/" && language !== "en"
+                ? accentMirrorPage(language)
+                : path === "/resume/" && language !== "en"
+                  ? resumePage(language)
+                  : html,
         path,
         language,
       ),
@@ -469,6 +475,7 @@ asset(
       "/work/paper-trail/",
       "/work/parallax/",
       "/work/keyframe/",
+      "/accentmirror/",
       ...projects.map((p) => "/work/" + p.id + "/"),
       ...labPaths,
     ]
@@ -770,7 +777,7 @@ for (const dir of [
 // and the website. Store their bytes once in the Worker and reuse them when
 // serving the archive. Offsets and ETag refer to the conventional, complete ZIP.
 const storedMedia = sourceFiles.filter((file) =>
-  /^public\/(?:media\/.*\.(?:jpg|webp|png)|fonts\/.*\.woff2|downloads\/.*\.pdf)$/.test(
+  /^public\/(?:voice\/.*\.(?:mp3|bin)|media\/.*\.(?:jpg|webp|png)|fonts\/.*\.woff2|downloads\/.*\.pdf)$/.test(
     file,
   ),
 );

@@ -22,6 +22,11 @@ I built this portfolio around questions you can investigate yourself. Each exper
 
 ## Four results you can reproduce
 
+
+**AccentMirror.** [Try the microphone](https://nikolatopalov.com/accentmirror/) or [open the full project](https://github.com/NikolaT24/AccentMirror). Read a question in English and switch between two versions of the same Bulgarian voice to hear how the pitch changes. The browser processes the audio locally and discards it when you clear the recording or leave the page.
+
+[![Cyan and violet sound waves trace two profiles facing one another.](public/media/accentmirror.jpg)](https://nikolatopalov.com/accentmirror/)
+
 **Parallax.** A sees a new star. B asks later and gets the old sky. Both reads overlap the same write, but none of the six possible orders explains the results. Move B’s start one tick earlier to touch A’s finish. The contradiction survives. Move it one more tick and exactly one order works, **B → W → A**. [Inspect the two-pod experiment](https://github.com/NikolaT24/Parallax/tree/main/lab) or [check an AI-proposed explanation](https://github.com/NikolaT24/Parallax/blob/main/docs/review.md).
 
 **Keyframe.** At tick 4 in the [rotation model](https://github.com/NikolaT24/Keyframe), 3,096 of 4,096 polling schedules still have a stale reader. Compare two runs with identical file delivery, then change how pods read the Secret. The [kind experiment](https://github.com/NikolaT24/Keyframe/blob/main/lab/observed.json) records what one running container actually observed. Its elapsed seconds are independent of the model's ticks.
@@ -252,3 +257,7 @@ The preview generator reads the link rectangles from each PDF. Verification comp
 Run `npm run build` and `npm run verify` to check the published routes and assets. The browser regression suite includes language switching, deep links, translated command search and PDF downloads.
 
 </details>
+
+## Speech demo sources
+
+The guided example uses [AccentMirror's browser DSP](https://github.com/NikolaT24/AccentMirror/tree/b0420fa1deeffb0d1801f99fa4f149acae371457/dist) and the reference index at that revision. The two MP3s are the synthetic fourth prompt and its Light rendering encoded at 96 kb/s. The timing file selects that prompt's word and output boundaries. The full neural models remain in the upstream repository. See the [audio and model credits](https://github.com/NikolaT24/AccentMirror/blob/main/dist/credits/index.html), including the Piper VCTK voices, derived from [CSTR VCTK Corpus v0.92](https://doi.org/10.7488/ds/2645) by Junichi Yamagishi, Christophe Veaux and Kirsten MacDonald, University of Edinburgh (2019), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

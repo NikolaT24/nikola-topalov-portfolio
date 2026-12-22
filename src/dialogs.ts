@@ -1,7 +1,14 @@
 import { wholeInput } from "./whole-input.ts";
 import { all, get } from "./dom.ts";
 import { localizeHref, translateText } from "./localize.ts";
-import { projects, email, resumePath, github, linkedin } from "./catalog.ts";
+import {
+  projectPath,
+  projects,
+  email,
+  resumePath,
+  github,
+  linkedin,
+} from "./catalog.ts";
 import { intersect, type Line } from "./domain.ts";
 import { localizedReading, readingLanguage } from "./language.ts";
 type Action = {
@@ -16,6 +23,7 @@ const paperTrail = { id: "paper-trail", title: "Paper Trail" };
 const keyframe = { id: "keyframe", title: "Keyframe" };
 const terminalProjects = [
   paperTrail,
+  { id: "accentmirror", title: "AccentMirror" },
   { id: "parallax", title: "Parallax" },
   keyframe,
   ...projects,
@@ -38,6 +46,13 @@ const commands: Action[] = [
     label: "The lost reply · API retries and idempotency",
     group: "Project",
     href: "/work/procurement-workbench/#lost-reply",
+  },
+  {
+    label: "AccentMirror · Try the microphone",
+    alias:
+      "speech intonation pitch accent audio voice record microphone English Bulgarian Mikrofon Aufnahme Englisch Bulgarisch Sprachmelodie",
+    group: "Project",
+    href: projectPath("accentmirror"),
   },
   {
     label: "Parallax · Distributed systems",
@@ -322,7 +337,7 @@ async function execute(raw: string) {
         navigate({
           label: project.title,
           group: "Project",
-          href: "/work/" + project.id + "/",
+          href: projectPath(project.id),
         });
       else line("Use ls to see the project names.");
       break;
