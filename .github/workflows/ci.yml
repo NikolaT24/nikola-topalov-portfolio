@@ -88,7 +88,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: NikolaT24/Paper-Trail
-          ref: 34126aacc132120e25c88c25018bdc58be29d119
+          ref: 422f155e8cfc8e07031335aad797bbb547e17321
           path: upstream/paper
           sparse-checkout: |
             benchmark

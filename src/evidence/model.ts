@@ -428,18 +428,17 @@ function questionIntent(text: string): EvidenceIntent {
     );
   if (has(paymentTerms) && only(paymentTerms, paymentNouns, orderTerms))
     return "payment";
-  // The receiving record does not establish a shipment from this warehouse.
+  // A receipt only proves inbound delivery. German word order can place
+  // the items between the sender ("vom Lager") and the verb ("geliefert").
   if (
-    /\b(?:we|warehouse) (?:(?:have|has|had|actually|physically|really) )*delivered\b/.test(
+    /\b(?:we|warehouse|dock) (?:(?:have|has|had|actually|physically|really) )*delivered\b/.test(
       comparison,
     ) ||
-    (/\b(?:an)?geliefert\b/.test(comparison) &&
+    /\b(?:from|delivered by) (?:our )?(?:warehouse|dock)\b/.test(comparison) ||
+    /\b(?:vom|von|aus) (?:unserem )?lager(?:haus)?\b/.test(comparison) ||
+    (/\b(?:(?:an)?geliefert|versandt|verschickt)\b/.test(comparison) &&
       (/\b(?:wir|von uns)\b/.test(comparison) ||
-        (/\bhat\b/.test(comparison) &&
-          /\b(?:lager|lagerhaus)\b/.test(comparison)))) ||
-    /\b(?:(?:delivered|shipped|sent) (?:by|from) (?:our )?warehouse|(?:vom|von|aus) (?:unserem )?lager (?:geliefert|versandt|verschickt))\b/.test(
-      comparison,
-    )
+        (/\bhat\b/.test(comparison) && /\blager(?:haus)?\b/.test(comparison))))
   )
     return "unknown";
   // A direct question about the total count is also answered by the bill

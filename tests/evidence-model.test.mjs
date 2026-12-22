@@ -255,6 +255,14 @@ test("an inbound receipt cannot prove an outbound delivery", () => {
       "Hat das Lager die zwei zusätzlichen Stück geliefert?",
       "Wir haben die zwei zusätzlichen Stück geliefert?",
       "Wurden die zwei zusätzlichen Stück von uns geliefert?",
+      "Wurden vom Lager die zwei zusätzlichen Stück geliefert?",
+      "Wurden die zwei zusätzlichen Stück vom Lager tatsächlich geliefert?",
+      "Wurden die zwei zusätzlichen Stück vom Lagerhaus geliefert?",
+      "Were the two extra units delivered from the dock?",
+      "Has the dock delivered the two extra units?",
+      "Were the extra units from our dock delivered?",
+      "Have the extra units arrived from our warehouse?",
+      "Sind die zwei zusätzlichen Stück vom Lager angekommen?",
     ]) {
       const result = ask(query, { mode });
       assert.equal(result.status, "insufficient", query);
@@ -267,6 +275,9 @@ test("an inbound receipt cannot prove an outbound delivery", () => {
       "Have the two extra units been delivered to us?",
       "Haben wir die zwei zusätzlichen Stück erhalten?",
       "Wurden die zwei zusätzlichen Stück an uns geliefert?",
+      "Wurden die zwei zusätzlichen Stück an das Lager geliefert?",
+      "Were the two extra units delivered to the dock?",
+      "Were the two extra units received by the warehouse?",
     ])
       assert.deepEqual(
         ask(query, { mode }).citations,
