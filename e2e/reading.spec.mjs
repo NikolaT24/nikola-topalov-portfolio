@@ -276,13 +276,14 @@ test("the portrait and projects work before the notebook code downloads", async 
   expect(requests.sort()).toEqual(["home-client.js", "home-tools.js"]);
 });
 
-test("mobile toolbar resizes reuse section positions during the first swipe", async ({
+test("height-only resizes reuse section positions while scrolling into the projects", async ({
   page,
-}, testInfo) => {
-  test.skip(testInfo.project.name !== "mobile", "Phone viewport only");
+}) => {
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
-  await readAt(page.locator(".index-thumb").first(), 0.9);
+  const firstProject = page.locator("[data-work-row]").first();
+  await readAt(firstProject, 0.9);
+  await expect(firstProject).toBeInViewport();
   const settle = () =>
     page.evaluate(
       () =>
@@ -291,11 +292,16 @@ test("mobile toolbar resizes reuse section positions during the first swipe", as
         ),
     );
   await settle();
+  const start = await page.evaluate(() => window.scrollY);
   await page.evaluate(() => {
     window.sectionReads = 0;
     const rect = Element.prototype.getBoundingClientRect;
     Element.prototype.getBoundingClientRect = function () {
-      if (this.matches("#work, #profile, #notebook, #contact, .timeline li"))
+      if (
+        this.matches(
+          "#work, [data-work-row], #profile, #notebook, #contact, .timeline li",
+        )
+      )
         window.sectionReads++;
       return rect.call(this);
     };
@@ -308,6 +314,13 @@ test("mobile toolbar resizes reuse section positions during the first swipe", as
     await page.setViewportSize({ width, height: height + delta });
     await settle();
   }
+  expect(await page.evaluate(() => window.scrollY)).toBe(start + 100);
   expect(await page.evaluate(() => window.sectionReads)).toBe(0);
   await expect(page.locator("#about-progress")).toHaveValue("0");
+
+  // A width change can reflow the project list and must invalidate the cache.
+  await page.setViewportSize({ width: width - 32, height });
+  await expect
+    .poll(() => page.evaluate(() => window.sectionReads))
+    .toBeGreaterThan(0);
 });

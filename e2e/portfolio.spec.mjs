@@ -308,20 +308,54 @@ for (const locale of ["", "/de"]) {
   });
 }
 
-test("adding an exterior point updates the convex hull and reset restores it", async ({
+test("only an exterior point increases the convex hull area", async ({
   page,
-}) => {
+}, testInfo) => {
   await page.goto("/work/geometry-engine/");
   await page
     .getByText("Try the convex hull algorithm", { exact: true })
     .click();
+  const plot = page.locator("#hull-plot");
+  const boundary = plot.locator("polygon");
   const info = page.locator("#hull-result");
-  await expect(info).toContainText("8 points");
-  const original = await info.textContent();
-  await page.getByRole("button", { name: "Add point", exact: true }).click();
-  await expect(info).toContainText("9 points");
+  const add = page.getByRole("button", { name: "Add point", exact: true });
+  const original = await boundary.getAttribute("points");
+  const check = async (count, area) => {
+    await expect(info).toHaveText(
+      `${count} points · 6 hull vertices · area ${area}`,
+    );
+    await expect(plot.locator("circle")).toHaveCount(count);
+  };
+  await check(8, "45.00");
+
+  // The center of the plot is inside the initial hull.
+  if (testInfo.project.use.hasTouch) await plot.tap();
+  else await plot.click();
+  await check(9, "45.00");
+  await expect(boundary).toHaveAttribute("points", original);
+
+  // (9, 9) replaces (8, 7) on the hull. The vertex count stays at six.
+  await add.click();
+  await check(10, "52.50");
+  await expect(boundary).not.toHaveAttribute("points", original);
+  await page.getByRole("button", { name: "Remove last" }).click();
+  await check(9, "45.00");
+  await expect(boundary).toHaveAttribute("points", original);
+
+  // Midpoint of the edge from (1, 2) to (5, 1).
+  await page.locator("#hull-x").fill("3");
+  await page.locator("#hull-y").fill("1.5");
+  await add.click();
+  await check(10, "45.00");
+  await expect(boundary).toHaveAttribute("points", original);
+  await add.click();
+  await expect(info).toHaveText(
+    "Duplicate ignored. 10 points · 6 hull vertices · area 45.00",
+  );
+  await expect(plot.locator("circle")).toHaveCount(10);
   await page.getByRole("button", { name: "Reset points" }).click();
-  await expect(info).toHaveText(original);
+  await check(8, "45.00");
+  await expect(boundary).toHaveAttribute("points", original);
 });
 
 test.describe("Static fallback", () => {
