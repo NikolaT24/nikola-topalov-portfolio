@@ -53,6 +53,9 @@ test("the guided question runs locally and can be cleared in both languages", as
         .toBeGreaterThanOrEqual(2);
     }
     await page.locator("#am-method summary").click();
+    await expect(page.locator("#am-method")).toContainText(
+      prefix ? "85 %" : "85%",
+    );
     for (const [region, count] of [
       ["us", 2],
       ["uk", 4],
