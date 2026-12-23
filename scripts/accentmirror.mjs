@@ -5,12 +5,49 @@ const mic =
   '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/></svg>';
 export function accentMirrorPage(language = "en") {
   const t = (en, de) => (language === "de" ? de : en);
+  const regions = [
+    [
+      "us",
+      t("American English", "Amerikanisches Englisch"),
+      [
+        ["us-a", "San Francisco"],
+        ["us-b", "Iowa"],
+      ],
+    ],
+    [
+      "uk",
+      t("British English", "Britisches Englisch"),
+      [
+        ["uk-a", t("Southern England A", "Südengland A")],
+        ["uk-b", t("Southern England B", "Südengland B")],
+        ["scot-a", "Edinburgh A"],
+        ["scot-b", "Edinburgh B"],
+      ],
+    ],
+  ];
+  const bars = regions
+    .map(
+      ([key, name]) =>
+        `<div class="voice-bar" data-region="${key}">
+      <div><label for="am-${key}">${name}</label><strong id="am-${key}-score" aria-hidden="true"></strong></div>
+      <meter id="am-${key}" min="0" max="100" value="0"></meter>
+      <p id="am-${key}-parts"></p>
+    </div>`,
+    )
+    .join("");
+  const references = regions
+    .map(
+      ([key, name, entries]) =>
+        `<div class="voice-sources" data-region="${key}"><h4>${name}</h4>
+    ${entries.map(([key, label]) => `<button type="button" data-reference="${key}" aria-pressed="false"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1L15 8L3 15Z"/></svg><span>${label}</span><strong></strong></button>`).join("")}</div>`,
+    )
+    .join("");
   const title =
     "AccentMirror — " +
     t("Hear your intonation in Bulgarian", "Ihre Sprachmelodie auf Bulgarisch");
   const description = t(
-    "Record an English question and hear its rises and falls in a Bulgarian sentence. Try the microphone or a sample in your browser.",
-    "Sprechen Sie eine englische Frage ein und hören Sie Ihre Sprachmelodie auf Bulgarisch. Probieren Sie das Mikrofon oder eine Beispielaufnahme aus.",
+    "Compare your English with American and British samples and hear your intonation in Bulgarian. Try a recording in your browser.",
+    "Vergleichen Sie Ihre Aufnahme mit amerikanischen und britischen Beispielen und hören Sie Ihre Sprachmelodie auf Bulgarisch.",
   );
   const alt = t(
     "Two profiles drawn in cyan and violet exchange a sound wave.",
@@ -28,7 +65,7 @@ export function accentMirrorPage(language = "en") {
  <div class="voice-intro">
  <div><a class="voice-sub" href="/#work">${t("Projects", "Projekte")}</a>
  <h1>AccentMirror</h1>
- <p>${t("What would your English intonation sound like in Bulgarian?", "Wie klingt Ihre englische Sprachmelodie auf Bulgarisch?")}</p></div>
+ <p>${t("Compare your English with American and British voices. Hear your intonation in Bulgarian.", "Vergleichen Sie Ihre Aussprache mit amerikanischen und britischen Stimmen. Hören Sie Ihre Sprachmelodie auf Bulgarisch.")}</p></div>
  <img src="/media/accentmirror.jpg" width="1280" height="670" alt="${alt}">
  </div>
  <section id="studio" aria-labelledby="am-say">
@@ -49,12 +86,24 @@ export function accentMirrorPage(language = "en") {
  <div class="voice-upload"><label for="am-file">${t("Or choose an audio file", "Oder Audiodatei wählen")}<input type="file" id="am-file" accept="audio/*,.m4a,.wav,.mp3" disabled></label><span>15 s · 12 MB</span></div>
  </div>
  <div id="am-results" hidden>
+ <section id="am-regional" hidden aria-labelledby="am-similarity">
+ <div class="voice-metric-head"><h2 id="am-similarity">${t("English similarity", "Ähnlichkeit der Aussprache")}</h2><span id="am-source"></span></div>
+ <div class="voice-bars" aria-live="polite" aria-atomic="true">${bars}</div>
+ <p class="voice-caveat">${t("Each bar compares this sentence with synthetic readings. Both can be high. Small differences don’t establish an accent.", "Jeder Balken zeigt die Ähnlichkeit mit synthetischen Aufnahmen dieses Satzes. Beide Werte können hoch sein. Kleine Unterschiede lassen keinen Rückschluss auf Ihren Akzent zu.")}</p>
+ <details id="am-method">
+ <summary>${t("Hear the six voices and see how scoring works", "Sechs Stimmen anhören und Berechnung nachvollziehen")}</summary>
+ <p>${t("Play a voice to hear the question. Each reading gets a score based on sound patterns (78%) and rhythm (22%). Each bar shows the average for that group.", "Wählen Sie eine Stimme, um die Frage zu hören. Klangmuster zählen zu 78 % und Rhythmus zu 22 %. Die Balken zeigen jeweils den Durchschnitt der Gruppe.")}</p>
+ <div class="voice-refs">${references}</div>
+ <p>${t("The labels come from the speakers used to train one speech model. All six voices share a pronunciation dictionary. Your microphone, voice and pace can affect the scores. They cannot measure fluency or predict how a listener hears you.", "Die Bezeichnungen beziehen sich auf die Sprecher, mit denen das Sprachmodell trainiert wurde. Alle sechs Stimmen nutzen dasselbe Aussprachewörterbuch. Mikrofon, Stimme und Tempo beeinflussen die Werte. Sie sagen nichts darüber aus, wie fließend Sie sprechen oder wie andere Sie hören.")}</p>
+ </details>
+ </section>
  <h2>${t("Compare the recordings", "Aufnahmen vergleichen")}</h2>
  <div class="voice-actions" id="am-clips">
  <button type="button" data-clip="en">${t("English", "Englisch")}</button>
  <button type="button" data-clip="bg">${t("Bulgarian baseline", "Bulgarisch · Vorlage")}</button>
  <button type="button" data-clip="pitch">${t("Bulgarian with intonation", "Bulgarisch · Sprachmelodie")}</button>
  </div>
+ <p id="am-playing" aria-live="polite"></p>
  <audio id="am-player" aria-label="${t("Recording playback", "Aufnahme abspielen")}" controls preload="metadata"></audio>
  </div></section>
  <section class="voice-notes">

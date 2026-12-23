@@ -215,11 +215,13 @@ export function serveAsset(
     const chunks = item.parts.map((part) => {
       if ("bytes" in part) return decode(part.bytes);
       const asset = files[part.route];
-      if (!asset || !("bytes" in asset))
-        throw Error("Missing binary archive segment");
+      if (!asset || "parts" in asset) throw Error("Missing archive segment");
       let data = cache.get(part.route);
       if (!data) {
-        data = decode(asset.bytes);
+        data =
+          "text" in asset
+            ? new TextEncoder().encode(asset.text)
+            : decode(asset.bytes);
         cache.set(part.route, data);
       }
       return data.subarray(part.start, part.end);

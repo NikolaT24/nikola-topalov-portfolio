@@ -773,22 +773,25 @@ for (const dir of [
   sourceFiles.push(
     ...(await walk(path.join(root, dir))).map((file) => dir + "/" + file),
   );
-// These already-compressed originals belong in both the portable source ZIP
-// and the website. Store their bytes once in the Worker and reuse them when
-// serving the archive. Offsets and ETag refer to the conventional, complete ZIP.
-const storedMedia = sourceFiles.filter((file) =>
-  /^public\/(?:voice\/.*\.(?:mp3|bin)|media\/.*\.(?:jpg|webp|png)|fonts\/.*\.woff2|downloads\/.*\.pdf)$/.test(
+// Reuse media and untransformed voice modules in the source ZIP. The Worker
+// already holds their exact bytes. Offsets and ETag describe the complete ZIP.
+const sharedFiles = sourceFiles.filter((file) =>
+  /^public\/(?:voice\/.*\.(?:mp3|bin|mjs)|accentmirror\.css|media\/.*\.(?:jpg|webp|png)|fonts\/.*\.woff2|downloads\/.*\.pdf)$/.test(
     file,
   ),
 );
 const canvasSource = geometryDirectory + "/" + canvasPath;
 const portfolioZip = Buffer.from(
-  await packed(sourceFiles, {}, new Set([...storedMedia, canvasSource])),
+  await packed(sourceFiles, {}, new Set([...sharedFiles, canvasSource])),
 );
-const offsets = storedMedia
+const offsets = sharedFiles
   .map((file) => {
     const route = file.slice("public".length);
-    const bytes = Buffer.from(assets[route].bytes, "base64");
+    const item = assets[route];
+    const bytes =
+      item.text === undefined
+        ? Buffer.from(item.bytes, "base64")
+        : Buffer.from(item.text);
     const offset = portfolioZip.indexOf(bytes);
     if (offset < 0) throw Error("Missing stored ZIP entry: " + file);
     return { route, offset, length: bytes.length };
@@ -801,7 +804,7 @@ const archives = Object.entries(assets)
   .filter(([route, asset]) => route.endsWith(".zip") && asset.bytes)
   .map(([route, asset]) => [route, Buffer.from(asset.bytes, "base64")]);
 for (const file of sourceFiles) {
-  if (storedMedia.includes(file)) continue;
+  if (sharedFiles.includes(file)) continue;
   const compressed =
     file === canvasSource
       ? canvas

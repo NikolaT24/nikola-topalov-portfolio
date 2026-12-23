@@ -736,7 +736,7 @@ const bundle = await readFile(
   new URL("../dist/server/index.js", import.meta.url),
 );
 // Keep the original application budget. Account separately for the new
-// project, including the on-demand audio index and the two synthetic clips.
+// project, including the on-demand audio index and reference clips.
 const script = bundle.toString();
 const manifest = script.match(/^const assets = (\{.*\});$/m)?.[1];
 assert.ok(manifest, "Missing asset manifest");
@@ -779,16 +779,27 @@ for (const filename of [
   "intonation",
   "speech",
   "reflect",
+  "regions",
   "reference",
   "wav",
 ]) {
   const response = await fetchPath("/voice/" + filename + ".mjs");
   assert.match(response.headers.get("content-type"), /javascript/);
 }
+for (const voice of ["us-a", "us-b", "uk-a", "uk-b", "scot-a", "scot-b"]) {
+  const clip = await fetchPath("/voice/" + voice + ".mp3");
+  assert.equal(clip.headers.get("content-type"), "audio/mpeg");
+  assert((await clip.arrayBuffer()).byteLength > 10000);
+}
 const sourceArchives = new Map([
   [
     "nikola-topalov-portfolio-source.zip",
-    ["src/catalog.ts", "server/workbench.ts"],
+    [
+      "src/catalog.ts",
+      "server/workbench.ts",
+      "public/voice/regions.mjs",
+      "public/voice/uk-a.mp3",
+    ],
   ],
   ["procurement-workbench.zip", ["serve.mjs", "server/workbench.ts"]],
   [

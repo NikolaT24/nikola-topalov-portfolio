@@ -220,3 +220,125 @@
     font-size: 0.94rem;
   }
 }
+#am-regional {
+  padding-bottom: 1.4rem;
+  margin-bottom: 1.4rem;
+  border-bottom: 1px solid #514a66;
+}
+.voice-metric-head,
+.voice-bar > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+#am-source {
+  color: #c9c4df;
+  font: 500 0.9rem/1.5 var(--mono);
+}
+.voice-bars,
+.voice-refs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem clamp(1.75rem, 5vw, 4.5rem);
+  margin: 1.1rem 0;
+}
+#am-regional [data-region="us"] {
+  --tint: #8de6ff;
+}
+#am-regional [data-region="uk"] {
+  --tint: #ceb2ff;
+}
+.voice-bar {
+  font-variant-numeric: tabular-nums;
+}
+.voice-bar label,
+.voice-sources h4 {
+  font-size: 1.03rem;
+  font-weight: 580;
+}
+.voice-bar strong {
+  font-size: clamp(1.55rem, 2.45vw, 2.15rem);
+  line-height: 1.2;
+  color: var(--tint);
+  letter-spacing: -0.035em;
+}
+.voice-bar meter {
+  display: block;
+  width: 100%;
+  margin: 0.55rem 0;
+  height: 0.7rem;
+  background: #403c55;
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.voice-bar meter::-webkit-meter-bar {
+  height: 100%;
+  background: #403c55;
+  border: 0;
+}
+.voice-bar meter::-webkit-meter-optimum-value {
+  background: var(--tint);
+  border-radius: 1rem;
+}
+.voice-bar meter::-moz-meter-bar {
+  background: var(--tint);
+  border-radius: 1rem;
+}
+#am-regional p,
+#am-playing {
+  color: #d3cee4;
+  font-size: 0.97rem;
+  line-height: 1.55;
+}
+#am-method summary {
+  padding: 0.75rem 0;
+  color: #a5ecff;
+  cursor: pointer;
+  font-weight: 550;
+}
+#am-method:not([open]) summary {
+  padding-bottom: 0;
+}
+.voice-sources h4 {
+  color: var(--tint);
+  margin: 0 0 0.45rem;
+}
+.voice-sources button {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.5rem 0.8rem;
+  min-height: 46px;
+  width: 100%;
+  border: 1px solid #504a69;
+  border-radius: 0.6rem;
+  margin-top: 0.375rem;
+  background: #292640;
+  color: #f8f6ff;
+  font: inherit;
+  text-align: start;
+}
+.voice-sources svg {
+  color: var(--tint);
+  flex: none;
+}
+.voice-sources strong {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.voice-sources button:hover,
+.voice-sources button[aria-pressed="true"] {
+  border-color: var(--tint);
+  color: var(--tint);
+}
+#am-playing {
+  margin: 0 0 0.6rem;
+}
+#am-playing:empty {
+  display: none;
+}

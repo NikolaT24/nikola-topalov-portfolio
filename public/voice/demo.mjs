@@ -10,6 +10,7 @@ const player = $("player"),
   sample = $("sample"),
   file = $("file");
 const choices = [...document.querySelectorAll("#am-clips [data-clip]")];
+const refs = [...document.querySelectorAll("#am-method [data-reference]")];
 const status = $("status"),
   initial = status.textContent;
 let capture,
@@ -46,11 +47,11 @@ function release() {
   context.close().catch(() => {});
 }
 function forgetURL() {
-  if (!url) return;
+  if (!player.hasAttribute("src")) return;
   player.pause();
   player.removeAttribute("src");
   player.load();
-  URL.revokeObjectURL(url);
+  if (url) URL.revokeObjectURL(url);
   url = undefined;
 }
 function reset(message = initial) {
@@ -59,21 +60,75 @@ function reset(message = initial) {
   forgetURL();
   file.value = "";
   clips = undefined;
+  $("method").open = false;
+  $("playing").textContent = "";
+  renderScores();
   state("idle", message);
+}
+function renderScores(demo = false) {
+  const regions = clips?.regional;
+  $("regional").hidden = !regions;
+  $("source").textContent = !regions
+    ? ""
+    : demo
+      ? t("Synthetic sample", "Synthetisches Beispiel")
+      : t("Your recording", "Ihre Aufnahme");
+
+  for (const key of ["us", "uk"]) {
+    const row = regions?.[key],
+      meter = $(key);
+    meter.value = row?.score ?? 0;
+    $(key + "-score").textContent = row ? row.score + "%" : "";
+    $(key + "-parts").textContent = row
+      ? t("Sound ", "Klang ") +
+        row.sound +
+        "% · " +
+        t("Rhythm ", "Rhythmus ") +
+        row.rhythm +
+        "%"
+      : "";
+  }
+  for (const button of refs) {
+    const key = button.dataset.reference.replace("-", "/") + "/4";
+    const row = regions && clips.scores.find((entry) => entry.key === key);
+    button.querySelector("strong").textContent = row ? row.score + "%" : "";
+    button.setAttribute("aria-pressed", "false");
+  }
+}
+function selectAudio(active) {
+  forgetURL();
+  for (const button of [...choices, ...refs])
+    button.setAttribute("aria-pressed", String(button === active));
+  $("playing").textContent = active.querySelector("span")?.textContent || "";
 }
 function choose(label, play = true) {
   if (!clips?.[label]) return;
-  forgetURL();
-  for (const button of choices) {
-    button.hidden = !clips[button.dataset.clip];
-    button.setAttribute("aria-pressed", String(button.dataset.clip === label));
-  }
+  for (const button of choices) button.hidden = !clips[button.dataset.clip];
+  selectAudio(choices.find((button) => button.dataset.clip === label));
   url = URL.createObjectURL(
     new Blob([wav(clips[label])], { type: "audio/wav" }),
   );
   player.src = url;
   if (play) player.play().catch(() => {}); // The native controls also work with autoplay disabled.
 }
+for (const button of refs) {
+  button.onclick = () => {
+    if (!clips?.regional) return;
+    selectAudio(button);
+    player.src = new URL(
+      button.dataset.reference + ".mp3",
+      import.meta.url,
+    ).href;
+    player.play().catch(() => {});
+  };
+}
+player.addEventListener("error", () => {
+  if (player.error && player.hasAttribute("src"))
+    $("playing").textContent = t(
+      "Audio unavailable. Choose another clip.",
+      "Audio nicht verfügbar. Wählen Sie eine andere Aufnahme.",
+    );
+});
 for (const button of choices)
   button.onclick = () => choose(button.dataset.clip);
 $("clear").onclick = () => {
@@ -144,9 +199,10 @@ async function compareTake(input, demo = false) {
             "Keine sichere Tonhöhenänderung. Versuchen Sie es mit mehr Betonung.",
           )
         : t(
-            "I couldn’t match the full question. Try reading it again in a quiet room.",
-            "Die vollständige Frage wurde nicht erkannt. Lesen Sie sie in ruhiger Umgebung erneut vor.",
+            "No reliable score. Read the entire question again in a quiet room.",
+            "Keine zuverlässige Bewertung. Lesen Sie die ganze Frage in ruhiger Umgebung erneut vor.",
           );
+    renderScores(demo);
     state("idle", result);
     choose(clips.pitch ? "pitch" : "en", !!clips.pitch);
   } catch {

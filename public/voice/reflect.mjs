@@ -10,13 +10,14 @@ import {
   compare,
   clamp,
 } from "./speech.mjs";
+import { regionalScores } from "./regions.mjs";
 import { followIntonation } from "./intonation.mjs";
 
 export function reflect(raw, light, bank, timing) {
   const x = prepare(raw);
   const input = features(x, spectrum(x));
   const { best, scores } = compare(input, bank, 4);
-  if (!scores.length) return { en: x, bg: light };
+  if (!scores.length) return { en: x, bg: light, regional: null };
   const { ref, map } = best;
   const times = timing.times[best.key];
   const cuts = lines[3].enCuts.map((word) => {
@@ -37,5 +38,11 @@ export function reflect(raw, light, bank, timing) {
     usable: cuts[i + 1] - cuts[i] >= 3 * HOP,
   }));
   const { audio, applied } = followIntonation(x, light, regions);
-  return { en: x, bg: light, pitch: applied ? audio : null };
+  return {
+    en: x,
+    bg: light,
+    pitch: applied ? audio : null,
+    regional: regionalScores(scores, 4),
+    scores,
+  };
 }
