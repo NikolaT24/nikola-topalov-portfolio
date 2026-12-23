@@ -78,7 +78,9 @@ function renderScores(demo = false) {
     const row = regions?.[key],
       meter = $(key);
     meter.value = row?.score ?? 0;
-    $(key + "-score").textContent = row ? row.score + "%" : "";
+    const percent = row ? row.score + "%" : "";
+    meter.setAttribute("aria-valuetext", percent);
+    $(key + "-score").textContent = percent;
     $(key + "-parts").textContent = row
       ? t("Sound ", "Klang ") +
         row.sound +

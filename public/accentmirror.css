@@ -254,7 +254,7 @@
   font-variant-numeric: tabular-nums;
 }
 .voice-bar label,
-.voice-sources h4 {
+.voice-sources h3 {
   font-size: 1.03rem;
   font-weight: 580;
 }
@@ -304,7 +304,7 @@
 #am-method:not([open]) summary {
   padding-bottom: 0;
 }
-.voice-sources h4 {
+.voice-sources h3 {
   color: var(--tint);
   margin: 0 0 0.45rem;
 }

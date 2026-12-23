@@ -13,6 +13,7 @@ async function checkBars(page, prefix = "") {
     const percent = await meter.evaluate((el) => el.value);
     expect(percent).toBeGreaterThan(0);
     expect(percent).toBeLessThanOrEqual(100);
+    await expect(meter).toHaveAttribute("aria-valuetext", percent + "%");
     await expect(panel.locator("#am-" + region + "-score")).toHaveText(
       percent + "%",
     );

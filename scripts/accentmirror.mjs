@@ -29,8 +29,8 @@ export function accentMirrorPage(language = "en") {
     .map(
       ([key, name]) =>
         `<div class="voice-bar" data-region="${key}">
-      <div><label for="am-${key}">${name}</label><strong id="am-${key}-score" aria-hidden="true"></strong></div>
-      <meter id="am-${key}" min="0" max="100" value="0"></meter>
+      <div><label id="am-${key}-label" for="am-${key}">${name}</label><strong id="am-${key}-score" aria-hidden="true"></strong></div>
+      <meter id="am-${key}" aria-labelledby="am-${key}-label" aria-describedby="am-${key}-parts" min="0" max="100" value="0"></meter>
       <p id="am-${key}-parts"></p>
     </div>`,
     )
@@ -38,7 +38,7 @@ export function accentMirrorPage(language = "en") {
   const references = regions
     .map(
       ([key, name, entries]) =>
-        `<div class="voice-sources" data-region="${key}"><h4>${name}</h4>
+        `<div class="voice-sources" data-region="${key}"><h3>${name}</h3>
     ${entries.map(([key, label]) => `<button type="button" data-reference="${key}" aria-pressed="false"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1L15 8L3 15Z"/></svg><span>${label}</span><strong></strong></button>`).join("")}</div>`,
     )
     .join("");
