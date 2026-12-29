@@ -90,6 +90,33 @@ test.describe("interactive portrait", () => {
     );
   });
 
+  test("the slider starts and finishes at the edges of the portrait", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const slider = page.locator("#about-progress");
+    const track = page.locator(".about-track");
+    await expect(slider).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    await slider.scrollIntoViewIfNeeded();
+    const stage = await page.locator(".about-stage").boundingBox();
+    const bar = await track.boundingBox();
+    expect(Math.abs(bar.x - stage.x)).toBeLessThan(1);
+    expect(Math.abs(bar.x + bar.width - stage.x - stage.width)).toBeLessThan(1);
+    const fill = () =>
+      track.evaluate(
+        (node) => new DOMMatrix(getComputedStyle(node, "::after").transform).a,
+      );
+    for (const edge of [1, 0]) {
+      await page.mouse.click(
+        stage.x + edge * stage.width,
+        bar.y + bar.height / 2,
+      );
+      await expect(slider).toHaveValue(String(edge * 100));
+      await expect.poll(fill).toBe(edge);
+    }
+  });
+
   test("the slider supports intermediate positions and both keyboard endpoints", async ({
     page,
   }) => {

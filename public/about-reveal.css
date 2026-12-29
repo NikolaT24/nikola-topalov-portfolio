@@ -176,118 +176,123 @@
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  filter: saturate(0.72) contrast(1.035);
+  image-rendering: pixelated;
 }
 .about-reveal .about-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: clamp(0.55rem, 1.2vw, 0.95rem);
-  padding-bottom: 0.45rem;
+  position: relative;
+  z-index: 3;
+  order: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
 }
 .about-reveal [hidden] {
   display: none !important;
 }
+/* The visible rail matches the photograph. Extending only the hit area by
+   half a thumb at each end lets the thumb centre reach the last pixel. */
 .about-track {
-  flex: 1 1 5rem;
-  min-width: 2.6rem;
+  --thumb-radius: 15px;
+  position: relative;
+  width: 100%;
+}
+.about-track::before,
+.about-track::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 1.5px) 0 auto;
+  height: 3px;
+  border-radius: 4px;
+  background: #79738d;
+  pointer-events: none;
+}
+.about-track::after {
+  background: linear-gradient(90deg, #ada1ff, #d6cbff);
+  transform: scaleX(var(--about-fraction, 0));
+  transform-origin: left center;
 }
 #about-progress {
   display: block;
+  position: relative;
+  z-index: 1;
   appearance: none;
   -webkit-appearance: none;
   cursor: ew-resize;
   touch-action: pan-y;
-  width: 100%;
+  width: calc(100% + 2 * var(--thumb-radius));
   height: 44px;
-  margin: 0;
+  margin: 0 calc(-1 * var(--thumb-radius));
   padding: 0;
   border: 0;
   background: transparent;
   color: var(--about-paper);
-}
-#about-progress::-webkit-slider-runnable-track {
-  height: 5px;
-  border-radius: 5px;
-  background: linear-gradient(
-    90deg,
-    var(--about-accent) var(--about-progress),
-    #6f657d var(--about-progress)
+  --knob: radial-gradient(
+    circle,
+    #ddd5ff 0 6px,
+    #bba8ff 6.5px 8px,
+    transparent 8.5px
   );
 }
-#about-progress::-moz-range-track {
-  height: 5px;
-  background: #6f657d;
-  border-radius: 5px;
+#about-progress::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
 }
+#about-progress::-moz-range-track,
 #about-progress::-moz-range-progress {
-  height: 5px;
-  background: var(--about-accent);
-  border-radius: 5px;
+  background: transparent;
 }
 #about-progress::-webkit-slider-thumb {
   appearance: none;
   -webkit-appearance: none;
-  width: 30px;
-  height: 22px;
-  margin-top: -8.5px;
-  border: 1px solid #e8dfff;
-  border-radius: 6px;
-  background:
-    linear-gradient(
-      90deg,
-      transparent 37%,
-      #553d6b 37% 42%,
-      transparent 42% 56%,
-      #553d6b 56% 61%,
-      transparent 61%
-    ),
-    #dabfff;
+  margin: 0;
+  width: calc(2 * var(--thumb-radius));
+  height: 44px;
+  border: 0;
+  background: var(--knob);
+  filter: drop-shadow(0 0 5px #a189ff75);
 }
 #about-progress::-moz-range-thumb {
-  width: 28px;
-  height: 20px;
-  border: 1px solid #e8dfff;
-  border-radius: 6px;
-  background:
-    linear-gradient(
-      90deg,
-      transparent 37%,
-      #553d6b 37% 42%,
-      transparent 42% 56%,
-      #553d6b 56% 61%,
-      transparent 61%
-    ),
-    #dabfff;
+  width: calc(2 * var(--thumb-radius));
+  height: 44px;
+  border: 0;
+  background: var(--knob);
+  filter: drop-shadow(0 0 5px #a189ff75);
 }
 #about-toggle {
-  flex: 0 0 auto;
-  display: inline-grid;
-  grid-template-columns: minmax(0, max-content) auto;
-  max-width: 100%;
-  gap: 0.48rem;
+  display: inline-flex;
+  gap: 0.4rem;
   align-items: center;
+  justify-content: center;
   min-height: 44px;
-  padding: 0 0.1rem;
+  padding: 0 0.65rem;
   border: 0;
   background: transparent;
   color: var(--about-paper);
   cursor: pointer;
   font: 560 0.94rem/1.2 var(--sans);
 }
-/* Both labels reserve the same track so the slider stays under the finger. */
-#about-toggle > span {
-  grid-area: 1 / 1;
-  text-align: start;
-}
-#about-toggle > span[hidden] {
-  display: block !important;
-  visibility: hidden;
-}
 #about-toggle svg {
   width: 0.92em;
   height: 0.92em;
   color: var(--about-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #about-toggle svg {
+    transition: transform 230ms var(--ease);
+  }
+  #about-progress::-webkit-slider-thumb {
+    transition: transform 160ms var(--ease);
+  }
+  #about-progress:active::-webkit-slider-thumb {
+    transform: scale(1.13);
+  }
+  #about-progress::-moz-range-thumb {
+    transition: transform 160ms var(--ease);
+  }
+  #about-progress:active::-moz-range-thumb {
+    transform: scale(1.13);
+  }
 }
 #about-toggle[aria-expanded="true"] svg {
   transform: rotate(45deg);
@@ -309,8 +314,14 @@
   }
 }
 @media (forced-colors: active) {
+  .about-track::before,
+  .about-track::after {
+    display: none;
+  }
   #about-progress {
     appearance: auto;
+    width: 100%;
+    margin: 0;
   }
   .about-stage {
     border-color: CanvasText;

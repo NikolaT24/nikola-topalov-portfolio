@@ -182,6 +182,31 @@ test("only the desktop cover turns on scroll and the timeline follows the reader
   await expect(dates.first()).toHaveAttribute("data-inked", "false");
 });
 
+test("the horizon follows scroll and respects reduced motion", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const work = page.locator("#work");
+  const style = (property) =>
+    work.evaluate(
+      (element, key) =>
+        getComputedStyle(element, "::before").getPropertyValue(key),
+      property,
+    );
+  await readAt(work, 0.79);
+  expect(await style("background-image")).toContain("horizon.svg");
+  if (await page.evaluate(() => CSS.supports("animation-timeline: view()"))) {
+    await expect.poll(() => style("transform")).not.toBe("none");
+    const start = await style("transform");
+    await readAt(work, 0.27);
+    await expect.poll(() => style("transform")).not.toBe(start);
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(() => style("animation-name")).toBe("none");
+  expect(await style("transform")).toBe("none");
+});
+
 test("the portrait frame fits the viewport and returns focus on close", async ({
   page,
 }, testInfo) => {
@@ -194,7 +219,15 @@ test("the portrait frame fits the viewport and returns focus on close", async ({
     await expect(mat.locator("img")).toBeInViewport({ ratio: 0.99 });
     await expect(close).toBeInViewport({ ratio: 0.99 });
     await expect(mat).toHaveCSS("border-top-width", "1px");
-    await expect(mat).toHaveCSS("border-top-color", "rgb(255, 197, 151)");
+    const accent = await page
+      .locator(".recruiter-primary")
+      .evaluate((button) => getComputedStyle(button).backgroundColor);
+    await expect(mat).toHaveCSS("border-top-color", accent);
+    await expect(mat.locator(".full-print-foot > span")).toHaveCSS(
+      "color",
+      accent,
+    );
+    await expect(dialog).toHaveCSS("opacity", "1");
     await expect(mat).toHaveCSS("animation-name", "none");
   };
   await page.goto("/");
@@ -202,6 +235,13 @@ test("the portrait frame fits the viewport and returns focus on close", async ({
   else await link.click();
   await checkFrame();
   await close.click();
+  await expect(dialog).toBeHidden();
+  await expect(link).toBeFocused();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await link.press("Enter");
+  await checkFrame();
+  expect(await dialog.evaluate((node) => node.getAnimations().length)).toBe(0);
+  await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(link).toBeFocused();
 

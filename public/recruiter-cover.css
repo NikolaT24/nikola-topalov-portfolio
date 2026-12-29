@@ -1,6 +1,5 @@
 .recruiter-cover {
   --cover-ink: #faf9ff;
-  --cover-copper: #ffc597;
   --lavender: #c3b4ff;
   --cover-muted: #b7b7cc;
   --edge: #beb9ef38;
@@ -159,7 +158,7 @@
 .recruiter-plate .about-reveal {
   --about-paper: var(--cover-ink);
   --about-accent: var(--lavender);
-  --controls-height: 4rem;
+  --controls-height: 88px;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -193,6 +192,15 @@
     0 0 0 6px #b6a8ff35,
     -12px 10px 68px #8765ff40,
     30px -20px 94px #6c85ff2e;
+}
+/* Let the cover provide the ambient light on touchscreens. Large blurred
+   shadows would otherwise repaint on every change in the frame radius. */
+@media screen and (pointer: coarse) {
+  .recruiter-plate .about-stage {
+    box-shadow:
+      0 0 0 5px #0e0c1eaa,
+      0 0 0 6px #b6a8ff35;
+  }
 }
 .recruiter-plate .about-reveal[data-enhanced] .about-stage::before,
 .recruiter-plate .cover-photo-link img {
@@ -238,46 +246,6 @@
 .recruiter-plate .about-biography {
   padding: clamp(1.1rem, 2.3vw, 2.2rem);
 }
-.recruiter-plate .about-reveal .about-controls {
-  order: 1;
-  align-self: center;
-  width: min(82%, 21rem);
-  padding: 1.25rem 0 0;
-  position: relative;
-  z-index: 3;
-}
-.recruiter-plate .about-reveal #about-toggle > span {
-  text-align: right;
-}
-.recruiter-plate .about-reveal #about-toggle svg {
-  grid-area: 1/2;
-}
-.recruiter-plate #about-progress::-webkit-slider-runnable-track {
-  height: 3px;
-  background: linear-gradient(
-    90deg,
-    var(--lavender) var(--about-progress),
-    #6f6a88 var(--about-progress)
-  );
-}
-.recruiter-plate #about-progress::-webkit-slider-thumb {
-  width: 30px;
-  height: 22px;
-  background: radial-gradient(circle, #c1afff 0 7.5px, transparent 8.5px);
-  border: 0;
-  box-shadow: none;
-  filter: drop-shadow(0 0 5px #a189ff75);
-  margin-top: -9.5px;
-  border-radius: 50%;
-}
-.recruiter-plate #about-progress::-moz-range-thumb {
-  border: 2px solid #d5c9ff;
-  background: #b6a4ff;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-}
-
 .recruiter-cover .results {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -419,9 +387,6 @@
   }
   .recruiter-plate {
     width: min(87%, 22rem);
-  }
-  .recruiter-plate .about-reveal .about-controls {
-    width: 94%;
   }
   .recruiter-plate .about-biography {
     padding: 1.05rem;

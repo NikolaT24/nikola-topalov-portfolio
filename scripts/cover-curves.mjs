@@ -53,3 +53,32 @@ export const sky = wrap(
     stars.map((star) => dot(...star)).join(""),
 );
 export const foreground = wrap(light + arc(true));
+
+// A grazing view of the cover orbit. Keep the line weights independent of screen width.
+const rim = "M0 74 C340 92 655 24 1000 38";
+const traces = Array.from(
+  { length: 10 },
+  (_, i) =>
+    `<path d="M0 ${66 - 3.2 * i} C335 ${110 - i * 1.7} 637 ${6 + i * 3} 1000 ${47 - i * 3.1}" opacity="${(0.42 - i * 0.031).toFixed(3)}" vector-effect="non-scaling-stroke"/>`,
+).join("");
+export const horizon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#0c0c14"/><stop offset=".76" stop-color="#221c44"/><stop offset="1" stop-color="#393066"/>
+  </linearGradient>
+  <radialGradient id="dawn" cx=".72" cy=".46" r=".45">
+    <stop stop-color="#ebe3ff"/><stop offset=".12" stop-color="#b8a5ff"/><stop offset=".36" stop-color="#8661f4" stop-opacity=".8"/><stop offset="1" stop-color="#35246c" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="mist" x2="0" y2="1">
+    <stop stop-color="#c1b2ff"/><stop offset=".62" stop-color="#e7e1ff"/><stop offset="1" stop-color="#eeeaff"/>
+  </linearGradient>
+  <linearGradient id="edge">
+    <stop stop-color="#8f86ed"/><stop offset=".35" stop-color="#d2caff"/><stop offset=".72" stop-color="white"/><stop offset="1" stop-color="#aaa0ff"/>
+  </linearGradient>
+</defs>
+<rect width="1000" height="100" fill="url(#mist)"/>
+<path d="${rim}V0H0Z" fill="url(#sky)"/>
+<path d="${rim}V0H0Z" fill="url(#dawn)"/>
+<g fill="none" stroke="url(#edge)" stroke-width=".75">${traces}
+<path d="${rim}" stroke-width="1.5" vector-effect="non-scaling-stroke"/></g>
+</svg>`;

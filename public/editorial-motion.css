@@ -257,3 +257,38 @@
     transform: scale(1.09);
   }
 }
+
+/* Only a single, pre-drawn horizon moves as the two sections meet. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes horizon-drift {
+      from {
+        transform: translateX(8%) scaleX(1.19);
+      }
+      to {
+        transform: translateX(-3%) scaleX(1.08);
+      }
+    }
+    #work::before {
+      animation: horizon-drift linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% exit 100%;
+    }
+  }
+  #work .index-head .editorial-enter {
+    --entrance-travel: 16px;
+    --entrance-opacity: 0.55;
+    animation-duration: 580ms;
+  }
+  #work .filters.editorial-enter {
+    --entrance-travel: 9px;
+    --entrance-opacity: 0.72;
+    animation-duration: 490ms;
+  }
+  #work .row-outcome.editorial-enter {
+    pointer-events: none;
+    --entrance-travel: 10px;
+    --entrance-opacity: 0.78;
+    animation-duration: 430ms;
+  }
+}

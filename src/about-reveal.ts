@@ -6,21 +6,28 @@ function ease(start: number, end: number, value: number) {
   return x * x * (3 - 2 * x);
 }
 
-type Grain = { color: string; release: number; driftX: number; driftY: number };
-type GrainRow = { start: number; grains: Grain[] };
-type Screen = { raster: HTMLCanvasElement; rows: GrainRow[]; touch: boolean };
-const sweep = 0.53;
-const scatter = 0.055;
+type Grain = {
+  color: number;
+  x: number;
+  y: number;
+  release: number;
+  driftX: number;
+  driftY: number;
+};
+type Screen = {
+  cell: number;
+  grains: Grain[];
+  frame: ImageData;
+  pixels: Uint32Array;
+};
 const flightTime = 0.205;
 
-/** Sample the responsive image using the same 50% 7% cover crop as the photograph. */
+/** Match the 50% 7% cover crop and apply the photograph's tint once. */
 function sample(
   image: HTMLImageElement,
   width: number,
   height: number,
 ): Screen | null {
-  // Keep the original photo sharp. Only the brief dissolve uses a coarser
-  // grid on touch screens, where thousands of small fills can miss a frame.
   const touch = matchMedia("(pointer: coarse)").matches;
   const columns = Math.min(
     touch ? 64 : 96,
@@ -41,37 +48,47 @@ function sample(
   );
   const w = image.naturalWidth * scale,
     h = image.naturalHeight * scale;
+  reader.filter = "saturate(0.79) contrast(1.055)";
   reader.drawImage(image, (columns - w) / 2, (count - h) * 0.07, w, h);
-  const pixels = reader.getImageData(0, 0, columns, count).data;
+  const colors = new Uint32Array(
+    reader.getImageData(0, 0, columns, count).data.buffer,
+  );
   let seed = 0x692cf;
   function noise() {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
     return seed / 4294967296;
   }
-  const rows: GrainRow[] = [];
+  // The actual photo stays at full resolution. The dissolve needs only a
+  // handful of substeps per grain, independent of screen pixel density.
+  const cell = touch ? 6 : 5;
+  const frame = new ImageData(columns * cell, count * cell);
+  const grains: Grain[] = [];
   for (let y = 0; y < count; y++) {
     const v = (y + 0.5) / count;
     const start = 0.106 + 0.084 * (1 - v) + 0.032 * Math.sin(2 * Math.PI * v);
-    const grains: Grain[] = [];
     for (let x = 0; x < columns; x++) {
-      const i = 4 * (y * columns + x);
       grains.push({
-        color: `rgb(${pixels[i]},${pixels[i + 1]},${pixels[i + 2]})`,
-        release: start + sweep * (1 - (x + 0.5) / columns) + scatter * noise(),
-        driftX: 0.02 + 0.063 * noise(),
-        driftY: (noise() - 0.6) * 0.085,
+        color: colors[y * columns + x],
+        x: x * cell,
+        y: y * cell,
+        release: start + 0.53 * (1 - (x + 0.5) / columns) + 0.055 * noise(),
+        driftX: (0.02 + 0.063 * noise()) * frame.width,
+        driftY: (noise() - 0.6) * 0.085 * frame.height,
       });
     }
-    rows.push({ start, grains });
   }
-  return { raster, rows, touch };
+  return { cell, grains, frame, pixels: new Uint32Array(frame.data.buffer) };
 }
 
-/** Still cells are drawn in strips; only the moving front needs individual grains. */
+/** Reuse one small pixel buffer for the entire drag. Each frame has one
+ * canvas upload instead of thousands of fillStyle changes and draw calls. */
 function portraitScreen(canvas: HTMLCanvasElement, image: HTMLImageElement) {
   let screen: Screen | null = null;
   let context: CanvasRenderingContext2D | null = null;
   let disabled = false;
+  // Both views share storage so the alpha byte is independent of byte order.
+  const rgba = new Uint8ClampedArray(4);
+  const packed = new Uint32Array(rgba.buffer);
   function draw(progress: number) {
     if (disabled || !image.complete || !image.naturalWidth) return false;
     try {
@@ -88,73 +105,38 @@ function portraitScreen(canvas: HTMLCanvasElement, image: HTMLImageElement) {
           disabled = true;
           return false;
         }
-        const scale = Math.min(
-          screen.touch ? 1.5 : 2,
-          devicePixelRatio || 1,
-          960 / rect.width,
-          1200 / rect.height,
-        );
-        canvas.width = Math.max(1, Math.round(rect.width * scale));
-        canvas.height = Math.max(1, Math.round(rect.height * scale));
-        context.imageSmoothingEnabled = false;
+        canvas.width = screen.frame.width;
+        canvas.height = screen.frame.height;
       }
-      const { raster, rows } = screen;
-      const width = canvas.width,
-        height = canvas.height;
-      const cw = width / raster.width,
-        ch = height / raster.height;
-      context.clearRect(0, 0, width, height);
-      for (let y = 0; y < rows.length; y++) {
-        const row = rows[y];
-        // Beyond either bound every cell is known to be fully intact or gone.
-        const bound = (age: number) =>
-          Math.min(
-            raster.width,
-            Math.max(
-              0,
-              Math.floor(raster.width * (1 - (age - row.start) / sweep) + 0.5),
-            ),
-          );
-        const intact = bound(progress),
-          last = bound(progress - scatter - flightTime);
-        const top = Math.round(y * ch),
-          bottom = Math.round((y + 1) * ch);
-        context.globalAlpha = 1;
-        if (intact)
-          context.drawImage(
-            raster,
-            0,
-            y,
-            intact,
-            1,
-            0,
-            top,
-            Math.round(intact * cw),
-            bottom - top,
-          );
-        for (let x = intact; x < last; x++) {
-          const grain = row.grains[x];
-          const flight = bounded((progress - grain.release) / flightTime);
-          if (flight === 1) continue;
-          const size = 1 - ease(0, 1, flight);
-          const left = Math.round(x * cw),
-            cellW = Math.round((x + 1) * cw) - left;
-          const cellH = bottom - top;
-          context.fillStyle = grain.color;
-          context.globalAlpha = 1 - ease(0.35, 1, flight);
-          context.fillRect(
-            left +
-              0.5 * (1 - size) * cellW +
-              flight * flight * width * grain.driftX,
-            top +
-              0.5 * (1 - size) * cellH +
-              flight * flight * height * grain.driftY,
-            size * cellW,
-            size * cellH,
-          );
+      const { cell, grains, frame, pixels } = screen;
+      const { width, height } = frame;
+      pixels.fill(0);
+      for (let i = 0; i < grains.length; i++) {
+        const grain = grains[i];
+        if (progress >= grain.release + flightTime) continue;
+        let { x, y, color } = grain;
+        let size = cell;
+        if (progress > grain.release) {
+          const flight = (progress - grain.release) / flightTime;
+          size = Math.round(cell * (1 - ease(0, 1, flight)));
+          if (size === 0) continue;
+          const inset = (cell - size) / 2;
+          x += Math.round(inset + flight * flight * grain.driftX);
+          y += Math.round(inset + flight * flight * grain.driftY);
+          if (x >= width || y >= height || y + size <= 0) continue;
+          packed[0] = color;
+          rgba[3] = 255 * (1 - ease(0.35, 1, flight));
+          color = packed[0];
+        }
+        const right = Math.min(width, x + size);
+        const bottom = Math.min(height, y + size);
+        for (let row = Math.max(y, 0); row < bottom; row++) {
+          const offset = row * width;
+          for (let column = x; column < right; column++)
+            pixels[offset + column] = color;
         }
       }
-      context.globalAlpha = 1;
+      context.putImageData(frame, 0, 0);
       return true;
     } catch {
       disabled = true;
@@ -173,6 +155,7 @@ export function mountAboutReveal() {
   const root = document.querySelector<HTMLElement>("#about-reveal");
   if (!root || root.hasAttribute("data-enhanced")) return;
   const slider = root.querySelector<HTMLInputElement>("#about-progress")!;
+  const track = root.querySelector<HTMLElement>(".about-track")!;
   const toggle = root.querySelector<HTMLButtonElement>("#about-toggle")!;
   const sheet = root.querySelector<HTMLDetailsElement>("#about-fallback")!;
   const biography = root.querySelector<HTMLElement>("#about-biography")!;
@@ -228,6 +211,7 @@ export function mountAboutReveal() {
       String(ease(0.58, 0.93, progress)),
     );
     root!.style.setProperty("--about-progress", progress * 100 + "%");
+    track.style.setProperty("--about-fraction", String(progress));
     root!.style.setProperty(
       "--cover-turn",
       String(reduced.matches ? 0 : -14 * progress),
@@ -276,7 +260,7 @@ export function mountAboutReveal() {
     destination = to;
     const start = progress;
     const began = performance.now();
-    const duration = reduced.matches ? 0 : 650 * Math.abs(to - start);
+    const duration = reduced.matches ? 0 : 520 * Math.abs(to - start);
     function tick(now: number) {
       const elapsed = duration ? bounded((now - began) / duration) : 1;
       progress = start + (to - start) * ease(0, 1, elapsed);
@@ -376,9 +360,24 @@ export function mountPortrait() {
   // Start the full print on intent, without delaying a tap or downloading it
   // for every visitor who scrolls past the portrait.
   const full = get<HTMLImageElement>("img", dialog);
+  const preview = get<HTMLImageElement>("img", original);
   function prepare() {
-    if (full.loading === "lazy") full.loading = "eager";
+    if (full.loading !== "lazy") return;
+    // Fill the frame from the responsive image already on screen while the
+    // studio original loads. Both versions use the same uncropped photograph.
+    if (preview.currentSrc && preview.currentSrc !== full.src) {
+      full.style.backgroundImage = `url("${preview.currentSrc}")`;
+      full.addEventListener(
+        "error",
+        () => {
+          full.src = preview.currentSrc;
+        },
+        { once: true },
+      );
+    }
+    full.loading = "eager";
   }
+  original.addEventListener("pointerdown", prepare, { once: true });
   original.addEventListener("pointerenter", (event) => {
     if (event.pointerType === "mouse") prepare();
   });

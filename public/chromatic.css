@@ -102,7 +102,33 @@
     --index-ink: var(--sheet-text);
     --index-rule: var(--sheet-rule);
     --index-muted: var(--sheet-muted);
-    background: var(--sheet-white);
+    --horizon-height: clamp(5.5rem, 11vw, 11rem);
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding-top: calc(var(--horizon-height) + clamp(0.9rem, 2.4vw, 2.8rem));
+    background: linear-gradient(
+      #eeeaff var(--horizon-height),
+      var(--sheet-white) calc(var(--horizon-height) + 15rem)
+    );
+  }
+  #work::before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    height: calc(var(--horizon-height) + 1px);
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        circle at 72% 34%,
+        white 0 1.6px,
+        #efeaffcc 2px,
+        #c0aaff70 4px,
+        transparent 12px
+      ),
+      url("/media/horizon.svg") center/100% 100% no-repeat,
+      linear-gradient(var(--night), #eeeaff);
   }
   #work .index-head h2 em {
     color: var(--iris);
@@ -110,8 +136,35 @@
   #work .filters button:hover {
     background: #e9e4f4;
   }
+  #work .filters {
+    position: relative;
+    isolation: isolate;
+    padding: 4px;
+    background: #ffffff92;
+    border-color: #ccc6e0;
+    box-shadow: inset 0 1px 2px #37236608;
+  }
   #work .filters button[aria-pressed="true"] {
     background: var(--panel);
+  }
+  #work .filters button:has(.filter-ink) {
+    background: transparent;
+  }
+  #work .filters button {
+    position: relative;
+  }
+  #work .filter-ink {
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    border-radius: 2rem;
+    pointer-events: none;
+    z-index: -1;
+    background: linear-gradient(115deg, #392d63, #211c35);
+    box-shadow: 0 2px 6px #30225120;
+  }
+  #work .row-stack {
+    text-wrap: balance;
   }
   #work .work-detail-link {
     color: var(--iris);

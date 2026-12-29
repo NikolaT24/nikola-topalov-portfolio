@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import { deflateSync, zipSync, unzipSync, strToU8 } from "fflate";
 import { stationStyles } from "./atlas.mjs";
-import { sky, foreground } from "./cover-curves.mjs";
+import { sky, foreground, horizon } from "./cover-curves.mjs";
 import { parallaxPage } from "./parallax.mjs";
 import { keyframePage } from "./keyframe.mjs";
 import { accentMirrorPage } from "./accentmirror.mjs";
@@ -179,6 +179,7 @@ delete assets["/recruiter-cover.css"];
 delete assets["/home-languages.css"];
 delete assets["/about-reveal.css"];
 asset("/media/sky.svg", sky, types[".svg"]);
+asset("/media/horizon.svg", horizon, types[".svg"]);
 asset("/media/orbit.svg", foreground, types[".svg"]);
 // Keep each experiment's styles on the data structures route.
 asset(

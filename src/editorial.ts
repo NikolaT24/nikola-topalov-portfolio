@@ -85,10 +85,36 @@ export function mountProjectIndex() {
       if (event.pointerType !== "touch") pointAt(row);
     });
   }
+  // Move one background between the actual buttons. No positions are cached
+  // across a locale change, font swap, or line wrap.
+  const ink = document.createElement("span");
+  ink.className = "filter-ink";
+  ink.setAttribute("aria-hidden", "true");
+  filters[0].append(ink);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function slideTo(control: HTMLButtonElement) {
+    if (ink.parentElement === control) return;
+    const before = ink.getBoundingClientRect();
+    const after = control.getBoundingClientRect();
+    ink.getAnimations?.().forEach((a) => a.cancel());
+    control.append(ink);
+    if (reduce.matches || !after.width || Math.abs(before.top - after.top) > 2)
+      return;
+    ink.animate?.(
+      [
+        {
+          transform: `translateX(${before.left - after.left}px) scaleX(${before.width / after.width})`,
+        },
+        { transform: "none" },
+      ],
+      { duration: 280, easing: "cubic-bezier(.22,1,.36,1)" },
+    );
+  }
   for (const control of filters)
     control.addEventListener("click", () => {
       pointerAt = NaN;
       const group = control.dataset.filter!;
+      slideTo(control);
       for (const item of filters)
         item.setAttribute("aria-pressed", String(item === control));
       const visible = rows.filter((row) => {
@@ -124,6 +150,7 @@ export function mountEntrances(): void {
         if (
           preference.matches ||
           (!spread.matches && node.matches(".index-link")) ||
+          (spread.matches && node.matches(".row-outcome")) ||
           document.visibilityState === "hidden" ||
           entry.boundingClientRect.top < innerHeight * 0.55 ||
           node.matches(":target") ||
@@ -137,9 +164,14 @@ export function mountEntrances(): void {
     { rootMargin: "0px 0px 20px 0px" },
   );
   for (const node of all(
-    "[data-reveal], .index-link, .profile-section .bio, .profile-academic > li, .profile-evidence, #notebook-title, .notebook-row, .bench-intro h2, .lab-section .section-title, .map-section h2, .lab-chapter h2, .case-section h2, .contact-grid h2",
+    "[data-reveal], #work .filters, .index-link, .row-outcome, .profile-section .bio, .profile-academic > li, .profile-evidence, #notebook-title, .notebook-row, .bench-intro h2, .lab-section .section-title, .map-section h2, .lab-chapter h2, .case-section h2, .contact-grid h2",
   )) {
-    if (!spread.matches && node.matches(".index-link")) continue;
+    if (
+      spread.matches
+        ? node.matches(".row-outcome")
+        : node.matches(".index-link")
+    )
+      continue;
     // Nodes in a closed notebook have no box until the reader opens it.
     if (
       !node.getClientRects().length ||

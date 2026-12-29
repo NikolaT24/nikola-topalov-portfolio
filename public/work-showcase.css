@@ -550,3 +550,26 @@
     animation: editorial-arrive 0.25s var(--ease);
   }
 }
+@media screen and (max-width: 840px), screen and (hover: none) {
+  #work .index-thumb {
+    border: 0;
+    border-radius: 1.05rem;
+    box-shadow: 0 8px 26px -16px #2f1e6054;
+  }
+  #work .index-row:nth-child(1 of :not([hidden])) .index-link {
+    padding-top: 0;
+  }
+  #work .index-rows {
+    border-top: 0;
+  }
+  #work .row-stack {
+    font-size: clamp(0.78rem, 3.3vw, 0.875rem);
+    margin-bottom: 0.45rem;
+  }
+}
+@media screen and (max-width: 560px) {
+  #work .index-head {
+    gap: 1.05rem;
+    margin-bottom: 1.4rem;
+  }
+}
