@@ -92,7 +92,7 @@ test.describe("interactive portrait", () => {
 
   test("the slider starts and finishes at the edges of the portrait", async ({
     page,
-  }) => {
+  }, testInfo) => {
     await page.goto("/");
     const slider = page.locator("#about-progress");
     const track = page.locator(".about-track");
@@ -107,13 +107,21 @@ test.describe("interactive portrait", () => {
       track.evaluate(
         (node) => new DOMMatrix(getComputedStyle(node, "::after").transform).a,
       );
-    for (const edge of [1, 0]) {
-      await page.mouse.click(
-        stage.x + edge * stage.width,
-        bar.y + bar.height / 2,
-      );
-      await expect(slider).toHaveValue(String(edge * 100));
-      await expect.poll(fill).toBe(edge);
+    // Exercise both the exact boundary and the last pixel inside the rail.
+    for (const inset of [0, 1]) {
+      for (const edge of [1, 0]) {
+        const x = stage.x + (edge ? stage.width - inset : inset);
+        const y = bar.y + bar.height / 2;
+        if (inset && testInfo.project.use.hasTouch)
+          await page.touchscreen.tap(x, y);
+        else await page.mouse.click(x, y);
+        await expect(slider).toHaveValue(String(edge * 100));
+        await expect.poll(fill).toBe(edge);
+        await expect(page.locator("#about-reveal")).toHaveAttribute(
+          "data-phase",
+          edge ? "biography" : "portrait",
+        );
+      }
     }
   });
 

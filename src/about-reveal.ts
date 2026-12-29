@@ -171,6 +171,7 @@ export function mountAboutReveal() {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const percent = new Intl.NumberFormat(document.documentElement.lang, {
     style: "percent",
+    maximumFractionDigits: 1,
   });
   const screen = portraitScreen(canvas, image);
   let progress = sheet.open ? 1 : 0;
@@ -219,7 +220,7 @@ export function mountAboutReveal() {
     const phase =
       progress === 0 ? "portrait" : progress === 1 ? "biography" : "dissolve";
     if (root!.dataset.phase !== phase) root!.dataset.phase = phase;
-    // A native drag owns the thumb. Write back only during button playback.
+    // During playback the button drives the native thumb.
     if (destination !== undefined)
       slider.value = String(Math.round(progress * 1000) / 10);
     slider.setAttribute(
@@ -296,7 +297,14 @@ export function mountAboutReveal() {
   slider.addEventListener("pointerdown", () => {
     if (destination !== undefined) scrub();
   });
-  slider.addEventListener("input", scrub);
+  slider.addEventListener("input", () => {
+    // Native range controls round fractional track coordinates. Snap the
+    // outermost pixels without losing the first 1% keyboard step.
+    const value = slider.valueAsNumber;
+    if (value > 0 && value <= 0.6) slider.valueAsNumber = 0;
+    if (value < 100 && value >= 99.4) slider.valueAsNumber = 100;
+    scrub();
+  });
   root.addEventListener("keydown", (event) => {
     // Finish the transition before the browser chooses the next tab stop.
     // Otherwise focus can land on the outgoing link just as it becomes inert.
