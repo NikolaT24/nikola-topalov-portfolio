@@ -1,14 +1,17 @@
 import { test, expect } from "./fixture.mjs";
 
-test("the first tap after entering the résumé opens the preview", async ({
-  page,
-}) => {
-  await page.goto("/#profile");
-  await page.getByRole("link", { name: "Read résumé", exact: true }).click();
-  await page.locator(".cv-inner .cv-switch").click();
-  await expect(page.locator("#preview")).toBeVisible();
-  await expect(page).toHaveURL(/\/resume\/#preview$/);
-});
+for (const reducedMotion of ["reduce", "no-preference"]) {
+  test(`the first tap after entering the résumé opens the preview (motion preference: ${reducedMotion})`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/#profile");
+    await page.getByRole("link", { name: "Read résumé", exact: true }).click();
+    await page.locator(".cv-inner .cv-switch").click();
+    await expect(page.locator("#preview")).toBeVisible();
+    await expect(page).toHaveURL(/\/resume\/#preview$/);
+  });
+}
 
 for (const language of ["en", "de"]) {
   test(

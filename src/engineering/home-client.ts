@@ -19,6 +19,7 @@ export function mountHomeBench() {
   const links = all<HTMLAnchorElement>("[data-home-study]");
   const display = get("#home-readout");
   const announcement = get("#home-announce");
+  display.innerHTML = homeBoard(current, option);
 
   async function update() {
     const version = ++revision;

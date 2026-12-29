@@ -519,3 +519,40 @@ test("using a command from the portrait closes the photograph and exposes the de
   await expect(page.locator("dialog[open]")).toHaveCount(0);
   await expect(page.locator("#contact .mail-link")).toBeInViewport();
 });
+
+test("the introduction links directly to the project evidence and contact details in both languages", async ({
+  page,
+}) => {
+  for (const prefix of ["", "/de"]) {
+    await page.goto(prefix + "/");
+    const cover = page.locator(".recruiter-cover");
+    const evidence = cover.locator(".results a");
+    await expect(evidence.locator("strong")).toHaveText(
+      prefix ? ["+107", "94,6×", "4.096"] : ["+107", "94.6×", "4,096"],
+    );
+    const routes = [
+      "paper-trail/#contracts",
+      "eventy/#performance",
+      "keyframe/#experiment",
+    ];
+    for (const [index, path] of routes.entries()) {
+      await expect(evidence.nth(index)).toHaveAttribute(
+        "href",
+        prefix + "/work/" + path,
+      );
+    }
+    await expect(page.locator("#work .repo")).toHaveCount(8);
+    const contacts = ".contact-links a";
+    const links = await cover
+      .locator(contacts)
+      .evaluateAll((anchors) => anchors.map((a) => a.href));
+    expect(links).toHaveLength(3);
+    await page.goto(prefix + "/linkedin/");
+    await expect(page.locator("script")).toHaveCount(0);
+    expect(
+      await page
+        .locator("#overview " + contacts)
+        .evaluateAll((anchors) => anchors.map((a) => a.href)),
+    ).toEqual(links);
+  }
+});

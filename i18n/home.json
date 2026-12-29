@@ -1,10 +1,11 @@
 [
+  ["I build search tools in TypeScript and Python, write desktop apps in Java and C++, and test services on Kubernetes.", "", "Ich entwickle Suchwerkzeuge in TypeScript und Python, schreibe Desktopanwendungen in Java und C++ und teste Dienste auf Kubernetes."],
   ["Technical notebook", "Технически записки", "Technisches Notizbuch"],
   ["Who gets the last seat when two requests arrive together?", "Кой получава последното място, когато две заявки пристигнат едновременно?", "Wer bekommt den letzten Platz, wenn zwei Anfragen gleichzeitig eintreffen?"],
   ["Follow an API request or see how AccentMirror tracks your pitch.", "", "Verfolgen Sie eine API-Anfrage oder sehen Sie, wie AccentMirror Ihre Tonhöhe misst."],
   ["Why does a tilted circle look like an ellipse on camera?", "Защо наклонената окръжност изглежда като елипса на снимка?", "Warum erscheint ein schräg gehaltener Kreis auf dem Foto als Ellipse?"],
-  ["Nikola Topalov, software engineering student and former SAP Business Network intern. Explore UK procurement search and compare 30-day retail forecasts.", "", "Nikola Topalov, Student der Softwaretechnik und ehemaliger Praktikant bei SAP Business Network. Vergleichen Sie Suchverfahren für britische Ausschreibungen und 30-Tage-Prognosen im Handel."],
-  ["Nikola Topalov — Software Engineering & Client Applications", "Никола Топалов — Софтуерно инженерство и клиентски приложения", "Nikola Topalov – Software Engineering und Client-Anwendungen"],
+  ["Nikola Topalov, software engineering student at Sofia University and former SAP intern. Explore my work in search, distributed systems and computational geometry.", "", "Nikola Topalov, Student der Softwaretechnik an der Universität Sofia und ehemaliger SAP-Praktikant. Projekte zu Suchmaschinen, verteilten Systemen und algorithmischer Geometrie."],
+  ["Nikola Topalov — Software Engineering, Search & Distributed Systems", "Никола Топалов — Софтуерно инженерство и клиентски приложения", "Nikola Topalov – Softwareentwicklung, Suche und verteilte Systeme"],
   ["Explore Nikola Topalov’s software engineering work. Retry a timed-out purchase order, test a document search against its evidence, or replay a C++ benchmark.", "Разгледайте софтуерните проекти на Никола Топалов. Повторете заявка за поръчка след изгубен отговор, проверете търсене по документи или възпроизведете тест за производителност на C++.", "Softwareprojekte von Nikola Topalov: eine Bestellung nach einem Timeout wiederholen, eine Belegsuche auf die Probe stellen oder einen C++-Benchmark nachvollziehen."],
   ["Software engineering student", "Студент по софтуерно инженерство", "Student der Softwaretechnik"],
   ["Sofia University", "Софийски университет", "Universität Sofia"],
@@ -361,7 +362,7 @@
   ["Portrait to biography", "От портрета към биографията", "Vom Porträt zur Biografie"],
   ["Show portrait", "Покажи портрета", "Porträt zeigen"],
   ["How I work", "Как работя", "Wie ich arbeite"],
-  ["I taught projective geometry at Sofia University. Tilt the sheet in my camera demo and its circle becomes an ellipse. The overhead view shows why.", "Като хоноруван асистент по геометрия в Софийския университет водех упражнения по проективна геометрия. Наклонете листа в моята симулация и окръжността ще изглежда като елипса. Погледът отгоре показва защо.", "Ich habe an der Universität Sofia projektive Geometrie gelehrt. In meiner Simulation zeigt die Draufsicht, warum ein Kreis im Kamerabild zur Ellipse wird."],
-  ["I built my invoice checker around two views, too. The buyer sees two extra units on the bill. The engineer can replay the exact request.", "Приложението ми за проверка на фактури също има два изгледа. Купувачът вижда двете бройки в повече. Инженерът може да повтори същата заявка.", "Bei der Rechnungsprüfung sieht der Einkauf, dass zwei Stück zu viel berechnet wurden. Die Entwicklung kann die API-Anfrage wiederholen."],
+  ["In geometry class, I often drew the same problem from two angles.", "Като хоноруван асистент по геометрия в Софийския университет водех упражнения по проективна геометрия. Наклонете листа в моята симулация и окръжността ще изглежда като елипса. Погледът отгоре показва защо.", "In meinen Geometrieübungen zeichnete ich dieselbe Aufgabe oft aus zwei Blickwinkeln."],
+  ["In my invoice checker, the buyer sees two extra units. The engineer can replay the request.", "Приложението ми за проверка на фактури също има два изгледа. Купувачът вижда двете бройки в повече. Инженерът може да повтори същата заявка.", "In meiner Anwendung sieht der Einkauf zwei zu viel berechnete Artikel. Das IT-Team kann die Anfrage wiederholen."],
   ["View my experience", "Вижте опита ми", "Mein Werdegang"]
 ]

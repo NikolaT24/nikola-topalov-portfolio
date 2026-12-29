@@ -23,6 +23,7 @@ function profile() {
   <div class="wrap profile-grid">
     <div class="bio">
       <h2 id="experience-title">Experience</h2>
+      <p class="toolkit">I build search tools in TypeScript and Python, write desktop apps in Java and C++, and test services on Kubernetes.</p>
       <div class="actions"><a class="text-link" href="/resume/">Read résumé</a><a class="text-link" href="${resumePath}" download>${icon("download")}Download résumé</a></div>
     </div>
     <div class="profile-history">
@@ -69,9 +70,9 @@ function notebook() {
 }
 export function home() {
   return page({
-    title: "Nikola Topalov — Software Engineering & Client Applications",
+    title: "Nikola Topalov — Software Engineering, Search & Distributed Systems",
     description:
-      "Nikola Topalov, software engineering student and former SAP Business Network intern. Explore UK procurement search and compare 30-day retail forecasts.",
+      "Nikola Topalov, software engineering student at Sofia University and former SAP intern. Explore my work in search, distributed systems and computational geometry.",
     active: "Overview",
     body: `<main id="main">${opening()}${workIndex()}${profile()}${notebook()}</main>`,
   });

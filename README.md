@@ -2,7 +2,9 @@
 
 [Live portfolio](https://nikolatopalov.com/) · [Deutsch](https://nikolatopalov.com/de/) · [Résumé](https://nikolatopalov.com/resume/) · [Lebenslauf](https://nikolatopalov.com/de/resume/) · [Source downloads](https://nikolatopalov.com/files/) · [Build and tests](https://github.com/NikolaT24/nikola-topalov-portfolio/actions/workflows/ci.yml) · [License and reuse](#license-and-reuse)
 
-[![Nikola Topalov’s portfolio with a bilingual search example and interactive portrait](https://raw.githubusercontent.com/NikolaT24/nikola-topalov-portfolio/main/docs/portfolio.jpg)](https://nikolatopalov.com/)
+[![Nikola Topalov, software engineering student at Sofia University](public/media/social-cover.jpg)](https://nikolatopalov.com/)
+
+I build search engines and test distributed systems. My portfolio lets you [compare search results](https://nikolatopalov.com/work/paper-trail/#contracts), [inspect a C++ benchmark](https://nikolatopalov.com/work/eventy/#performance) and [replay a Kubernetes credential rotation](https://nikolatopalov.com/work/keyframe/#experiment) in English or German.
 
 **Why is the invoice €49 too high?** The buyer ordered 12 units and the supplier billed 14 at €24.50 each. In [Paper Trail](https://nikolatopalov.com/work/paper-trail/#decision), add a credit note or remove the signed receipt. Watch which findings change and which documents still support them.
 
@@ -20,8 +22,7 @@ I built this portfolio around questions you can investigate yourself. Each exper
 | When does a purchase count beat a trained model? | [Resize the customer shortlist](https://nikolatopalov.com/work/data-mining/) | [Holdout results](scripts/forecast-results.json) |
 | Can rounding erase a left turn? | [Edit three points](https://nikolatopalov.com/engineering/precision/) | [Exact orientation test](src/engineering/precision.ts) |
 
-## Four results you can reproduce
-
+## Five projects you can explore
 
 **AccentMirror.** [Try the microphone](https://nikolatopalov.com/accentmirror/) or [open the full project](https://github.com/NikolaT24/AccentMirror). Read a question in English and switch between two versions of the same Bulgarian voice to hear how the pitch changes. The browser processes the audio locally and discards it when you clear the recording or leave the page.
 

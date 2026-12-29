@@ -42,7 +42,7 @@ export const projects: Project[] = [
     challenge:
       "The Java line-intersection method returns a point or an empty Optional. The browser companion goes one step further and distinguishes parallel from coincident lines. It tests the determinants of the supplied coefficients exactly, so a nearly parallel pair can still have a unique intersection.",
     testing:
-      "All 36 JUnit tests pass. One test shuffles 100 sets of points and checks that every hull stays the same. Others cover repeated points, collinear inputs, line intersections and malformed coordinates.",
+      "All 48 JUnit tests pass. One test shuffles 100 sets of points and checks that every hull stays the same. Others cover repeated points, collinear inputs, line intersections and malformed coordinates.",
     stages: [
       ["Model", "Seven types encode the geometric objects."],
       [

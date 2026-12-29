@@ -159,6 +159,7 @@ test.describe("printed fallback", () => {
     await expect(
       work.getByRole("group", { name: "Filter projects" }),
     ).toHaveCount(0);
+    await work.locator(".invoice-demo summary").click();
     await expect(
       work.getByRole("link", { name: "Investigate the €49 discrepancy" }),
     ).toHaveAttribute("href", "/work/paper-trail/#decision");

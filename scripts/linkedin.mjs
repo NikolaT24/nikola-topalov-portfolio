@@ -1,4 +1,11 @@
-import { email, github, phone, phoneHref, resumePath } from "../src/catalog.ts";
+import {
+  email,
+  github,
+  linkedin,
+  phone,
+  phoneHref,
+  resumePath,
+} from "../src/catalog.ts";
 import {
   chooseLanguage,
   languageNames,
@@ -14,14 +21,14 @@ const copy = {
     last: "Topalov",
     role: "Software engineering student",
     intro:
-      "I study software engineering at Sofia University. I build search tools for procurement records and test forecasting models on retail data. My SAP Business Network internship introduced me to SAP Joule.",
+      "I build search engines and test distributed systems. I study at Sofia University, where I taught geometry. I also interned at SAP.",
     check: "Try the e-invoice check",
     portfolio: "Full portfolio",
     resume: "Read résumé",
     download: "Download PDF",
     feature: "How often is the first result right?",
     scenario: (n) =>
-      `I searched ${n(contracts.descriptions)} UK tender descriptions using ${n(contracts.test)} titles set aside for testing. I trained a gradient boosting model to rerank BM25 matches. I checked the first match against both the procurement ID and the award amount.`,
+      `I indexed ${n(contracts.descriptions)} UK tenders. In ${n(contracts.test)} test searches, my model put the right contract first ${n(contracts.reranked.exact - contracts.bm25.exact)} more times than BM25 alone.`,
     reranked: "BM25 + reranking",
     replay: "Inspect the matches and misses",
     work: "More of my work",
@@ -45,14 +52,14 @@ const copy = {
     last: "Topalov",
     role: "Student der Softwaretechnik",
     intro:
-      "Ich studiere Softwaretechnik an der Universität Sofia. Ich entwickle Suchfunktionen für Vergabedaten und teste Prognosemodelle mit Daten aus dem Einzelhandel. Während meines Praktikums im Support für SAP Business Network lernte ich SAP Joule kennen.",
+      "Ich entwickle Suchmaschinen und teste verteilte Systeme. An der Universität Sofia studiere ich Softwaretechnik und war Tutor für Geometrie. Bei SAP habe ich ein Praktikum absolviert.",
     check: "E-Rechnung prüfen",
     portfolio: "Gesamtes Portfolio",
     resume: "Lebenslauf lesen",
     download: "PDF herunterladen",
     feature: "Wie oft stimmt der erste Treffer?",
     scenario: (n) =>
-      `Für den Test suchte ich mit ${n(contracts.test)} Titeln in ${n(contracts.descriptions)} britischen Ausschreibungen. Für die Neusortierung der BM25-Treffer habe ich ein Gradient-Boosting-Modell trainiert. Beim ersten Treffer prüfte ich sowohl die Verfahrenskennung als auch den Auftragswert.`,
+      `Ich habe ${n(contracts.descriptions)} britische Ausschreibungen indexiert. In ${n(contracts.test)} Testanfragen lieferte mein Modell ${n(contracts.reranked.exact - contracts.bm25.exact)} richtige Ersttreffer mehr als BM25 allein.`,
     reranked: "BM25 + Reranking",
     replay: "Treffer und Fehler ansehen",
     work: "Weitere Projekte",
@@ -157,16 +164,14 @@ const sectionLinks = {
   },
 };
 const editionPath = (lang) => localizedPath("/linkedin/", lang);
-const arrow = '<span class="arrow" aria-hidden="true">→</span>';
-
 const styles = `
 * { box-sizing: border-box }
-:root { color-scheme: light; --paper: #f7f5ef; --ink: #242328; --muted: #565456; --rule: #cecac1; --night: #292536; --accent: #ffce80 }
+:root { color-scheme: dark; --paper: #0c0c14; --ink: #faf9ff; --muted: #c5c3d6; --rule: #3a384d; --night: #1c192e; --accent: #c3b4ff }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.48 system-ui, sans-serif }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em }
-a:focus-visible { outline: 3px solid #865010; outline-offset: 3px }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
 a:hover { text-decoration: underline }
-.skip { position: absolute; left: .6rem; top: -6rem; padding: .6rem; background: white; z-index: 1 }
+.skip { position: absolute; left: .6rem; top: -6rem; padding: .6rem; background: var(--night); z-index: 1 }
 .skip:focus { top: .6rem }
 .section-jump { display: none; padding-block: 1.25rem; border-bottom: 1px solid var(--rule) }
 .section-jump:target { display: block }
@@ -186,43 +191,50 @@ a:hover { text-decoration: underline }
 .opening { display: grid; gap: 1.15rem; padding-block: 1.6rem 1.55rem; align-items: center }
 h1, h2, h3, p, dl, dd { margin: 0 }
 h1 { font: 500 clamp(2.6rem, 10.1vw, 5.3rem)/1.02 system-ui, sans-serif; letter-spacing: -.075em }
-h1 em { font: italic 1.04em/1 Georgia, serif; letter-spacing: -.055em }
-.role { margin-bottom: .45rem; font-size: .9rem; font-weight: 600; color: var(--muted) }
-.intro { max-width: 39ch; margin-top: .75rem; color: #454146 }
-.links { gap: .1rem .7rem; flex-wrap: wrap; margin-top: .65rem }
+h1 em { color:var(--accent); font: italic 1.04em/1 Georgia, serif; letter-spacing: -.055em }
+.bio {display:flex;align-items:center;gap:1rem}
+.bio img {width:clamp(4rem,19vw,5.6rem); height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 7%;border:1px solid var(--accent);border-radius:50%;box-shadow:0 0 26px #8f6aff42}
+.bio h1 {font-size:clamp(1.95rem,8.35vw,4.35rem);text-wrap:balance}
+.role { margin-bottom: .3rem; font-size: .9rem; font-weight: 550; color: var(--accent) }
+.intro { max-width: 39ch; margin-top: .75rem; color: var(--muted); text-wrap: pretty }
+.links { gap: .3rem .7rem; flex-wrap: wrap; margin-top: .65rem }
 .links a { font-size: .91rem; font-weight: 640 }
-.links .resume, .links .pdf { text-decoration: none; border: 1px solid var(--ink); padding: .35rem .7rem; border-radius: .32rem; justify-content: center }
-.links .resume { color: #fffaf3; background: var(--night) }
-.links .check { flex-basis: 100%; width: fit-content; flex-grow: 0 }
+.links .resume, .links .pdf { text-decoration: none; border: 1px solid #736d8b; padding: .55rem 1rem; border-radius: 2rem; justify-content: center }
+.links .resume { color: var(--paper); background: var(--accent);border-color:var(--accent) }
+.links + .contact-links {margin-top:.25rem;font-weight:550;font-size:.92rem}
 @media (max-width: 24rem) { .links .resume, .links .pdf { flex: 1 1 7rem; font-size: .86rem; padding-inline: .35rem } }
-.feature { position: relative; background: var(--night); color: #fffaf3; padding: 1.12rem 1.2rem .72rem; border-top: 3px solid var(--accent) }
-.feature small { color: #e7d8c3; font: .84rem/1.3 ui-monospace, monospace }
+.feature { position: relative; background: var(--night); color: var(--ink); padding: 1.12rem 1.2rem .72rem; border-radius:1.2rem; border: 1px solid #423d60 }
+.feature small { color: var(--accent); font: .84rem/1.3 ui-monospace, monospace }
 .feature h2 { margin: .25rem 0 .45rem; font: normal clamp(2.05rem, 5vw, 3rem)/1.07 Georgia, serif; letter-spacing: -.046em }
-.feature p { color: #eee8ed; max-width: 46ch; font-size: .95rem }
+.feature p { color: var(--muted); max-width: 46ch; font-size: 1rem }
 .results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-block: .85rem .22rem }
 .results div { position: relative; border-top: 1px solid #766f79; padding-top: .42rem }
 .results div::before { content: ""; position: absolute; top: -2px; left: 0; width: var(--top1); height: 3px; background: var(--accent) }
-.results dt { font-size: .82rem; color: #f1e7de }
+.results dt { font-size: .82rem; color: var(--muted) }
 .results dd { font: 1.65rem/1.15 Georgia, serif; font-variant-numeric: lining-nums tabular-nums }
-.replay { gap: .55rem; font-size: .93rem; font-weight: 650; color: var(--accent) }
+.replay { margin-right:1rem; gap: .55rem; font-size: .93rem; font-weight: 650; color: var(--accent) }
 .replay:focus-visible { outline-color: var(--accent) }
-.arrow { font-family: system-ui, sans-serif; text-decoration: none }
-.work { border-top: 1px solid var(--ink); padding-block: 1rem 1.9rem }
+.work { padding-block: 1rem 2rem }
 .work h2, footer h2 { font: normal 1.58rem/1.2 Georgia, serif; letter-spacing: -.035em }
 .work ul { list-style: none; padding: 0; margin: .7rem 0 0 }
-.work li { position: relative; display: grid; row-gap: .15rem; border-top: 1px solid var(--rule); padding: .75rem 1.5rem .85rem 0 }
-.work h3 { font-size: 1.08rem; line-height: 1.4 }
+.work li { position: relative; display: grid; row-gap: .15rem; border-top: 1px solid var(--rule); padding: 1.1rem 0 }
+.work h3 { font-size: 1.2rem; line-height: 1.4; letter-spacing: -.03em }
 .work a { text-decoration: none }
 .work a::after { content: ""; position: absolute; inset: 0 }
 .work li:hover h3 a { text-decoration: underline }
-.work li:focus-within { outline: 3px solid #865010; outline-offset: 1px }
+.work li:focus-within { outline: 3px solid var(--accent); outline-offset: 1px }
 .work a:focus-visible { outline: none; text-decoration: underline }
-.work .arrow { position: absolute; right: 0; top: .75rem; font-weight: 400 }
-.work p { max-width: 61ch; color: var(--muted); font-size: .95rem }
+.work p { max-width: 61ch; color: var(--muted); font-size: 1rem }
 footer { border-top: 1px solid var(--rule); padding-block: 1.2rem 2rem }
 .contact-links { flex-wrap: wrap; gap: 0 1.25rem; overflow-wrap: anywhere }
 .languages { margin-top: .7rem; font-size: .9rem; color: var(--muted) }
 .languages dt { font-weight: 650; color: var(--ink) }
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes enter { from {opacity:.78; transform:translateY(.5rem)} }
+  .opening {animation:enter .42s ease-out}
+  .links a {transition: background-color .18s ease}
+  .links .resume:hover {background:#e2d9ff}
+}
 @media (min-width: 49rem) {
   .wrap { width: min(100% - 5rem, 68rem) }
   .opening { grid-template-columns: .98fr 1.02fr; gap: clamp(2rem, 6vw, 6rem); padding-block: 3.4rem }
@@ -235,7 +247,6 @@ footer { border-top: 1px solid var(--rule); padding-block: 1.2rem 2rem }
   .work ul { margin: 0 }
   .work li { grid-template-columns: minmax(8.5rem, 1fr) 2.5fr; column-gap: 1.5rem; padding-block: .92rem }
   .work li:first-child { border-top: 0; padding-top: .15rem }
-  .work li:first-child .arrow { top: .15rem }
 }
 `;
 
@@ -285,19 +296,19 @@ export function linkedinPage(language = "en") {
   const projectList = exhibits
     .map(
       ([name, path], index) =>
-        `<li><h3><a href="${local(path)}"><span lang="en" translate="no">${escape(name)}</span> ${arrow}</a></h3><p>${escape(c.cases[index])}</p></li>`,
+        `<li><h3><a href="${local(path)}"><span lang="en" translate="no">${escape(name)}</span></a></h3><p>${escape(c.cases[index])}</p></li>`,
     )
     .join("");
-  return `<!doctype html><html lang="${language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f5ef">
+  return `<!doctype html><html lang="${language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c0c14">
 <title>${escape(title)}</title><meta name="description" content="${escape(c.intro)}">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="/contact-icons.css"><link rel="canonical" href="${escape(canonical)}">${alternates}
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/contact-icons.css"><link rel="canonical" href="${escape(canonical)}">${alternates}
 <meta property="og:type" content="website"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(c.intro)}"><meta property="og:url" content="${escape(canonical)}"><meta property="og:image" content="${escape(image)}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escape(c.first + " " + c.last)}"><meta name="twitter:card" content="summary_large_image">
 <style>${styles}</style></head><body>
 <a class="skip" href="#main">${escape(c.skip)}</a>
-<header class="top"><div class="wrap"><a class="full" href="${local("/?view=full")}">${escape(c.portfolio)} ${arrow}</a><nav aria-label="${escape(chooseLanguage[language])}">${editions}</nav></div></header>
+<header class="top"><div class="wrap"><a class="full" href="${local("/?view=full")}">${escape(c.portfolio)}</a><nav aria-label="${escape(chooseLanguage[language])}">${editions}</nav></div></header>
 <main id="main" class="wrap">${sections}
-<div class="opening"><div id="overview"><p class="role">${escape(c.role)}</p><h1>${escape(c.first)} <em>${escape(c.last)}</em></h1><p class="intro">${escape(c.intro)}</p><div class="links"><a class="resume" href="${local("/resume/")}">${escape(c.resume)}</a><a class="pdf" href="${local(resumePath)}" download>${escape(c.download)}</a><a class="check" href="${local("/work/paper-trail/#reference-check")}">${escape(c.check)}</a></div></div>
-<section class="feature" aria-labelledby="contracts-title"><small lang="en" translate="no">Paper Trail</small><h2 id="contracts-title">${escape(c.feature)}</h2><p>${escape(c.scenario(n))}</p><dl class="results">${results}</dl><a class="replay" href="${local("/work/paper-trail/#contracts")}">${escape(c.replay)} ${arrow}</a></section></div>
+<div class="opening"><div id="overview"><div class="bio"><img src="/media/portrait-print-460.webp" alt="" width="90" height="90"><div><p class="role">${escape(c.role)}</p><h1>${escape(c.first)} <em>${escape(c.last)}</em></h1></div></div><p class="intro">${escape(c.intro)}</p><div class="links"><a class="resume" href="${local("/resume/")}">${escape(c.resume)}</a><a class="pdf" href="${local(resumePath)}" download>${escape(c.download)}</a></div><div class="contact-links"><a ${externalHref(github)}>GitHub</a><a ${externalHref(linkedin)}>LinkedIn</a><a href="mailto:${escape(email)}">${language === "en" ? "Email" : "E-Mail"}</a></div></div>
+<section class="feature" aria-labelledby="contracts-title"><small lang="en" translate="no">Paper Trail</small><h2 id="contracts-title">${escape(c.feature)}</h2><p>${escape(c.scenario(n))}</p><dl class="results">${results}</dl><a class="replay" href="${local("/work/paper-trail/#contracts")}">${escape(c.replay)}</a> <a class="replay" href="${local("/work/paper-trail/#reference-check")}">${escape(c.check)}</a></section></div>
 <section class="work" id="work" aria-labelledby="selected"><h2 id="selected">${escape(c.work)}</h2><ul>${projectList}</ul></section></main>
 <footer id="contact"><div class="wrap"><h2>${escape(c.contact)}</h2><div><div class="contact-links"><a href="mailto:${escape(email)}">${escape(email)}</a><a href="${escape(phoneHref)}">${escape(phone)}</a><a ${externalHref(github)}>GitHub</a></div><dl class="languages" id="profile-languages"><dt>${escape(c.languages)}</dt><dd>${escape(c.proficiency)}</dd></dl></div></div></footer></body></html>`;
 }

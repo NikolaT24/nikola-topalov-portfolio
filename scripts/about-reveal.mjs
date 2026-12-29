@@ -21,8 +21,8 @@ export function aboutReveal() {
         <summary>About me</summary>
         <section class="about-biography" id="about-biography" aria-labelledby="about-title">
           <h2 id="about-title">How I work</h2>
-          <p>I taught projective geometry at Sofia University. Tilt the sheet in my camera demo and its circle becomes an ellipse. The overhead view shows why.</p>
-          <p>I built my invoice checker around two views, too. The buyer sees two extra units on the bill. The engineer can replay the exact request.</p>
+          <p>In geometry class, I often drew the same problem from two angles.</p>
+          <p>In my invoice checker, the buyer sees two extra units. The engineer can replay the request.</p>
           <a class="about-experience" href="#profile">View my experience</a>
         </section>
       </details>

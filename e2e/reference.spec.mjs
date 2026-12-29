@@ -11,7 +11,8 @@ test("the first project link has a continuous tap target and opens its evidence"
     await page.goto(prefix + "/");
     const stack = page.locator('[data-work-row="paper-trail"] .row-stack');
     await expect(stack).toContainText(label);
-    const action = page.locator(".recruiter-example a");
+    await page.locator(".recruiter-example").click();
+    const action = page.locator('.invoice-demo a[href$="#translation"]');
     // Font substitution can reflow the heading above this link on tablets.
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
     await action.scrollIntoViewIfNeeded();
@@ -62,6 +63,7 @@ test("the project shortcut opens the reference check and its three counterexampl
   page,
 }) => {
   await page.goto("/");
+  await page.locator(".recruiter-example").click();
   await page.getByRole("link", { name: "Test two e-invoicing rules" }).click();
   await expect(page).toHaveURL(/paper-trail\/#reference-check$/);
   const panel = page.locator("#reference-check");

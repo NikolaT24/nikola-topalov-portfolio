@@ -1,5 +1,13 @@
 import { printCaptions } from "../src/print-captions.ts";
-import { projectPath, projects } from "../src/catalog.ts";
+import { externalHref } from "./layout.mjs";
+import {
+  email,
+  github,
+  linkedin,
+  projectPath,
+  projects,
+} from "../src/catalog.ts";
+import contracts from "./paper-trail/standalone/benchmark/results.json" with { type: "json" };
 import { benchmarkHighlight } from "./eventy-benchmark.mjs";
 import { aboutReveal } from "./about-reveal.mjs";
 import { photographDialog } from "./camera-plate.mjs";
@@ -10,13 +18,17 @@ export function opening() {
     <div class="recruiter-intro">
       <p class="recruiter-role"><span>Software engineering student</span><span>Sofia University</span></p>
       <h1 id="portfolio-name">Nikola <em>Topalov</em></h1>
-      <p class="recruiter-lead">I build search tools that cite their sources.</p>
-      <p class="recruiter-example">Why is the invoice €49 too high? Trace the answer in two languages, then see how Paper Trail performed on 7,665 UK tender searches. <a href="/work/paper-trail/#translation">Compare English and German</a></p>
+      <p class="recruiter-lead">I build search engines and test distributed systems.</p>
+      <p class="recruiter-note">I’m based in Sofia, Bulgaria, where I taught geometry and interned at SAP.</p>
       <div class="recruiter-actions"><a class="recruiter-primary" href="#work">Explore projects</a><a class="recruiter-secondary" href="/resume/">View résumé</a></div>
+      <div class="contact-links"><a ${externalHref(github)} aria-label="GitHub profile">GitHub</a><a ${externalHref(linkedin)}>LinkedIn</a><a href="mailto:${email}">Email</a></div>
     </div>
-    <div class="recruiter-plate">${aboutReveal()}
-      <p class="recruiter-place">Sofia, Bulgaria · Former SAP intern</p>
-    </div>
+    <div class="recruiter-plate">${aboutReveal()}</div>
+  </div>
+  <div class="results">
+    <a href="/work/paper-trail/#contracts"><strong>+${contracts.reranked.exact - contracts.bm25.exact}</strong><span>More correct top results than BM25 in 7,665 searches</span></a>
+    <a href="/work/eventy/#performance"><strong>${(100 / benchmarkHighlight.patchedPercent).toFixed(1)}×</strong><span>Faster seat validation in my 4,096-seat C++ benchmark</span></a>
+    <a href="/work/keyframe/#experiment"><strong>4,096</strong><span>Simulated schedules for Kubernetes Secret rotation</span></a>
   </div></div>${photographDialog()}</section>`;
 }
 
@@ -30,18 +42,20 @@ export function topologyStudy() {
 export const works = [
   {
     id: "paper-trail",
+    source: github + "/Paper-Trail",
     title: "Paper Trail",
     category: "Evidence retrieval",
     groups: "engineering data",
     stack: "TypeScript · Python · SQLite · RAG prototype",
     premise: "Can a title lead you to the right contract?",
     outcome:
-      "I indexed 18,760 UK tender descriptions. On 7,665 held-out titles, my model moved 126 correct results to first place and displaced 19 that BM25 had ranked first.",
+      "I indexed 18,760 UK tenders. Across 7,665 test searches, my model corrected 126 first-place errors and lost 19 matches that BM25 got right.",
     target: "contracts",
     action: "Compare the searches",
   },
   {
     id: "accentmirror",
+    source: github + "/AccentMirror",
     title: "AccentMirror",
     category: "Speech processing",
     groups: "engineering",
@@ -56,24 +70,27 @@ export const works = [
   },
   {
     id: "parallax",
+    source: github + "/Parallax",
     title: "Parallax",
     category: "Distributed systems",
     groups: "engineering",
     stack: "TypeScript · HTTP · Kubernetes",
     premise: "A star appears. One request later, it’s gone.",
-    outcome: "Move a read. Test six orders against two Kubernetes pods.",
+    outcome:
+      "I reproduced a stale read on two Kubernetes pods. None of the six possible operation orders could explain both reads.",
     target: "experiment",
     action: "Replay the incident",
   },
   {
     id: "keyframe",
+    source: github + "/Keyframe",
     title: "Keyframe",
     category: "Kubernetes Secret rotation",
     groups: "engineering",
     stack: "Docker · Kubernetes · TypeScript",
     premise: "Three pods. Three updated files. One failed login.",
     outcome:
-      "I tested 4,096 schedules to see when a pod actually uses a new Secret.",
+      "In 3,096 of 4,096 simulated schedules, at least one pod still used the old credential at tick 4.",
     target: "experiment",
     action: "Replay the rotation",
   },
@@ -129,6 +146,7 @@ function projectRow(project, selected) {
     id,
     title,
     stack,
+    source,
     category,
     groups,
     image,
@@ -150,8 +168,17 @@ function projectRow(project, selected) {
         <div class="work-actions">
           ${id === "procurement-workbench" ? `<a class="work-detail-link" href="${path}#client-review">Review an invoice</a>` : ""}
           <a class="work-detail-link" href="${path}${target ? "#" + target : ""}">${action}</a>
-          ${id === "paper-trail" ? `<a class="work-detail-link" href="${path}#decision">Investigate the €49 discrepancy</a><a class="work-detail-link" href="${path}#reference-check">Test two e-invoicing rules</a>` : ""}
+          ${source.startsWith("https:") ? `<a class="work-detail-link repo" ${externalHref(source)}>Source code<span class="sr"> · ${title}</span></a>` : `<a class="work-detail-link repo" href="${source}" download>Source ZIP<span class="sr"> · ${title}</span></a>`}
         </div>
+        ${
+          id === "paper-trail"
+            ? `<details class="invoice-demo"><summary class="recruiter-example">Why is the invoice €49 too high?</summary><div class="work-actions">
+          <a class="work-detail-link" href="${path}#decision">Investigate the €49 discrepancy</a>
+          <a class="work-detail-link" href="${path}#translation">Compare English and German</a>
+          <a class="work-detail-link" href="${path}#reference-check">Test two e-invoicing rules</a>
+        </div></details>`
+            : ""
+        }
       </div>
     </div>
   </article>`.replace(/>\s+</g, "><");

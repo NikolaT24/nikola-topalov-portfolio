@@ -2,7 +2,7 @@
    experiment's categorical, success and error signals intact. */
 @media screen {
   :root {
-    --night: #12111b;
+    --night: #0c0c14;
     --panel: #201d32;
     --panel-raised: #2b273f;
     --panel-rule: #514a66;
@@ -580,12 +580,80 @@
 
 @media screen {
   .mast {
-    --lilac: #ffc597;
-    --night: #18151f;
-    border-color: #3a333f;
+    --lilac: #c3b4ff;
+    --night: #0c0c14;
+    border-color: #ffffff1a;
   }
   .mast .nav-resume:is(:hover, :focus-visible) {
-    background: #ffe0c5;
-    border-color: #ffe0c5;
+    background: #ddd5ff;
+    border-color: #ddd5ff;
+  }
+}
+@media screen {
+  .mast .nav-resume {
+    border-color: #a9a0cb;
+    color: #f3edff;
+    background: transparent;
+  }
+  .mast .brand .mark {
+    background: linear-gradient(135deg, #d9ceff, #aca1ff);
+  }
+  .mast .language-menu summary {
+    border-color: transparent;
+  }
+  .mast .command-trigger {
+    border-radius: 0.6rem;
+    border-color: #454252;
+  }
+  .mast .desktop-nav a {
+    font-weight: 500;
+  }
+  #profile .bio h2 + .toolkit {
+    font-size: clamp(1.08rem, 1.4vw, 1.35rem);
+    color: var(--sheet-muted);
+    text-wrap: pretty;
+    letter-spacing: -0.02em;
+  }
+  #profile .profile-languages dd,
+  #profile .timeline .timeline-date {
+    font-size: 0.875rem;
+  }
+  #profile .timeline li div > span {
+    font-size: 0.95rem;
+  }
+  #profile .timeline h3 {
+    font-size: 1.28rem;
+  }
+}
+@media screen and (min-width: 70rem) {
+  .mast .desktop-nav {
+    margin-inline: auto;
+  }
+  .mast .mast-inner {
+    height: 4.5rem;
+  }
+  :root {
+    --nav-height: 4.5rem;
+  }
+}
+@media screen and (min-width: 55rem) and (max-height: 830px) {
+  .recruiter-spread {
+    padding-block: 2.45rem 1.65rem;
+  }
+  .recruiter-cover h1 {
+    font-size: clamp(5.5rem, 15vh, 8.35rem);
+    margin-block: 1.4rem 1.6rem;
+  }
+  .recruiter-plate {
+    max-width: clamp(20rem, 54vh, 29rem);
+  }
+  .recruiter-actions {
+    margin-top: 1.15rem;
+  }
+  .recruiter-intro .contact-links {
+    margin-top: 0.55rem;
+  }
+  .recruiter-cover .results {
+    padding-block: 1.35rem;
   }
 }

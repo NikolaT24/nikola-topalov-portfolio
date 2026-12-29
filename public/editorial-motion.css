@@ -16,9 +16,9 @@
       .recruiter-role,
       h1,
       .recruiter-lead,
-      .recruiter-example,
+      .recruiter-note,
       .recruiter-actions,
-      .recruiter-place
+      .contact-links
     ) {
     --entrance-travel: 10px;
     --entrance-opacity: 0.75;
@@ -32,14 +32,14 @@
   .recruiter-intro > .recruiter-lead {
     --entrance-delay: 78ms;
   }
-  .recruiter-intro > .recruiter-example {
+  .recruiter-intro > .recruiter-note {
     --entrance-delay: 105ms;
   }
   .recruiter-intro > .recruiter-actions {
     --entrance-delay: 135ms;
     --entrance-opacity: 1;
   }
-  .recruiter-intro > .recruiter-place {
+  .recruiter-intro > .contact-links {
     --entrance-delay: 150ms;
   }
 
@@ -47,7 +47,7 @@
     animation: editorial-arrive 430ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   .editorial-enter:focus-within,
-  .recruiter-intro > .recruiter-actions:focus-within {
+  .recruiter-intro > :is(.recruiter-actions, .contact-links):focus-within {
     animation: none;
   }
 
@@ -88,7 +88,7 @@
       pointer-events: none;
       transform-origin: left center;
       transform: scaleX(0);
-      background: linear-gradient(to right, #ffc597, #d4bdff);
+      background: linear-gradient(to right, #b5a3ff, #90ccff);
       animation: reading-rule linear both;
       animation-timeline: scroll(root block);
     }
@@ -144,7 +144,7 @@
     aspect-ratio: 920 / 712;
     right: -15%;
     top: 0;
-    background: linear-gradient(140deg, #ccb8ff 30%, #ffbc83 78%);
+    background: linear-gradient(140deg, #a199f7 30%, #a5ceff 78%);
     -webkit-mask: url("/media/cover-curves.svg") center / contain no-repeat;
     mask: url("/media/cover-curves.svg") center / contain no-repeat;
     transform: translateY(-53%) rotate(18deg);
@@ -168,5 +168,121 @@
   .folio-home #contact::before {
     transform: translateY(calc(-63% + var(--return, 1) * 10%))
       rotate(calc(-6deg + var(--return, 1) * 24deg));
+  }
+}
+
+/* Native page changes retain the masthead. No click interception, extra
+   navigation waits or timers, and no movement on a reduced-motion device. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  @supports selector(::view-transition-new(root)) {
+    .folio-interior main:not(.cv-sheet) {
+      animation: none;
+    }
+  }
+  ::view-transition {
+    pointer-events: none;
+  }
+  .mast {
+    view-transition-name: navigation;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 210ms;
+  }
+  ::view-transition-old(root) {
+    animation: folio-page-out 140ms ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: folio-page-in 210ms var(--ease) both;
+  }
+  @keyframes folio-page-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes folio-page-in {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+  }
+  .recruiter-actions > a,
+  .recruiter-intro .contact-links a::before,
+  .results a strong,
+  .mast .brand .mark,
+  .mast .nav-resume,
+  .about-reveal .cover-photo-expand {
+    transition:
+      transform 0.24s var(--ease),
+      color 0.2s,
+      background-color 0.2s,
+      box-shadow 0.22s;
+  }
+  .recruiter-actions a:active,
+  .mast .nav-resume:active {
+    transform: scale(0.97);
+  }
+  .mast .language-options,
+  .mast .mobile-nav[open] nav,
+  .overlay[open] {
+    --entrance-travel: -5px;
+    animation: editorial-arrive 0.22s var(--ease);
+  }
+  .notebook > details[open] > section {
+    --entrance-travel: 7px;
+    animation: editorial-arrive 0.34s var(--ease);
+  }
+  .recruiter-plate .about-reveal::before,
+  .recruiter-plate .about-reveal::after {
+    animation: orbital-arrival 1.25s cubic-bezier(0.15, 0.69, 0.21, 1) backwards;
+    transition: rotate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes orbital-arrival {
+    from {
+      rotate: -12deg;
+      opacity: 0;
+    }
+  }
+  @keyframes portrait-arrival {
+    from {
+      opacity: 0.68;
+      scale: 0.976;
+    }
+  }
+  .recruiter-plate .about-stage {
+    animation: portrait-arrival 0.68s var(--ease);
+  }
+  .recruiter-cover .results a {
+    --entrance-travel: 8px;
+    animation: editorial-arrive 0.5s 0.13s var(--ease) backwards;
+  }
+  .recruiter-cover .results a:nth-child(2) {
+    animation-delay: 0.19s;
+  }
+  .recruiter-cover .results a:nth-child(3) {
+    animation-delay: 0.25s;
+  }
+}
+@media screen and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mast .brand:hover .mark {
+    transform: rotate(-6deg);
+  }
+  .recruiter-actions > a:hover,
+  .recruiter-intro .contact-links a:hover::before,
+  .mast .nav-resume:hover,
+  .results a:hover strong {
+    transform: translateY(-2px);
+  }
+  .results a:hover strong {
+    color: #eeeaff;
+  }
+  .recruiter-plate .about-reveal:has(.cover-photo-link:hover)::before,
+  .recruiter-plate .about-reveal:has(.cover-photo-link:hover)::after {
+    rotate: 6deg;
+  }
+  .about-reveal .cover-photo-link:hover .cover-photo-expand {
+    transform: scale(1.09);
   }
 }

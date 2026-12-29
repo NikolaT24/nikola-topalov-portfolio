@@ -10,14 +10,19 @@
     "Universität Sofia"
   ],
   [
-    "I build search tools that cite their sources.",
+    "I build search engines and test distributed systems.",
     "",
-    "Ich entwickle Suchsysteme, die ihre Quellen nennen."
+    "Ich entwickle Suchmaschinen und teste verteilte Systeme."
   ],
   [
-    "Why is the invoice €49 too high? Trace the answer in two languages, then see how Paper Trail performed on 7,665 UK tender searches.",
+    "I’m based in Sofia, Bulgaria, where I taught geometry and interned at SAP.",
     "",
-    "Warum ist die Rechnung 49 Euro zu hoch? Verfolgen Sie die Antwort in zwei Sprachen und prüfen Sie die Ergebnisse von 7.665 Suchanfragen zu britischen Ausschreibungen."
+    "Ich lebe in Sofia, Bulgarien. Ich war Praktikant bei SAP und Tutor für Geometrie."
+  ],
+  [
+    "Why is the invoice €49 too high?",
+    "",
+    "Warum ist die Rechnung 49 Euro zu hoch?"
   ],
   [
     "Compare English and German",
@@ -25,8 +30,38 @@
     "Deutsch und Englisch vergleichen"
   ],
   [
-    "Sofia, Bulgaria · Former SAP intern",
+    "More correct top results than BM25 in 7,665 searches",
     "",
-    "Sofia, Bulgarien · Praktikum bei SAP"
+    "Zusätzliche richtige Ersttreffer gegenüber BM25 bei 7.665 Suchanfragen"
+  ],
+  [
+    "Faster seat validation in my 4,096-seat C++ benchmark",
+    "",
+    "Schnellere Prüfung in meinem C++-Test mit 4.096 Plätzen"
+  ],
+  [
+    "Simulated schedules for Kubernetes Secret rotation",
+    "",
+    "Simulierte Abläufe beim Wechsel von Kubernetes-Secrets"
+  ],
+  [
+    "GitHub profile",
+    "",
+    "GitHub-Profil"
+  ],
+  [
+    "Email",
+    "",
+    "E-Mail"
+  ],
+  [
+    "Source code",
+    "",
+    "Quellcode"
+  ],
+  [
+    "Source ZIP",
+    "",
+    "Quellcode als ZIP"
   ]
 ]

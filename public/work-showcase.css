@@ -394,3 +394,159 @@
     display: flex !important;
   }
 }
+
+/* The title opens the case study. Demo and repository links sit above its
+   stretched hit area, including the native disclosure for the invoice. */
+@media screen {
+  #work .row-stack {
+    font-size: 0.83rem;
+    color: #59566c;
+    margin-bottom: 0.6rem;
+  }
+  #work .row-stack::before {
+    background: var(--iris);
+  }
+  #work .row-outcome {
+    line-height: 1.53;
+    text-wrap: pretty;
+  }
+  #work .work-actions {
+    align-items: center;
+    gap: 0.25rem 1.35rem;
+    margin-top: 0.6rem;
+  }
+  #work .work-detail-link {
+    font-size: 0.93rem;
+    font-weight: 580;
+    text-decoration: none;
+    border-radius: 0.4rem;
+  }
+  #work .work-actions .work-detail-link:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: 0.27em;
+  }
+  #work .repo {
+    color: var(--index-muted);
+    font-weight: 500;
+  }
+  #work .repo::before {
+    content: "";
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-right: 0.18rem;
+    background: currentColor;
+    mask: var(--contact-mark) center / contain no-repeat;
+  }
+  #work .repo[download]::before {
+    mask: none;
+    content: "{ }";
+    font: 600 0.8rem/1.1rem var(--mono);
+    width: auto;
+    background: none;
+  }
+  .invoice-demo {
+    position: relative;
+    z-index: 2;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0.2rem 0;
+  }
+  .invoice-demo summary {
+    display: flex;
+    align-items: center;
+    gap: 0.72rem;
+    min-height: 44px;
+    color: var(--index-ink);
+    font-size: 0.94rem;
+    font-weight: 520;
+    list-style: none;
+  }
+  .invoice-demo summary::-webkit-details-marker {
+    display: none;
+  }
+  .invoice-demo summary::before {
+    content: "+";
+    color: var(--iris);
+    width: 1.55rem;
+    height: 1.55rem;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: #e9e4fa;
+    border-radius: 50%;
+    font: 400 1.22rem/1 var(--sans);
+  }
+  .invoice-demo[open] summary::before {
+    transform: rotate(45deg);
+  }
+  .invoice-demo summary:is(:hover, :focus-visible) {
+    color: var(--iris);
+  }
+  #work .invoice-demo .work-actions {
+    display: grid;
+    justify-items: start;
+    gap: 0;
+    padding-left: 2.25rem;
+    margin: 0;
+  }
+  #work .index-feature {
+    padding: 0;
+    overflow: clip;
+    border-color: #dfdce8;
+    border-radius: 1.2rem;
+    box-shadow: 0 12px 40px -24px #2519424d;
+  }
+  #work .index-feature #feature-link {
+    border: 0;
+    border-radius: 0;
+  }
+  #work .index-feature figcaption {
+    margin: 0;
+    padding: 1.3rem 1.6rem 1.55rem;
+    line-height: 1.55;
+    font-size: 1rem;
+    min-height: 9.5rem;
+    align-content: start;
+  }
+  #work .feature-title {
+    font: 580 1.28rem/1.28 var(--sans);
+  }
+  #work .index-feature[data-indexed] figcaption::after {
+    height: 3px;
+    background: #a491ff;
+  }
+  #work .filters button {
+    font-size: 0.92rem;
+  }
+  #work .index-row h3 {
+    font-weight: 600;
+  }
+  #work .index-row[data-current]::before {
+    border-radius: 1rem;
+  }
+}
+@media screen and (max-width: 365px) {
+  #work .filters button {
+    padding-inline: 0.8rem;
+  }
+  #work .work-actions {
+    column-gap: 1rem;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  #work .invoice-demo summary::before,
+  #work .filters button,
+  #work .index-row h3,
+  #work .repo::before {
+    transition:
+      color 0.18s,
+      background-color 0.18s,
+      transform 0.26s var(--ease);
+  }
+  #work .repo:hover::before {
+    transform: translateY(-2px);
+  }
+  #work .invoice-demo[open] .work-actions {
+    animation: editorial-arrive 0.25s var(--ease);
+  }
+}

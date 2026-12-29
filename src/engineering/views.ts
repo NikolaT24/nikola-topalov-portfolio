@@ -67,12 +67,16 @@ export function raceDisplay(
   through: number,
   n: ClientCount,
 ): string {
-  const state = steps[through - 1],
-    receipts = state?.receipts ?? 0,
-    owner = state?.owner ?? null;
   return `<div class="scope-heading"><span>Reservation trace</span><span>seat A12</span></div>${traceDiagram(steps, through, n)}
   <div class="trace-legend"><span><i class="read-shape"></i>Read</span><span><i class="commit-shape"></i>Commit attempt</span></div>
-  <div class="scope-stats"><div><span>Stored owner</span><strong>${owner === null ? "Free" : "Client " + clientNames[owner]}</strong></div><div><span>Confirmations</span><strong class="${receipts > 1 ? "alert-text" : ""}">${receipts}</strong></div><div><span>Invariant</span><strong class="${receipts > 1 ? "alert-text" : "pass-text"}">${receipts > 1 ? "Broken" : "Holds"}</strong></div></div>`;
+  ${raceStats(steps[through - 1])}`;
+}
+
+/** Keep the outcome readable before the optional trace viewer loads. */
+export function raceStats(state: Step | undefined): string {
+  const receipts = state?.receipts ?? 0;
+  const owner = state?.owner ?? null;
+  return `<div class="scope-stats"><div><span>Stored owner</span><strong>${owner === null ? "Free" : "Client " + clientNames[owner]}</strong></div><div><span>Confirmations</span><strong class="${receipts > 1 ? "alert-text" : ""}">${receipts}</strong></div><div><span>Invariant</span><strong class="${receipts > 1 ? "alert-text" : "pass-text"}">${receipts > 1 ? "Broken" : "Holds"}</strong></div></div>`;
 }
 export function precisionDisplay(points: Triangle): string {
   const value = orient(points),

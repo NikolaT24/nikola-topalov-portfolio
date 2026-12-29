@@ -57,7 +57,7 @@ const projectEvidence = [
   [
     "geometry-engine",
     "Java 17 · Maven · JUnit",
-    "Built a Java library that computes convex hulls in O(n log n) time, then calculates their area, perimeter and centroid. All 36 JUnit tests pass. One test shuffles 100 random point clouds and checks that each hull stays the same.",
+    "Built a Java library that computes convex hulls in O(n log n) time, then calculates their area, perimeter and centroid. All 48 JUnit tests pass. One test shuffles 100 random point clouds and checks that each hull stays the same.",
     "#case-evidence",
   ],
 ];

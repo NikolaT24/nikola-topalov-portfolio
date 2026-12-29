@@ -37,46 +37,6 @@
   filter: saturate(0.72) contrast(1.035);
   border-radius: 0;
 }
-/* A few cells at the frame edge foreshadow the portrait's sampled pixels. */
-.about-reveal .cover-photo-link::after {
-  --edge-light: #ddc4f364;
-  --edge-low: #a38bba4d;
-  content: "";
-  position: absolute;
-  top: 31%;
-  right: 0;
-  width: 1em;
-  height: 1em;
-  font-size: clamp(3px, 0.32vw, 4.5px);
-  pointer-events: none;
-  background: var(--edge-low);
-  box-shadow:
-    -1em 2em var(--edge-low),
-    0 3em var(--edge-light),
-    -2em 5em var(--edge-low),
-    0 7em var(--edge-low),
-    -1em 7em var(--edge-light),
-    -3em 8em var(--edge-low),
-    -1em 9em var(--edge-low),
-    -5em 10em var(--edge-light),
-    -2em 11em var(--edge-light),
-    0 11em var(--edge-low),
-    -4em 12em var(--edge-low),
-    -7em 13em var(--edge-low),
-    -3em 13em var(--edge-light),
-    -1em 13em var(--edge-low),
-    -5em 14em var(--edge-low),
-    -1em 15em var(--edge-light),
-    0 15em var(--edge-low),
-    -3em 17em var(--edge-light),
-    -2em 18em var(--edge-low),
-    0 18em var(--edge-light),
-    -4em 20em var(--edge-low),
-    -1em 21em var(--edge-low),
-    0 23em var(--edge-low),
-    -1em 25em var(--edge-light),
-    0 28em var(--edge-low);
-}
 .about-reveal .cover-photo-expand {
   position: absolute;
   inset: auto 0.65rem 0.65rem auto;

@@ -13,7 +13,7 @@ const sweep = 0.53;
 const scatter = 0.055;
 const flightTime = 0.205;
 
-/** Sample the responsive image using the same centered cover crop as the photograph. */
+/** Sample the responsive image using the same 50% 7% cover crop as the photograph. */
 function sample(
   image: HTMLImageElement,
   width: number,
@@ -41,7 +41,7 @@ function sample(
   );
   const w = image.naturalWidth * scale,
     h = image.naturalHeight * scale;
-  reader.drawImage(image, (columns - w) / 2, (count - h) / 2, w, h);
+  reader.drawImage(image, (columns - w) / 2, (count - h) * 0.07, w, h);
   const pixels = reader.getImageData(0, 0, columns, count).data;
   let seed = 0x692cf;
   function noise() {

@@ -16,7 +16,7 @@ import {
 } from "../src/engineering/precision.ts";
 import {
   studies,
-  homeBoard,
+  raceStats,
   raceDisplay,
   precisionDisplay,
   traceRows,
@@ -51,9 +51,10 @@ const preset = nearLine(1);
 const [presetP, presetQ] = exactProducts(preset);
 const zeroJS = `<noscript><p class="lab-noscript">The figures and receipts below come from the reference run. Download the source to reproduce the experiment locally.</p></noscript>`;
 export function engineeringBench() {
+  const example = replay(2, makeSchedule(2, "reads-first"), "split");
   return `<section class="bench-feature" id="bench" aria-label="Engineering bench"><div class="wrap"><div class="bench-banner"><p class="eyebrow"><span></span>Engineering bench</p><nav class="study-nav" aria-label="Choose an engineering experiment"><a href="${labPaths[0]}" data-home-study="race" aria-current="true">Concurrency</a><a href="${labPaths[1]}" data-home-study="precision">Exact geometry</a><a href="${labPaths[2]}" data-home-study="structures">Data structures</a></nav></div>
   <div class="bench-spread"><div class="bench-intro"><h2><span id="bench-title">${studies.race.title}</span><br><em id="bench-italic">${studies.race.italic}</em></h2><p id="bench-copy">${studies.race.description}</p><a class="bench-link" id="bench-deep" href="${labPaths[0]}">${studies.race.link}</a></div>
-  <div class="home-scope"><div class="scope-toolbar"><span class="code-file" id="bench-file">seat-race.cpp</span><div class="scope-toggle" role="group" aria-label="Choose a comparison"><button type="button" class="js-only" data-home-option="0" aria-pressed="true">Split check</button><button type="button" class="js-only" data-home-option="1" aria-pressed="false">Atomic claim</button></div></div><div id="home-readout">${homeBoard("race", 0)}</div><p class="sr" id="home-announce" role="status"></p></div></div></div></section>`;
+  <div class="home-scope"><div class="scope-toolbar"><span class="code-file" id="bench-file">seat-race.cpp</span><div class="scope-toggle" role="group" aria-label="Choose a comparison"><button type="button" class="js-only" data-home-option="0" aria-pressed="true">Split check</button><button type="button" class="js-only" data-home-option="1" aria-pressed="false">Atomic claim</button></div></div><div id="home-readout">${raceStats(example.at(-1))}</div><p class="sr" id="home-announce" role="status"></p></div></div></div></section>`;
 }
 function header(kind, kicker, title, italic, body, aside, code) {
   const isRace = kind === "concurrency";
