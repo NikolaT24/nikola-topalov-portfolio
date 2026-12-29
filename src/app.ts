@@ -8,15 +8,52 @@ mountEntrances();
 mountWayfinding();
 mountLanguageMenu();
 
-let dialogModule: Promise<typeof import("./dialogs.ts")> | undefined;
-function openDialog(kind: string, opener: HTMLElement | null) {
+// A failed module request can remain cached by the browser until a reload.
+// Keep ordinary navigation available even when search and the terminal fail.
+function showToolError(opener: HTMLElement | null) {
+  const german = document.documentElement.lang === "de";
+  const notice = document.createElement("dialog");
+  notice.className = "overlay tool-error";
+  notice.setAttribute("aria-labelledby", "tool-message");
+  notice.innerHTML = `<p id="tool-message">${german ? "Dieses Werkzeug konnte nicht geladen werden." : "This tool couldn’t load."}</p>
+    <button type="button" autofocus>${german ? "Schließen" : "Close"}</button>
+    <button type="button">${german ? "Seite neu laden" : "Reload page"}</button>`;
+  const [close, reload] = notice.querySelectorAll("button");
+  close.onclick = () => notice.close();
+  reload.onclick = () => location.reload();
+  notice.onclose = () => {
+    notice.remove();
+    if (!document.querySelector("dialog[open]"))
+      opener?.focus({ preventScroll: true });
+  };
+  document.body.append(notice);
+  notice.showModal();
+}
+
+let pending: { kind: string } | undefined;
+function cancelPending() {
+  pending = undefined;
+}
+window.addEventListener("pagehide", cancelPending);
+document.addEventListener("pointerdown", cancelPending, true);
+async function openDialog(kind: string, opener: HTMLElement | null) {
   const menu = opener?.closest("details.mobile-nav");
   const returnTo = menu?.querySelector("summary") ?? opener;
-  dialogModule ??= import("./dialogs.ts");
-  void Promise.all([
-    dialogModule,
-    prepareToolText()?.catch(() => undefined),
-  ]).then(([m]) => m.openTool(kind, returnTo));
+  const request = (pending = { kind });
+  // Native imports already deduplicate the module. Never retain a rejected promise.
+  let tools;
+  try {
+    [tools] = await Promise.all([import("./dialogs.ts"), prepareToolText()]);
+  } catch {
+    if (pending === request) {
+      cancelPending();
+      showToolError(returnTo);
+    }
+    return;
+  }
+  if (pending !== request) return;
+  cancelPending();
+  tools.openTool(kind, returnTo);
 }
 all<HTMLButtonElement>("[data-open]").forEach((button) =>
   button.addEventListener("click", () =>
@@ -25,9 +62,14 @@ all<HTMLButtonElement>("[data-open]").forEach((button) =>
 );
 document.addEventListener("keydown", (e) => {
   if (e.defaultPrevented || e.isComposing || e.altKey || e.shiftKey) return;
+  if (e.key === "Escape" || e.key === "Tab") cancelPending();
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
     e.preventDefault();
     if (e.repeat) return;
+    if (pending?.kind === "palette") return cancelPending();
+    const error =
+      document.querySelector<HTMLDialogElement>(".tool-error[open]");
+    if (error) return error.close();
     if (get<HTMLDialogElement>("#palette").open)
       get<HTMLDialogElement>("#palette").close();
     else {

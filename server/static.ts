@@ -190,6 +190,10 @@ export function serveAsset(
   if (item.mime.includes("text/html")) headers["content-language"] = language;
   const download = exists && target.startsWith("/downloads/");
   const pdf = download && item.mime === "application/pdf";
+  // Previously saved links and palette downloads have stable URLs. Revalidate
+  // them so a returning visitor gets the current file after a release.
+  if (download && !url.searchParams.get("v"))
+    headers["cache-control"] = "no-cache";
   if (download) {
     const source =
       "text" in item && /\.(?:java|cpp|py|patch|json)$/.test(target);

@@ -174,9 +174,6 @@
   background: var(--inside-stock);
   color: var(--inside-ink);
 }
-.cv-sheet .cv-header {
-  border-top: 3px solid var(--inside-green);
-}
 .cv-sheet h1 {
   font: 575 clamp(3rem, 7.1vw, 6.7rem)/0.97 var(--sans);
   letter-spacing: -0.075em;
@@ -188,10 +185,6 @@
 .cv-sheet .cv-skills dt,
 .cv-sheet .cv-languages dd {
   color: var(--inside-green);
-}
-.cv-sheet .cv-rail {
-  background: #e9ecdf;
-  border-top: 3px solid #799574;
 }
 .cv-sheet :is(.cv-rail h2, .cv-entry) {
   border-color: var(--inside-rule);

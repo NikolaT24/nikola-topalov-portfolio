@@ -465,15 +465,15 @@
   .ds-page .ds-board {
     background: var(--panel);
   }
-  .ds-page .ds-foot,
-  .cv-sheet .cv-rail {
+  .ds-page .ds-foot {
     background: #eae6f2;
   }
   .ds-page .ds-check-evidence dl > div {
     border-color: var(--sheet-rule);
   }
   .cv-sheet .cv-rail {
-    border-top-color: var(--iris);
+    background: #f0edfc;
+    border: 1px solid #ddd7f2;
   }
   .cv-sheet a:hover {
     color: #432b86;

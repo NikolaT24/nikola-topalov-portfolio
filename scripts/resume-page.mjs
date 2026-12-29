@@ -118,7 +118,7 @@ function previewSheet(language) {
     <input class="cv-zoom" type="checkbox" id="zoom-page"><label for="zoom-page">Enlarge page</label>
     <details class="cv-directory"><summary>Links in this PDF</summary><div>${directory.join("")}</div></details>
     <div class="cv-paper" role="region" aria-label="One-page résumé" tabindex="0">
-      <div class="cv-page"><img src="/media/resume-en.svg" alt="Nikola Topalov’s résumé. Use Read as text for the accessible version." width="595" height="842">${links}</div>
+      <div class="cv-page"><img decoding="async" fetchpriority="low" src="/media/resume-en.svg" alt="Nikola Topalov’s résumé. Use Read as text for the accessible version." width="595" height="842">${links}</div>
     </div>
   </section>`;
 }
@@ -132,8 +132,8 @@ export function resumePage(language = "en") {
     description:
       "Nikola Topalov’s software engineering résumé. Explore projects in distributed systems, search and machine learning, plus experience at SAP Labs Bulgaria and Sofia University.",
     body: `<main id="main" class="cv-sheet">${previewSheet(language)}<div class="cv-inner">
-      <header class="cv-header"><div><h1>Nikola Topalov</h1><p class="cv-role">Software Engineering Student</p><p class="cv-summary">Distributed systems, information retrieval and machine learning</p></div>
-      <div class="cv-contact">${fileActions()}<p>Sofia, Bulgaria</p><a href="mailto:${email}">${email}</a><a href="${phoneHref}">${phone}</a><div class="cv-social"><a ${externalHref(github)}>GitHub</a><a ${externalHref(linkedin)}>LinkedIn</a></div></div></header>
+      <header class="cv-header"><div><h1>Nikola <em>Topalov</em></h1><p class="cv-role">Software Engineering Student</p><p class="cv-summary">Distributed systems, information retrieval and machine learning</p>${fileActions()}</div>
+      <div class="cv-contact"><p>Sofia, Bulgaria</p><a href="mailto:${email}">${email}</a><a href="${phoneHref}">${phone}</a><div class="cv-social"><a ${externalHref(github)}>GitHub</a><a ${externalHref(linkedin)}>LinkedIn</a></div></div></header>
       <div class="cv-columns"><div class="cv-main"><section aria-labelledby="cv-projects"><h2 id="cv-projects">Selected projects</h2>${projectEvidence.map(projectEntry).join("")}</section>
       <section aria-labelledby="cv-experience"><h2 id="cv-experience">Experience</h2>
       ${positions.map(position).join("")}

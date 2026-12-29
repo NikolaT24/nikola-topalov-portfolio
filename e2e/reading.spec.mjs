@@ -259,6 +259,27 @@ test("the portrait frame fits the viewport and returns focus on close", async ({
   }
 });
 
+test("opening the portrait keeps the page still and hands focus to search", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const photo = page.locator("#full-photograph");
+  await photo.click();
+  const root = page.locator("html");
+  await expect(root).toHaveCSS("overflow-y", "hidden");
+  const position = await page.evaluate(() => scrollY);
+  await page.mouse.move(2, 2);
+  await page.mouse.wheel(0, 250);
+  await page.keyboard.press("PageDown");
+  await page.keyboard.press("Control+k");
+  await expect(page.locator("#palette-input")).toBeFocused();
+  await expect(page.locator("#photograph-dialog")).toBeHidden();
+  expect(await page.evaluate(() => scrollY)).toBe(position);
+  await page.keyboard.press("Escape");
+  await expect(photo).toBeFocused();
+  await expect(root).not.toHaveCSS("overflow-y", "hidden");
+});
+
 test("reflow after expanding a chapter preserves the footer and native history", async ({
   page,
 }) => {

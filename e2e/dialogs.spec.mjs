@@ -42,6 +42,53 @@ for (const [path, résumé] of [
   });
 }
 
+test("Escape cancels a palette request before its module arrives", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const module = "**/js/dialogs.js";
+  const gate = Promise.withResolvers();
+  await page.route(
+    module,
+    async (route) => {
+      await gate.promise;
+      await route.fallback();
+    },
+    { times: 1 },
+  );
+  const requested = page.waitForRequest(module);
+  await page.keyboard.press("Control+k");
+  const url = (await requested).url();
+  await page.keyboard.press("Escape");
+  gate.resolve();
+  // Wait for that same browser module to finish, without a timing assumption.
+  await page.evaluate(async (url) => {
+    await import(url);
+  }, url);
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+  await page.keyboard.press("Control+k");
+  await expect(page.locator("#palette-input")).toBeFocused();
+});
+
+test("an interrupted terminal download offers localized recovery", async ({
+  page,
+}) => {
+  await page.route("**/js/dialogs.js", (route) => route.abort(), { times: 1 });
+  await page.goto("/de/");
+  const trigger = page.locator('[data-open="terminal"]');
+  await trigger.click();
+  const notice = page.getByRole("dialog", { name: /nicht geladen/ });
+  await expect(notice.getByRole("button", { name: "Schließen" })).toBeFocused();
+  await expect(
+    notice.getByRole("button", { name: "Seite neu laden" }),
+  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  await expect(notice).toBeHidden();
+  await page.locator(".mast .nav-resume").click();
+  await expect(page).toHaveURL(/\/de\/resume\/$/);
+});
+
 test("German search is ready at DOMContentLoaded", async ({ page }) => {
   await page.addInitScript(() => {
     document.addEventListener(

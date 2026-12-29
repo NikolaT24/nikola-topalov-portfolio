@@ -1,5 +1,5 @@
 import { escape, externalHref, origin } from "./layout.mjs";
-import { mark } from "./icons.mjs";
+import { icon, mark } from "./icons.mjs";
 import { localizedPath } from "../src/language.ts";
 import { github, resumePath } from "../src/catalog.ts";
 
@@ -134,13 +134,15 @@ function fileRow([filename, label], locale, id) {
       ? "Open PDF"
       : "Read file";
   return `<li><div class="file-name"><strong id="${id}-title">${escape(label)}</strong><code translate="no">${escape(file.split("/").pop())}</code></div>
-    <div class="file-actions"><a href="${preview}" aria-labelledby="${id}-open ${id}-title"><span id="${id}-open">${action}</span></a><a href="${file}" download aria-labelledby="${id}-save ${id}-title"><span id="${id}-save">Download</span></a></div></li>`;
+    <div class="file-actions"><a href="${preview}" aria-labelledby="${id}-open ${id}-title"><span id="${id}-open">${action}</span></a><a href="${file}" download aria-labelledby="${id}-save ${id}-title">${icon("download")}<span id="${id}-save">Download</span></a></div></li>`;
 }
 
 export function filesPage(locale) {
   const title = "Project files — Nikola Topalov";
   const description =
     "You may inspect and test my code privately. Reuse requires my written permission.";
+  const heading =
+    locale === "de" ? "Projekt<em>dateien</em>" : "Project <em>files</em>";
   const sections = groups
     .map(
       ([id, title, files, repository]) =>
@@ -153,12 +155,16 @@ export function filesPage(locale) {
         `<li>${repositoryLink(project)}<small translate="no">${escape(project[2])}</small></li>`,
     )
     .join("");
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#211c29">
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c0c14">
     <title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${origin}/files/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/files.css"><link rel="stylesheet" href="/contact-icons.css">
+    <meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin}/files/"><meta property="og:image" content="${origin}/media/social-cover.jpg"><meta property="og:image:alt" content="Nikola Topalov"><meta name="twitter:card" content="summary_large_image">
     <script type="module" src="/js/entries/files.js"></script></head><body>
-    <a class="skip" href="#main">Skip to content</a><header><div class="rail"><a class="brand" href="/" aria-label="Nikola Topalov, home">${mark}<span>Topalov.</span></a><div class="header-tools"></div></div></header>
-    <main id="main"><div class="intro"><h1>Project files</h1><p>${description}</p><div class="intro-links"><a href="/licenses/code.txt">Code license</a><a href="/licenses/notice.txt">Rights and credits</a><a ${externalHref(github)}>${escape(github.replace("https://", ""))}</a><a href="#github">More projects</a></div></div>
+    <a class="skip" href="#main">Skip to content</a><header><div class="rail"><a class="brand" href="/" aria-label="Nikola Topalov, home">${mark}<span>Topalov.</span></a>
+      <nav aria-label="Primary"><a href="/#work">Projects</a><a href="/#profile">Experience</a><a href="/#notebook">Notebook</a><a href="/#contact">Contact</a></nav>
+      <a class="resume" href="/resume/">Résumé</a><div class="header-tools"></div></div></header>
+    <main id="main"><div class="intro"><div class="rail"><h1>${heading}</h1><p>${description}</p><div class="intro-links"><a href="/licenses/code.txt">Code license</a><a href="/licenses/notice.txt">Rights and credits</a><a ${externalHref(github)}>${escape(github.replace("https://", ""))}</a><a href="#github">More projects</a></div></div></div>
+      <div class="rail">
       ${sections}
-      <section id="github" aria-labelledby="github-title"><h2 id="github-title">More on GitHub</h2><ul class="repository-list">${directory}</ul></section>
+      <section id="github" aria-labelledby="github-title"><h2 id="github-title">More on GitHub</h2><ul class="repository-list">${directory}</ul></section></div>
     </main></body></html>`;
 }

@@ -190,9 +190,9 @@
     "whoami · ls · open <Projekt|github|linkedin> · intersect a b c d e f · orient ax ay bx by cx cy · race 2|3|4 · structures cycle|versions|list|tree · api <Bestellnummer> · contact · resume · date · pwd · clear"
   ],
   [
-    "Nikola Topalov. Software engineering student at Sofia University. I build REST APIs and client tools, and have experience with SAP Business Network support workflows.",
+    "Nikola Topalov. Software engineering student at Sofia University. I build search engines and test distributed systems. I taught geometry and interned at SAP.",
     "Никола Топалов. Студент по софтуерно инженерство в Софийския университет. Разработвам REST API и клиентски приложения и имам опит с процесите по поддръжка на SAP Business Network.",
-    "Nikola Topalov. Ich studiere Software Engineering an der Universität Sofia. Ich entwickle REST-APIs und Client-Anwendungen und habe Erfahrung mit den Supportabläufen von SAP Business Network."
+    "Nikola Topalov. Ich studiere Software Engineering an der Universität Sofia. Ich entwickle Suchmaschinen und teste verteilte Systeme. Ich war Tutor für Geometrie und Praktikant bei SAP."
   ],
   [
     "Use ls to see the project names.",
@@ -266,9 +266,9 @@
   ],
   ["Explore projects", "Разгледайте проектите", "Projekte ansehen"],
   [
-    "Nikola Topalov, software engineering student building APIs and client tools",
+    "Nikola Topalov · Search and distributed systems",
     "Никола Топалов, студент по софтуерно инженерство и разработчик на API и клиентски приложения",
-    "Nikola Topalov, Student der Softwaretechnik und Entwickler von APIs und Client-Anwendungen"
+    "Nikola Topalov · Suchmaschinen und verteilte Systeme"
   ],
   ["Client applications", "Клиентски приложения", "Client-Anwendungen"],
   [
@@ -344,6 +344,7 @@
   ],
   ["The lost reply · API retries and idempotency", "Изгубеният отговор · повторни заявки и идемпотентност", "Die verlorene Antwort · Wiederholungen und Idempotenz bei APIs"],
   ["Test two e-invoicing rules", "Проверете две правила за електронни фактури", "Zwei Regeln für E-Rechnungen testen"],
+  ["Distributed systems", "", "Verteilte Systeme"],
   ["Information retrieval", "Извличане на информация", "Informationsabruf"],
   ["Electronic invoicing", "Електронно фактуриране", "Elektronische Rechnungsstellung"],
   ["Peppol · E-invoicing rules and Python tests", "Peppol · Правила за електронни фактури и тестове на Python", "Peppol · Regeln für E-Rechnungen und Python-Tests"],

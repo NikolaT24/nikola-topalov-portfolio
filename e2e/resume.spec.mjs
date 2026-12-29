@@ -30,6 +30,7 @@ for (const language of ["en", "de"]) {
       await page.locator(".cv-inner .cv-switch").click();
       const preview = page.locator("#preview");
       await expect(preview).toBeVisible();
+      await expect(page.locator(".cv-inner")).toBeHidden();
       await expect(preview.locator("img")).toHaveAttribute(
         "src",
         new RegExp("/media/resume-" + language + "[.]svg"),
@@ -73,6 +74,7 @@ for (const language of ["en", "de"]) {
       await expect(preview.locator(".cv-save-tools")).toBeVisible();
       await preview.locator(".cv-switch").click();
       await expect(page.locator(".cv-inner")).toBeVisible();
+      await expect(preview).toBeHidden();
     },
   );
 }

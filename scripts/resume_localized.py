@@ -16,14 +16,14 @@ from reportlab.pdfgen.canvas import Canvas
 
 from resume import (
     BOLD, SANS, SERIF, BLUE, BODY, INK, MUTED, A4, PAGE_HEIGHT, MARGIN, RIGHT,
-    RAIL_START, MAIN_END, ROOT, POSITIONS, PDF_REVISION, EMAIL, PHONE, LINKEDIN, GITHUB,
-    background, line, load_fonts as load_portfolio_fonts, measure, paragraph,
+    RAIL_START, MAIN_END, ROOT, POSITIONS, PDF_REVISION,
+    background, header, line, load_fonts as load_portfolio_fonts, measure, paragraph,
     project_list, text,
 )
 
 PRINT_COPY = {
     "de": {
-        "editorial": "Ich schreibe und redigiere Artikel und begutachte mit promovierten Kollegen eingereichte Beiträge.",
+        "editorial": "Ich schreibe Mathematikartikel und begutachte eingereichte Beiträge.",
         "subject": "Verteilte Systeme, Informationssuche und maschinelles Lernen",
     },
 }
@@ -32,26 +32,6 @@ PRINT_COPY = {
 def load_fonts(directory: Path) -> None:
     for name, file in [(SANS, "NotoSans-Regular.ttf"), (BOLD, "NotoSans-Bold.ttf"), (SERIF, "NotoSerif-Regular.ttf")]:
         pdfmetrics.registerFont(TTFont(name, directory / file))
-
-
-def top_block(c, copy, language):
-    line(c, MARGIN, RIGHT, 33, color=INK, weight=0.85)
-    line(c, MARGIN, MARGIN + 38, 33, color=BLUE, weight=2.9)
-    text(c, MARGIN - 1, 89, copy["Nikola Topalov"], SERIF, 55)
-    text(c, MARGIN, 117, copy["Software Engineering Student"], BOLD, 14)
-    paragraph(c, MARGIN, 136, copy["Distributed systems, information retrieval and machine learning"],
-              MAIN_END - MARGIN, size=9.6, leading=12, color=MUTED)
-    x = RAIL_START + 12
-    text(c, x, 63, copy["Sofia, Bulgaria"], BOLD, 10.1)
-    links = [
-        (EMAIL, f"mailto:{EMAIL}"),
-        (PHONE, "tel:" + PHONE.replace(" ", "")),
-        ("github.com/NikolaT24", GITHUB),
-        ("LinkedIn · " + copy["Nikola Topalov"], LINKEDIN),
-        ("nikolatopalov.com", f"https://nikolatopalov.com/{language}/"),
-    ]
-    for index, (label, href) in enumerate(links):
-        text(c, x, 82 + 14 * index, label, size=9.35, color=BLUE, href=href)
 
 
 def section_title(c, x, y, title, end, size):
@@ -63,9 +43,9 @@ def section_title(c, x, y, title, end, size):
 
 def primary_column(c, copy, language):
     width = MAIN_END - MARGIN
-    y = section_title(c, MARGIN, 188, copy["Selected projects"], MAIN_END, 19.8)
+    y = section_title(c, MARGIN, 188, copy["Selected projects"], MAIN_END, 22)
     y = project_list(c, y, language)
-    y = section_title(c, MARGIN, y + 8, copy["Experience"], MAIN_END, 19.8)
+    y = section_title(c, MARGIN, y + 8, copy["Experience"], MAIN_END, 22)
     for job in POSITIONS:
         details = f"{job['role']} · {job['dates']}"
         role, dates = copy[details].rsplit(" · ", 1)
@@ -89,7 +69,7 @@ def side_column(c, copy, language):
 
     def heading(y, value):
         title = copy[value]
-        size = min(15.8, 15.8 * width / measure(title, SERIF, 15.8))
+        size = min(19.5, 19.5 * (width - 3) / measure(title, SERIF, 19.5))
         text(c, x, y, title, SERIF, size)
         line(c, x, end, y + 7)
         return y + 25
@@ -139,7 +119,7 @@ def make_resume(target, language, copy):
     c.setSubject(PRINT_COPY[language]["subject"])
     c.setDateFormatter(lambda *_: f"D:{PDF_REVISION}000000Z")
     background(c)
-    top_block(c, copy, language)
+    header(c, language, copy)
     primary_column(c, copy, language)
     side_column(c, copy, language)
     c.showPage()

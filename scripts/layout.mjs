@@ -69,7 +69,7 @@ export function page({
   entry: customEntry,
   styles = [],
   shareImage = "/media/social-cover.jpg",
-  shareAlt = "Nikola Topalov, software engineering student building APIs and client tools",
+  shareAlt = "Nikola Topalov · Search and distributed systems",
 }) {
   const canonical = new URL(path, origin).href;
   const entry =
@@ -105,7 +105,7 @@ export function page({
             jobTitle: "Software Engineering Student",
             knowsAbout: [
               "Information retrieval",
-              "Electronic invoicing",
+              "Distributed systems",
               "REST APIs",
               "Client applications",
               "C++ concurrency",

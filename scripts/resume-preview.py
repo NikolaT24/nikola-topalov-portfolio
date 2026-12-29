@@ -9,6 +9,33 @@ import json
 import re
 import fitz
 
+
+def group_lines(markup):
+    """Reuse the transform and ink of each text run, keeping the vector outlines."""
+    glyph = re.compile(
+        r'<use xlink:href="(#[\w]+)" transform="matrix\(([.\d]+),0,0,-\2,([.\d]+),([.\d]+)\)" fill="(#[a-f0-9]+)"/>'
+    )
+    lines = []
+    previous = None
+    for line in markup.splitlines():
+        match = glyph.fullmatch(line)
+        group = (match[2], match[4], match[5]) if match else None
+        if group != previous:
+            if previous:
+                lines.append("</g>")
+            if group:
+                size, base, color = group
+                lines.append(f'<g transform="translate(0 {base}) scale({size} -{size})" fill="{color}">')
+            previous = group
+        if match:
+            # Offsets are measured in em and accurate to better than 0.003 pt.
+            offset = round(float(match[3]) / float(match[2]), 4)
+            lines.append(f'<use xlink:href="{match[1]}" x="{offset}"/>')
+        else:
+            lines.append(line)
+    return "\n".join(lines) + "\n"
+
+
 root = Path(__file__).resolve().parents[1] / "public"
 links = {}
 for lang in ("en", "de"):
@@ -44,7 +71,7 @@ for lang in ("en", "de"):
     # outline are accurate to well under 0.01 pt even on the large heading.
     markup = re.sub(r' data-text="[^"]*"', '', markup)
     markup = re.sub(r'\.\d{5,}', lambda m: m[0][:5], markup)
-    markup = markup.replace('font_', 'g')
+    markup = group_lines(markup.replace('font_', 'g'))
     content = f'<!-- pdf-sha256 {sha256(pdf).hexdigest()} -->\n' + markup
     (root / "media" / f"resume-{lang}.svg").write_text(content, encoding="utf-8")
 

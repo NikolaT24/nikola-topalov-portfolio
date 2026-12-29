@@ -315,7 +315,7 @@ async function execute(raw: string) {
       break;
     case "whoami":
       line(
-        "Nikola Topalov. Software engineering student at Sofia University. I build REST APIs and client tools, and have experience with SAP Business Network support workflows.",
+        "Nikola Topalov. Software engineering student at Sofia University. I build search engines and test distributed systems. I taught geometry and interned at SAP.",
       );
       break;
     case "pwd":

@@ -5,7 +5,7 @@ export const github = "https://github.com/NikolaT24";
 export const linkedin = "https://www.linkedin.com/in/nikola-topalov/";
 export const resumePath = "/downloads/Nikola-Topalov-Resume.pdf";
 export const editorialBoardDescription =
-  "I write articles on a range of mathematical topics, collaborate with colleagues who hold PhDs, and edit and review submissions.";
+  "I write mathematics articles and review submissions for the journal.";
 export function projectPath(id: string) {
   return id === "accentmirror" ? "/accentmirror/" : `/work/${id}/`;
 }

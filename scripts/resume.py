@@ -21,7 +21,7 @@ from reportlab.pdfgen.canvas import Canvas
 
 ROOT = Path(__file__).resolve().parents[1]
 POSITIONS = json.loads((ROOT / "scripts/resume-positions.json").read_text(encoding="utf-8"))
-PDF_REVISION = "20261223"
+PDF_REVISION = "20261229"
 PORTFOLIO = "https://nikolatopalov.com"
 GITHUB = "https://github.com/NikolaT24"
 LINKEDIN = "https://www.linkedin.com/in/nikola-topalov/"
@@ -30,19 +30,19 @@ PHONE = "+359 889 988 366"
 PAGE_WIDTH, PAGE_HEIGHT = A4
 MARGIN, MAIN_END, RAIL_START = 37, 376, 397
 RIGHT = PAGE_WIDTH - MARGIN
-INK = HexColor("#282131")
-BODY = HexColor("#332e3b")
-MUTED = HexColor("#5b5264")
-BLUE = HexColor("#5a3d70")
-RULE = HexColor("#d6cdd9")
-RAIL = HexColor("#f2edf3")
+INK = HexColor("#181626")
+BODY = HexColor("#28253a")
+MUTED = HexColor("#524d67")
+BLUE = HexColor("#523797")
+RULE = HexColor("#cdc6e2")
+RAIL = HexColor("#f1effb")
 SANS, BOLD, SERIF = "Inter Text", "Inter Semibold", "Instrument Serif"
 
 
 def load_fonts() -> None:
     modules = ROOT / "node_modules"
     inter = modules / "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
-    serif = modules / "@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2"
+    serif = modules / "@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2"
     for name, file, weight in [(SANS, inter, 400), (BOLD, inter, 620), (SERIF, serif, None)]:
         with FontSource(file, recalcTimestamp=False) as font:
             if weight:
@@ -97,7 +97,7 @@ def paragraph(c: Canvas, x: float, top: float, value: str, width: float, *,
 
 
 def section(c: Canvas, x: float, top: float, title: str, end: float) -> float:
-    last = text(c, x, top, title, SERIF, 23.5)
+    last = text(c, x, top, title, SERIF, 23.5, INK)
     line(c, last + 12, end, top - 4.5)
     return top + 23
 
@@ -175,26 +175,47 @@ def experience(c: Canvas, top: float, employer: str, role: str, date: str, detai
     return last + 23
 
 
-def header(c: Canvas) -> None:
-    line(c, MARGIN, RIGHT, 33, color=INK, weight=0.85)
-    line(c, MARGIN, MARGIN + 38, 33, color=BLUE, weight=2.9)
-    text(c, MARGIN - 1, 91, "Nikola Topalov", SERIF, 55)
-    text(c, MARGIN, 121, "Software Engineering Student", BOLD, 14.7)
-    text(c, MARGIN, 139.5, "Distributed systems, information retrieval and machine learning", SANS, 10.1, MUTED)
+def header(c: Canvas, language="en", copy=None) -> None:
+    def tr(label):
+        return copy[label] if copy is not None else label
+
+    # Expose the name as two selectable words, using the same faces as the cover.
+    split = text(c, MARGIN - 2, 79, "Nikola", BOLD, 45)
+    right = text(c, split + 10, 79, "Topalov", SERIF, 55, BLUE)
+    assert right < MAIN_END - 2
+    text(c, MARGIN, 110, tr("Software Engineering Student"), BOLD, 14.5)
+    paragraph(c, MARGIN, 129, tr("Distributed systems, information retrieval and machine learning"),
+              MAIN_END - MARGIN, size=10.1, leading=12, color=MUTED)
     x = RAIL_START + 12
-    text(c, x, 63, "Sofia, Bulgaria", BOLD, 10.6)
-    text(c, x, 84, EMAIL, SANS, 9.8, BLUE, href="mailto:" + EMAIL)
-    text(c, x, 100, PHONE, SANS, 9.8, BLUE, href="tel:" + PHONE.replace(" ", ""))
-    text(c, x, 116, "github.com/NikolaT24", SANS, 9.8, BLUE, href=GITHUB)
-    text(c, x, 132, "LinkedIn · Nikola Topalov", SANS, 9.8, BLUE, href=LINKEDIN)
-    text(c, x, 148, "nikolatopalov.com", BOLD, 9.8, BLUE, href=PORTFOLIO + "/")
+    text(c, x, 47, tr("Sofia, Bulgaria"), BOLD, 10.6)
+    contact = [
+        (EMAIL, "mailto:" + EMAIL),
+        (PHONE, "tel:" + PHONE.replace(" ", "")),
+        ("github.com/NikolaT24", GITHUB),
+        ("LinkedIn · Nikola Topalov", LINKEDIN),
+        ("nikolatopalov.com", PORTFOLIO + ("/de/" if language == "de" else "/")),
+    ]
+    for row, (label, href) in enumerate(contact):
+        text(c, x, 66 + 16 * row, label, BOLD if row == 4 else SANS, 9.8, BLUE, href=href)
 
 
 def background(c: Canvas) -> None:
+    # Thin, scalable curves echo the horizon. Keep the page white for printing.
+    c.saveState()
+    for i, color in enumerate(("#c7bef6", "#d9d3f6", "#b9acf0", "#8d7acf")):
+        c.setStrokeColor(HexColor(color))
+        c.setLineWidth(0.55 if i < 3 else 0.9)
+        c.bezier(MARGIN, PAGE_HEIGHT - 149 - 2.5 * i,
+                 210, PAGE_HEIGHT - 175 + 4 * i,
+                 371, PAGE_HEIGHT - 127 - i,
+                 RIGHT, PAGE_HEIGHT - 155 + 2.5 * i)
+    c.setFillColor(BLUE)
+    c.circle(297.64, PAGE_HEIGHT - 147.25, 2, fill=1, stroke=0)
     rail_top, rail_bottom = 165, PAGE_HEIGHT - 34
     c.setFillColor(RAIL)
-    c.rect(RAIL_START, PAGE_HEIGHT - rail_bottom, RIGHT - RAIL_START,
-           rail_bottom - rail_top, fill=1, stroke=0)
+    c.roundRect(RAIL_START, PAGE_HEIGHT - rail_bottom, RIGHT - RAIL_START,
+                rail_bottom - rail_top, 11, fill=1, stroke=0)
+    c.restoreState()
 
 
 def sidebar(c: Canvas) -> None:
@@ -202,7 +223,7 @@ def sidebar(c: Canvas) -> None:
     width = end - x
 
     def heading(top: float, value: str) -> None:
-        text(c, x, top, value, SERIF, 21)
+        text(c, x, top, value, SERIF, 21, INK)
         line(c, x, end, top + 9)
 
     def label(top: float, value: str) -> None:
@@ -234,7 +255,7 @@ def sidebar(c: Canvas) -> None:
     heading(650, "Academic work")
     text(c, x, 676, "Editorial Board Member", BOLD, 10.65)
     text(c, x, 691, "Mathematics Plus", SANS, 10.4, BODY)
-    last = paragraph(c, x, 707, "I write and edit articles and review submissions with colleagues who hold PhDs.",
+    last = paragraph(c, x, 707, "I write mathematics articles and review submissions for the journal.",
                      width, size=9.6, leading=12.4)
     text(c, x, last + 19, "Medalist", BOLD, 10.65)
     bottom = paragraph(c, x, last + 35, "Bulgarian National Mathematical Olympiad", width, size=10.05, leading=13.5)

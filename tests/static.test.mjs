@@ -130,6 +130,7 @@ test("conditional requests avoid transferring unmodified documents", async () =>
 });
 test("downloads are attachments and static HEAD requests have no body", async () => {
   const r = get("/downloads/file.pdf", { method: "HEAD" });
+  assert.equal(r.headers.get("cache-control"), "no-cache");
   assert.equal(
     r.headers.get("content-disposition"),
     'attachment; filename="file.pdf"',

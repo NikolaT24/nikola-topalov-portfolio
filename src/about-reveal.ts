@@ -400,7 +400,9 @@ export function mountPortrait() {
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
   });
-  dialog.addEventListener("close", () =>
-    original.focus({ preventScroll: true }),
-  );
+  dialog.addEventListener("close", () => {
+    // The top layer may already belong to another dialog after Ctrl+K.
+    if (!document.querySelector("dialog[open]"))
+      original.focus({ preventScroll: true });
+  });
 }
