@@ -171,42 +171,13 @@
   }
 }
 
-/* Native page changes retain the masthead. No click interception, extra
-   navigation waits or timers, and no movement on a reduced-motion device. */
+/* Keep the masthead fixed and animate the incoming document itself.
+   A navigation snapshot can intercept the first tap on a project control. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-  @supports selector(::view-transition-new(root)) {
-    .folio-interior main:not(.cv-sheet) {
-      animation: none;
-    }
-  }
-  ::view-transition {
-    pointer-events: none;
-  }
-  .mast {
-    view-transition-name: navigation;
-  }
-  ::view-transition-group(*) {
-    animation-duration: 210ms;
-  }
-  ::view-transition-old(root) {
-    animation: folio-page-out 140ms ease-in both;
-  }
-  ::view-transition-new(root) {
-    animation: folio-page-in 210ms var(--ease) both;
-  }
-  @keyframes folio-page-out {
-    to {
-      opacity: 0;
-    }
-  }
-  @keyframes folio-page-in {
-    from {
-      opacity: 0;
-      transform: translateY(5px);
-    }
+  .folio-interior main:not(.cv-sheet) {
+    --entrance-travel: 4px;
+    --entrance-opacity: 0.82;
+    animation: editorial-arrive 215ms var(--ease);
   }
   .recruiter-actions > a,
   .recruiter-intro .contact-links a::before,
