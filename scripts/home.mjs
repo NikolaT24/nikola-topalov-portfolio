@@ -70,7 +70,8 @@ function notebook() {
 }
 export function home() {
   return page({
-    title: "Nikola Topalov — Software Engineering, Search & Distributed Systems",
+    title:
+      "Nikola Topalov — Software Engineering, Search & Distributed Systems",
     description:
       "Nikola Topalov, software engineering student at Sofia University and former SAP intern. Explore my work in search, distributed systems and computational geometry.",
     active: "Overview",
