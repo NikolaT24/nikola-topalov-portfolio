@@ -48,14 +48,12 @@ test("Escape cancels a palette request before its module arrives", async ({
   await page.goto("/");
   const module = "**/js/dialogs.js";
   const gate = Promise.withResolvers();
-  await page.route(
-    module,
-    async (route) => {
-      await gate.promise;
-      await route.fallback();
-    },
-    { times: 1 },
-  );
+  // Keep the handler registered until fallback reaches the context route
+  // used by the in-process Worker. The resolved gate lets retries through.
+  await page.route(module, async (route) => {
+    await gate.promise;
+    await route.fallback();
+  });
   const requested = page.waitForRequest(module);
   await page.keyboard.press("Control+k");
   const url = (await requested).url();
