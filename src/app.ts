@@ -117,21 +117,7 @@ all<HTMLButtonElement>("[data-copy]").forEach((button) =>
     const text = button.dataset.copy!,
       hint = get("[data-copy-status]");
     try {
-      if (navigator.clipboard?.writeText)
-        await navigator.clipboard.writeText(text);
-      else {
-        const field = document.createElement("textarea");
-        field.value = text;
-        field.setAttribute("readonly", "");
-        field.style.position = "fixed";
-        field.style.opacity = "0";
-        document.body.append(field);
-        field.select();
-        const ok = document.execCommand("copy");
-        field.remove();
-        button.focus();
-        if (!ok) throw Error();
-      }
+      await navigator.clipboard.writeText(text);
       get("span", button).textContent = "Email copied";
       hint.textContent = "Email address copied.";
     } catch {
@@ -146,3 +132,5 @@ all<HTMLButtonElement>("[data-copy]").forEach((button) =>
     }
   }),
 );
+// Keep space for these controls, but only offer actions once they work.
+document.documentElement.dataset.toolsReady = "";

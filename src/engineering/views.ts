@@ -40,7 +40,7 @@ export function traceDiagram(
   ).join("");
   const numbers = steps
     .map(
-      (s, i) =>
+      (_, i) =>
         `<g class="trace-index"><path d="M${x(i)} 24v${height - 42}"/><text x="${x(i)}" y="14" text-anchor="middle">${i + 1}</text></g>`,
     )
     .join("");

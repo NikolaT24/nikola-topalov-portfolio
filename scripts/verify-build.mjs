@@ -254,7 +254,7 @@ for (const route of assets) {
   const source = await response.text();
   const references = mime.includes("javascript")
     ? source.matchAll(
-        /(?:\bfrom\s+|\bimport\s*(?:\(\s*)?)["'](\.{1,2}\/[^"']+)["']/g,
+        /(?:\bfrom\s*|\bimport\s*(?:\(\s*)?)["'](\.{1,2}\/[^"']+)["']/g,
       )
     : source.matchAll(/url\(\s*["']?([^\s"')]+)["']?\s*\)/g);
   for (const [, reference] of references) {
@@ -712,6 +712,18 @@ assert.equal(mathFont.headers.get("content-type"), "font/woff2");
 assert.equal(
   Buffer.from(await mathFont.arrayBuffer()).toString("ascii", 0, 4),
   "wOF2",
+);
+// Only these two modules are needed for the initial English homepage.
+const initialModules = ["/js/home.js", "/js/localize.js"];
+let initialBytes = 0;
+for (const module of initialModules) {
+  const script = await fetchPath(module);
+  assert.equal(script.status, 200);
+  initialBytes += gzipSync(await script.text()).length;
+}
+assert.ok(
+  initialBytes <= 11 * 1024,
+  "Initial homepage JavaScript exceeds 11 KiB gzip",
 );
 const homeGzip = gzipSync(documents.get("/")).length;
 for (const prefix of ["", "/de"]) {

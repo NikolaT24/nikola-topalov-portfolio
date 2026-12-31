@@ -340,9 +340,7 @@ export function mountAboutReveal() {
       animate(destination, false);
     else redraw();
   }
-  if (typeof reduced.addEventListener === "function")
-    reduced.addEventListener("change", preferenceChanged);
-  else reduced.addListener?.(preferenceChanged);
+  reduced.addEventListener("change", preferenceChanged);
   function invalidate() {
     screen.invalidate();
     if (progress > 0 && progress < 1) redraw();

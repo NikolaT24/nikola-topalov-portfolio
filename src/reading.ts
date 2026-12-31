@@ -174,9 +174,6 @@ export function mountReading(
     document.addEventListener("toggle", resize, true);
     document.fonts?.ready.then(resize);
   }
-  for (const query of [motion, spread]) {
-    if (query.addEventListener) query.addEventListener("change", reset);
-    else query.addListener?.(reset);
-  }
+  for (const query of [motion, spread]) query.addEventListener("change", reset);
   reset();
 }

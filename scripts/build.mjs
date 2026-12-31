@@ -11,7 +11,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { isUtf8 } from "node:buffer";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import ts from "typescript";
+import { browserModules, stylesheet, workerScript } from "./compile.mjs";
 import { deflateSync, zipSync, unzipSync, strToU8 } from "fflate";
 import { stationStyles } from "./atlas.mjs";
 import { sky, foreground, horizon } from "./cover-curves.mjs";
@@ -117,16 +117,6 @@ async function walk(dir, base = "") {
   return out;
 }
 const from = (rel) => readFile(path.join(root, rel));
-function compile(source) {
-  return ts.transpileModule(source, {
-    compilerOptions: {
-      target: ts.ScriptTarget.ES2022,
-      module: ts.ModuleKind.ESNext,
-      rewriteRelativeImportExtensions: true,
-      removeComments: true,
-    },
-  }).outputText;
-}
 // Keep retired editions out of both the public asset manifest and the source ZIP.
 const publicFiles = (await walk(path.join(root, "public"))).filter(
   (name) => !/-bg\.(?:jpg|pdf)$/.test(name),
@@ -257,14 +247,11 @@ for (const [alias, pkg, file] of fonts) {
     types[".txt"],
   );
 }
-for (const file of await walk(path.join(root, "src"))) {
-  if (file.endsWith(".ts") && !file.startsWith("evidence/"))
-    asset(
-      "/js/" + file.replace(/\.ts$/, ".js"),
-      compile((await from("src/" + file)).toString()),
-      types[".js"],
-    );
-}
+const clientFiles = (await walk(path.join(root, "src"))).filter(
+  (name) => name.endsWith(".ts") && !name.startsWith("evidence/"),
+);
+for (const [url, bytes] of await browserModules(clientFiles))
+  asset(url, bytes, types[".js"]);
 for (const file of ["camera", "domain", "orbits", "strip"])
   asset(
     "/source/" + file + ".ts",
@@ -365,6 +352,10 @@ for (const language of translatedLanguages) {
       types[".js"],
     );
   }
+}
+for (const [url, file] of Object.entries(assets)) {
+  if (url.endsWith(".css") && url !== "/accentmirror.css")
+    asset(url, await stylesheet(file.text), file.mime);
 }
 const clientHash = createHash("sha256");
 for (const name of Object.keys(assets)
@@ -864,11 +855,6 @@ for (const [route, packedFile] of Object.entries(assets)) {
   if (!readme) throw new Error("Missing archive README: " + route);
   asset(archiveReadmePath(path.basename(route)), readme, types[".txt"]);
 }
-const api = await workerModule("server/workbench.ts", {
-  "../src/whole-input.ts": await workerModule("src/whole-input.ts"),
-});
-const serve = compile((await from("server/static.ts")).toString());
-const replay = compile((await from("server/replays.ts")).toString());
 // A replay has a finite set of public questions. Prepare the localized sections
 // once, so a shared link shows the right finding before any scripts load.
 const examples = {};
@@ -913,73 +899,7 @@ for (const language of languages) {
     }
   }
 }
-// Keep each server module's exports and private names in its own scope. Resolve
-// the small, known dependency graph at build time for the single-file Worker.
-async function workerModule(filename, imports = {}) {
-  const code = ts
-    .transpileModule((await from(filename)).toString(), {
-      compilerOptions: {
-        target: ts.ScriptTarget.ES2022,
-        module: ts.ModuleKind.CommonJS,
-        removeComments: true,
-      },
-    })
-    .outputText.replace(/\brequire\("([^"]+)"\)/g, (_, specifier) => {
-      if (!Object.hasOwn(imports, specifier))
-        throw Error("Unbundled import in " + filename + ": " + specifier);
-      return imports[specifier];
-    });
-  return "(() => { const exports = {};\n" + code + "\nreturn exports; })()";
-}
-const retrieval = await workerModule("src/evidence/model.ts");
-const evaluation = await workerModule("src/evidence/evaluation.ts", {
-  "./model.ts": "retrieval",
-});
-const decision = await workerModule("src/evidence/decision.ts", {
-  "./model.ts": "retrieval",
-});
-const decisionCopy = await workerModule("src/decision-copy.ts");
-const decisionDisplay = await workerModule("src/decision-display.ts", {
-  "./decision-copy.ts": "decisionCopy",
-});
-const decisionRenderer = await workerModule("scripts/decision-panel.mjs", {
-  "../src/decision-copy.ts": "decisionCopy",
-  "../src/decision-display.ts": "decisionDisplay",
-  "../src/evidence/decision.ts": "decision",
-});
-const evidenceService = await workerModule("server/evidence.ts", {
-  "../src/evidence/model.ts": "retrieval",
-  "../src/evidence/evaluation.ts": "evaluation",
-  "../src/evidence/decision.ts": "decision",
-});
-const worker = `const { api } = ${api};
-${serve}
-${replay}
-const retrieval = ${retrieval};
-const evaluation = ${evaluation};
-const decision = ${decision};
-const decisionCopy = ${decisionCopy};
-const decisionDisplay = ${decisionDisplay};
-const decisionRenderer = ${decisionRenderer};
-const evidenceService = ${evidenceService};
-const examples = ${JSON.stringify(examples)};
-const assets = ${JSON.stringify(assets)};
-export default {
-  async fetch(request) {
-    const url = new URL(request.url);
-    const path = url.pathname;
-    if (path.startsWith('/api/v1/evidence/')) return evidenceService.evidenceApi(request);
-    if (path.startsWith('/api/')) return api(request);
-    const reading = request.method === 'GET' || request.method === 'HEAD';
-    let variant = url.searchParams.has('evidence') && reading
-      ? await decisionRenderer.sharedDecisionAsset(url, assets)
-      : undefined;
-    if (reading && url.searchParams.has('compare') && Object.hasOwn(examples, path))
-      variant = await replayPage(url, variant ?? assets[path], examples[path]);
-    return serveAsset(request, assets, assets['/404.html'], ${JSON.stringify(clientVersion)}, variant);
-  }
-};
-`;
+const worker = await workerScript(assets, examples, clientVersion);
 // Keep the previous complete artifact readable while a watcher or another build is running.
 async function atomicOutput(file, data) {
   const temporary = file + ".new-" + randomUUID();

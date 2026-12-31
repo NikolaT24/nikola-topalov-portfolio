@@ -34,10 +34,10 @@ for (const chapter of document.querySelectorAll<HTMLDetailsElement>(
 )) {
   const load = chapters[chapter.dataset.notebook!];
   const summary = chapter.querySelector("summary")!;
-  // A fast tap on a deep link must not reach an unbound control. The static
-  // study links remain available if a module cannot load.
+  // Study links work as ordinary links while the optional controls load.
+  // Never disable them, even if a module request stalls indefinitely.
   const controls = chapter.querySelectorAll<HTMLElement>(
-    ".lab-tabs, .lab-controls, [data-home-study], [data-home-option], [data-strip-step]",
+    ".lab-tabs, .lab-controls, [data-home-option], [data-strip-step]",
   );
   for (const control of controls) control.inert = true;
   let pending: Promise<(() => void) | null> | undefined;
@@ -57,7 +57,7 @@ for (const chapter of document.querySelectorAll<HTMLDetailsElement>(
     if (!chapter.open) return;
     for (const control of controls) {
       control.inert = false;
-      if (!control.matches("a")) control.hidden = !mount;
+      control.hidden = !mount;
     }
     if (!mount) return;
     chapter.removeEventListener("toggle", enhance);

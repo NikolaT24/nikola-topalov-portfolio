@@ -55,11 +55,13 @@ npm run build
 npm start
 ```
 
-Open [localhost:4173](http://localhost:4173). Set `PORT` to change the port or `SITE_ORIGIN` before building to change the canonical URL. Rebuild after a source edit.
+Open [localhost:4173](http://localhost:4173). Set `PORT` to change the port or `SITE_ORIGIN` before building to change the canonical URL. Use `npm run dev` while editing. It watches source files, styles, translations and templates, builds a fresh copy, then restarts the server. Refresh the browser to see the changes. A failed build leaves the last successful version available.
 
 ## How a request reaches the site
 
-The build produces English and German HTML, compiles the browser modules and packages the assets with a Fetch API handler. The Node adapter runs the same handler locally.
+The build renders English and German HTML before any scripts run. TypeScript 7 checks the source, and esbuild bundles the browser code and Fetch API handler. The Node adapter runs the same handler locally.
+
+The English homepage initially requests two JavaScript modules with a combined budget of 11 KiB compressed. The shared localization module is preloaded alongside the main entry. German pages also load their translated text. Search, the terminal and the interactive studies load on demand. Study links remain usable while their controls are loading.
 
 ![The evidence and order APIs return JSON. For pages and assets, rebuild the evidence for a saved comparison or decision, or look up the file, then serve the localized result.](public/media/request-routes.png)
 
@@ -70,11 +72,11 @@ npm run check
 npm test
 npm run verify
 npm run verify:downloads
-npx playwright install --with-deps chromium
+npx playwright install --with-deps --only-shell chromium firefox webkit
 npm run test:e2e
 ```
 
-Run these commands after building. The download checks require Python 3.10 or later. The [workflow](.github/workflows/ci.yml) also runs the Java 17 and C++ checks and compares the case studies against pinned project revisions. The browser suite covers desktop, tablet and mobile layouts in both languages.
+Run these commands after building. The download checks require Python 3.10 or later. The [workflow](.github/workflows/ci.yml) also runs the Java 17 and C++ checks and compares the case studies against pinned project revisions. Chromium runs the full suite at desktop, tablet and mobile widths. Firefox and mobile WebKit also check both languages, portrait controls, filtering, résumé previews, clipboard fallback and interrupted requests.
 
 ## License and reuse
 

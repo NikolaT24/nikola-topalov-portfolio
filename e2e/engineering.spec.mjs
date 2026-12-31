@@ -24,6 +24,12 @@ test("the data structures bench links its measured fixtures to both experiments"
   page,
 }) => {
   await page.goto("/#bench");
+  // This scenario tests the enhanced preview. The static link works sooner.
+  await expect(page.locator('[data-home-option="0"]')).toBeEnabled();
+  await expect(page.locator('[data-home-option="0"]')).not.toHaveAttribute(
+    "inert",
+    "",
+  );
   await page.locator("[data-home-study=structures]").click();
   const panel = page.locator("#home-readout");
   await expect(panel.locator(".delta-pair strong")).toHaveText(["15", "12"]);

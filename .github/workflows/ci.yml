@@ -36,7 +36,7 @@ jobs:
       - run: npm run build
       - run: npm run verify
       - run: npm run verify:downloads
-      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npx playwright install --with-deps --only-shell chromium firefox webkit
       - run: npm run test:e2e -- --workers=2
 
   case-studies:

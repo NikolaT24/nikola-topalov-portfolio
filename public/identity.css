@@ -1,3 +1,6 @@
+html:not([data-tools-ready]) :is([data-open], [data-copy]) {
+  visibility: hidden;
+}
 /* Shared identity for the cover, case studies and résumé. */
 :root {
   --folio-ink: #182823;
