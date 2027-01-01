@@ -721,6 +721,14 @@ html:has(.paper-trail) {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
 }
+#invoice-results .pt-spec p {
+  margin-top: 1rem;
+  hyphens: manual;
+  text-wrap: pretty;
+}
+#invoice-results .pt-spec strong {
+  color: var(--pt-accent);
+}
 .pt-eval-links {
   display: flex;
   flex-wrap: wrap;

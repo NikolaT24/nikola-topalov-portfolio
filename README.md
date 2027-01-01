@@ -34,6 +34,8 @@ I built this portfolio around questions you can investigate yourself. Each exper
 
 **Search ranking.** On 7,665 held-out UK tender titles, BM25 ranked the correct record first 4,679 times. Reranking the top 20 candidates with gradient boosting raised that to 4,786. It recovered 126 matches and lost 19, a net gain of 107. The [evaluation](scripts/paper-trail/standalone/benchmark/README.md) and [raw results](scripts/paper-trail/standalone/benchmark/results.json) cover public procurement data. The invoice above is a separate fictional example.
 
+**Invoice evidence.** I tested the same four-document limit on [32 new synthetic orders](https://nikolatopalov.com/work/paper-trail/#invoice-results). Reserving space for relevant order, invoice, credit and receipt records raised hybrid retrieval from 20 to 31 exact findings. It correctly abstained on all 12 unsupported questions. One answer needed five records. [Reproduce the comparison](https://github.com/NikolaT24/Paper-Trail/tree/main/invoice-benchmark) with `node invoice-benchmark/compare.mjs`.
+
 **Computational geometry.** Run this from the repository root with Node.js 24.3 or later. These two commands need no packages.
 
 ```sh

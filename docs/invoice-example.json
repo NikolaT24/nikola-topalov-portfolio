@@ -1,0 +1,26 @@
+{
+  "scope": { "orderId": "BUY-47", "lineId": "A", "sku": "Cap", "shipment": "Dock-2" },
+  "query": "What is the invoice difference after credit?",
+  "asOf": "2026-07-14T15:00:00Z",
+  "mode": "hybrid",
+  "sources": [
+    {
+      "id": "O-47", "orderId": "BUY-47", "at": "2026-07-14T08:00:00Z",
+      "kind": "Purchase order", "title": "Approved order", "text": "Four caps at GBP 2.45.",
+      "line": { "type": "commercial", "lineId": "A", "sku": "Cap",
+        "quantity": 4, "currency": "GBP", "unitPriceMinor": 245, "totalMinor": 980 }
+    },
+    {
+      "id": "B-47", "orderId": "BUY-47", "at": "2026-07-14T09:00:00Z",
+      "kind": "Invoice", "title": "Supplier invoice", "text": "Seven caps billed at GBP 2.45.",
+      "line": { "type": "commercial", "lineId": "A", "sku": "Cap", "shipment": "Dock-2",
+        "quantity": 7, "currency": "GBP", "unitPriceMinor": 245, "totalMinor": 1715 }
+    },
+    {
+      "id": "C-47", "orderId": "BUY-47", "at": "2026-07-14T13:00:00Z",
+      "kind": "Credit note", "title": "Supplier credit", "text": "One cap credited on B-47.",
+      "line": { "type": "commercial", "lineId": "A", "sku": "Cap", "shipment": "Dock-2",
+        "invoiceId": "B-47", "quantity": 1, "currency": "GBP", "unitPriceMinor": 245, "totalMinor": 245 }
+    }
+  ]
+}

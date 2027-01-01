@@ -601,7 +601,28 @@ asset(
   ),
   types[".zip"],
 );
+const invoiceFiles = [
+  "docs/invoice-example.json",
+  "invoice-benchmark/README.md",
+  "invoice-benchmark/compare.mjs",
+  "invoice-benchmark/evaluate.mjs",
+  "invoice-benchmark/fresh.mjs",
+  "invoice-benchmark/fresh-gold.mjs",
+  "invoice-benchmark/transactions.mjs",
+  "invoice-benchmark/gold.mjs",
+  "invoice-benchmark/summary.json",
+];
+asset(
+  "/source/invoice-results.json",
+  await from("invoice-benchmark/summary.json"),
+  types[".json"],
+);
 const evidenceFiles = [
+  ...invoiceFiles,
+  "scripts/paper-trail/invoice.mjs",
+  "src/evidence/reconcile.ts",
+  "tests/invoice.test.mjs",
+  "tests/invoice-benchmark.test.mjs",
   "src/citation-check.ts",
   "public/reference.css",
   "public/downloads/reference_check.py",
@@ -745,6 +766,7 @@ asset(
   types[".zip"],
 );
 const sourceFiles = [
+  ...invoiceFiles,
   ...publicFiles
     .filter((name) => !name.endsWith(".patch"))
     .map((name) => "public/" + name),

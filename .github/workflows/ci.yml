@@ -90,16 +90,25 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: NikolaT24/Paper-Trail
-          ref: 422f155e8cfc8e07031335aad797bbb547e17321
+          ref: 07566f0754882ed1d873423444f6f933edef1d75
           path: upstream/paper
           sparse-checkout: |
             benchmark
+            invoice-benchmark
+            docs
+            scripts/paper-trail
             src/evidence
             tests
       - name: Check the public procurement study against the repository
         run: |
           diff -ru upstream/paper/benchmark scripts/paper-trail/standalone/benchmark
           diff -ru upstream/paper/src/evidence src/evidence
+          diff -ru upstream/paper/invoice-benchmark invoice-benchmark
+          cmp upstream/paper/docs/invoice-example.json docs/invoice-example.json
+          cmp upstream/paper/scripts/paper-trail/invoice.mjs scripts/paper-trail/invoice.mjs
+          for test in upstream/paper/tests/invoice*.test.mjs; do
+            cmp "$test" "tests/${test##*/}"
+          done
           for test in upstream/paper/tests/evidence-*.test.mjs; do
             cmp "$test" "tests/${test##*/}"
           done

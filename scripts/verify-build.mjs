@@ -1056,6 +1056,12 @@ for (const [name, required] of sourceArchives) {
       "docs/order-at-1000.svg",
       "package-lock.json",
       "scripts/paper-trail/demo.mjs",
+      "src/evidence/reconcile.ts",
+      "scripts/paper-trail/invoice.mjs",
+      "docs/invoice-example.json",
+      "invoice-benchmark/compare.mjs",
+      "invoice-benchmark/summary.json",
+      "tests/invoice-benchmark.test.mjs",
     ])
       assert.ok(files[entry], entry);
     assert.ok(!files[".env"] && !files["paper-trail.sqlite"]);
@@ -1098,6 +1104,20 @@ for (const [name, required] of sourceArchives) {
         assert.ok(forecast.includes('for="forecast-' + n + '"'));
         assert.ok(forecast.includes('id="forecast-' + n + '-ranking"'));
       }
+    }
+    const invoiceResults = await fetchPath("/source/invoice-results.json");
+    assert.deepEqual(
+      new Uint8Array(await invoiceResults.arrayBuffer()),
+      files["invoice-benchmark/summary.json"],
+    );
+    for (const prefix of ["", "/de"]) {
+      const article = documents.get(prefix + "/work/paper-trail/");
+      assert.ok(article.includes('id="invoice-results"'));
+      assert.ok(article.includes('href="/source/invoice-results.json"'));
+      for (const row of JSON.parse(
+        new TextDecoder().decode(files["invoice-benchmark/summary.json"]),
+      ).filter((r) => r.dataset === "fresh"))
+        assert.ok(article.includes(">" + row.exact + "/" + row.total + "<"));
     }
     const guide = await fetchPath("/source/paper-trail.md");
     assert.deepEqual(

@@ -128,6 +128,17 @@ class CorpusTests(unittest.TestCase):
             self.assertEqual(corpus.download(self.path), self.path)
             self.assertEqual([c.args[0] for c in get.call_args_list], [corpus.SOURCE, corpus.FALLBACK])
 
+    def test_invalid_deflate_block_uses_verified_fallback(self):
+        payload = b"{}\n"
+        # A valid gzip header followed by a reserved DEFLATE block type.
+        broken = gzip.compress(payload, mtime=0)[:10] + b"\x07"
+        replies = [io.BytesIO(broken), io.BytesIO(gzip.compress(payload))]
+        with patch.object(corpus, "SHA256", hashlib.sha256(payload).hexdigest()), \
+                patch("urllib.request.urlopen", side_effect=replies) as get:
+            self.assertEqual(corpus.download(self.path), self.path)
+        self.assertEqual([c.args[0] for c in get.call_args_list], [corpus.SOURCE, corpus.FALLBACK])
+        self.assertEqual(gzip.decompress(self.path.read_bytes()), payload)
+
     def test_mismatch_never_creates_or_overwrites_cache(self):
         changed = gzip.compress(b"{}\n")
         with patch("urllib.request.urlopen", return_value=io.BytesIO(changed)):

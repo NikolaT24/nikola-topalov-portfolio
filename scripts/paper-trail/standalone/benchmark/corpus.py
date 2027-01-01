@@ -15,6 +15,7 @@ import tempfile
 import unicodedata
 import urllib.request
 import warnings
+import zlib
 
 SOURCE = ("https://fastly.data.open-contracting.org/downloads/"
           "united_kingdom_contracts_finder_releases/4495/2024.jsonl.gz")
@@ -167,7 +168,7 @@ def download(path: Path | str = DEFAULT_PATH, *, allow_changed: bool = False) ->
                 with urllib.request.urlopen(source, timeout=90) as response, part.open("wb") as out:
                     shutil.copyfileobj(response, out, length=1024 * 1024)
                 digest = snapshot_sha256(part)
-            except (OSError, EOFError):
+            except (OSError, EOFError, zlib.error):
                 if source == FALLBACK:
                     raise
                 continue

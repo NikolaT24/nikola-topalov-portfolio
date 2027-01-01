@@ -1,0 +1,27 @@
+// Labels specified without invoking the investigator. Even a five-source
+// question remains answerable in the gold standard, regardless of our budget.
+export const freshGold = {
+  4207: ["variance", ["4207P", "4207B"], "Order GBP 18.00. Invoice GBP 24.00. Credits GBP 0.00. Net GBP 24.00. Difference +GBP 6.00."],
+  5931: ["variance", ["5931P", "5931B"], "Order EUR 199.90. Invoice EUR 159.92. Credits EUR 0.00. Net EUR 159.92. Difference -EUR 39.98."],
+  2764: ["variance", ["2764P", "2764B"], "Order USD 81.00. Invoice USD 90.00. Credits USD 0.00. Net USD 90.00. Difference +USD 9.00."],
+  8328: ["variance", ["8328P", "8328B"], "Order EUR 79.20. Invoice EUR 79.20. Credits EUR 0.00. Net EUR 79.20. Difference EUR 0.00."],
+  6413: ["variance", ["6413P", "6413B"], "Order EUR 49.50. Invoice EUR 56.10. Credits EUR 0.00. Net EUR 56.10. Difference +EUR 6.60."],
+  4529: ["variance", ["4529P", "4529B"], "Order GBP 90.00. Invoice GBP 120.00. Credits GBP 0.00. Net GBP 120.00. Difference +GBP 30.00."],
+  1283: ["credit", ["1283P", "1283B", "1283C1"], "Order EUR 60.00. Invoice EUR 82.50. Credits EUR 15.00. Net EUR 67.50. Difference +EUR 7.50."],
+  8791: ["credit", ["8791P", "8791B", "8791C1", "8791C2"], "Order USD 32.50. Invoice USD 40.00. Credits USD 7.50. Net USD 32.50. Difference USD 0.00."],
+  5762: ["credit", ["5762P", "5762B", "5762C1"], "Order GBP 56.40. Invoice GBP 58.75. Credits GBP 9.40. Net GBP 49.35. Difference -GBP 7.05."],
+  3966: ["credit", ["3966P", "3966B", "3966C1"], "Order EUR 20.00. Invoice EUR 30.00. Credits EUR 30.00. Net EUR 0.00. Difference -EUR 20.00."],
+  9973: ["credit", ["9973P", "9973B"], "Order USD 54.00. Invoice USD 67.50. Credits USD 0.00. Net USD 67.50. Difference +USD 13.50."],
+  7521: ["receipt", ["7521B", "7521R0"], "Billed 31 units. Received 29 units. Missing 2 units."],
+  8104: ["receipt", ["8104B", "8104R1", "8104R2"], "Billed 90 units. Received 90 units. Missing 0 units."],
+  5530: ["receipt", ["5530B", "5530R1", "5530R2", "5530R3"], "Billed 33 units. Received 29 units. Missing 4 units."],
+  6119: ["receipt", ["6119B", "6119R0"], "Billed 75 units. Received 0 units. Missing 75 units."],
+  9071: ["receipt", ["9071B", "9071R0"], "Billed 13 units. Received 12 units. Missing 1 unit."],
+  2675: ["receipt", ["2675B", "2675R0"], "Billed 15 units. Received 15 units. Missing 0 units."],
+  3604: ["receipt", ["3604B", "3604R1", "3604R2"], "Billed 6 units. Received 6 units. Missing 0 units."],
+  1108: ["depth", ["1108B", "1108R1", "1108R2", "1108R3", "1108R4"], "Billed 10 units. Received 10 units. Missing 0 units."],
+  9427: ["vocabulary", ["9427P", "9427B"], "Order EUR 27.20. Invoice EUR 30.60. Credits EUR 0.00. Net EUR 30.60. Difference +EUR 3.40."],
+  4984: ["partial"], 5526: ["partial"], 3037: ["conflict"], 7831: ["duplicate"],
+  4763: ["conflict"], 6637: ["credit"], 8845: ["credit"], 3106: ["payment"],
+  5994: ["omission"], 8710: ["premise"], 9264: ["scope"], 5628: ["currency"],
+};

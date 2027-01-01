@@ -1,3 +1,4 @@
+import results from "../invoice-benchmark/summary.json" with { type: "json" };
 import { contractsPanel } from "./contracts.mjs";
 import { comparison } from "./comparison.mjs";
 import { decisionPanel, decisionHeaderLink } from "./decision-panel.mjs";
@@ -19,6 +20,46 @@ const description =
   "Compare two search methods on 7,665 UK tender titles and test a bilingual invoice investigator on a fictional delivery dispute.";
 const receipt = "GR-118";
 const filename = "/downloads/paper-trail.zip";
+
+function invoiceResults(language) {
+  const de = language === "de";
+  const fresh = results.filter((r) => r.dataset === "fresh");
+  const rows = ["keyword", "hybrid"].map((mode) => {
+    const pair = fresh.filter((r) => r.mode === mode);
+    const before = pair.find((r) => r.policy === "score");
+    const after = pair.find((r) => r.policy === "scoped");
+    const title =
+      mode === "keyword" ? (de ? "Stichwort" : "Keyword") : "Hybrid";
+    return `<tr><th scope="row">${title}</th>
+      <td>${before.exact}/${before.total}</td>
+      <td><strong>${after.exact}/${after.total}</strong></td>
+      <td>${after.correctAbstentions}/${after.unanswerable}</td></tr>`;
+  });
+  const hybrid = fresh.find(
+    (r) => r.mode === "hybrid" && r.policy === "scoped",
+  );
+  return `<section class="pt-engineering" id="invoice-results" translate="no" lang="${language}" aria-labelledby="invoice-results-title">
+    <div><p class="pt-kicker">${de ? "Rechnungsprüfung" : "Invoice retrieval"}</p>
+      <h2 id="invoice-results-title">${de ? "Wenn Nachrichten die Belege verdrängen" : "When messages outrank the evidence"}</h2>
+      <p>${
+        de
+          ? "Bei PO-933 belegten drei Nachrichten die ersten drei Plätze. Für die Bestellung und die Rechnung blieb nur ein Platz. Jetzt bekommen passende Belege bei Bedarf Vorrang. So lässt sich die Differenz von 18,60 € mit beiden Dokumenten belegen."
+          : "For PO-933, three messages took the first three places. That left one slot for two documents. I kept the four-slot limit and gave matching records priority when they would otherwise drop out. Both the order and the invoice now support the €18.60 difference."
+      }</p>
+    </div>
+    <div class="pt-spec">
+      <table><caption>${de ? `${hybrid.total} neue fiktive Bestellungen` : `${hybrid.total} new synthetic orders`}</caption>
+      <thead><tr><th scope="col">${de ? "Suche" : "Search"}</th><th scope="col">${de ? "Vorher" : "Before"}</th><th scope="col">${de ? "Nachher" : "After"}</th><th scope="col">${de ? "Zu Recht offen" : "Correct abstentions"}</th></tr></thead>
+      <tbody>${rows.join("")}</tbody></table>
+      <p>${
+        de
+          ? `Die Hybridsuche beantwortete ${hybrid.correctSupported} von ${hybrid.answerable} belegbaren Fragen mit den richtigen Quellen. Für die verbleibende Frage waren fünf Belege nötig. Alle ${hybrid.unanswerable} unbelegbaren Fragen blieben offen.`
+          : `Of ${hybrid.answerable} questions the records could resolve, hybrid search got ${hybrid.correctSupported} right with exact citations. The other needed five records. It made no claims on the ${hybrid.unanswerable} questions with insufficient evidence.`
+      }</p>
+      <div class="pt-eval-links"><a href="/source/invoice-results.json">${de ? "Messwerte als JSON" : "Measured results (JSON)"}</a>
+        <a ${externalHref(github + "/Paper-Trail/tree/main/invoice-benchmark")}>${de ? "Testfälle und Auswertung" : "Cases and scoring"}</a></div>
+    </div></section>`;
+}
 
 function citationCheck() {
   const passages = ["INV-204", "GR-118", "GR-117"].map((id) => {
@@ -181,13 +222,14 @@ export function evidencePage(language = "en") {
           <div class="pt-title"><p class="pt-kicker">Invoice investigation · TypeScript, SQLite &amp; Python</p><h1 lang="en" translate="no">Paper <em>Trail</em></h1>
           <p class="pt-intro">The invoice bills 14 units. A signed receipt lists 14, too, but it belongs to a different order. I built Paper Trail to check how many units actually arrived.</p>
           <p class="pt-outcome" translate="no">${language === "de" ? 'Für einen zweiten Test habe ich 18.760 britische Vergabetexte indexiert. Bei 7.665 Suchanfragen lieferte mein Modell 107 zusätzliche richtige Ersttreffer. <a href="#contracts">Die Treffer und Fehler prüfen</a>' : 'In a separate test I indexed 18,760 UK procurement descriptions. Across 7,665 searches, my model returned 107 more correct first results than BM25. <a href="#contracts">Inspect the matches and mistakes</a>'}</p>
-          <div class="pt-jumps"><a class="decision-jump" href="#translation">Compare languages</a>${decisionHeaderLink(language)}<a class="decision-jump" href="#reference-check">Test two e-invoicing rules</a><a class="decision-jump" href="#citation-check">Test a model citation</a><a class="decision-jump" href="#pt-eval-title">See test results</a></div></div>
+          <div class="pt-jumps"><a class="decision-jump" href="#invoice-results" translate="no">${language === "de" ? "Neue Bestellungen" : "New order results"}</a><a class="decision-jump" href="#translation">Compare languages</a>${decisionHeaderLink(language)}<a class="decision-jump" href="#reference-check">Test two e-invoicing rules</a><a class="decision-jump" href="#citation-check">Test a model citation</a><a class="decision-jump" href="#pt-eval-title">See test results</a></div></div>
           <!--pt-clock-->${view.clock}<!--/pt-clock-->
         </div>
       </div>
     </header>
     <div class="pt-width">
       <!--pt-workspace-->${view.workspace}<!--/pt-workspace-->
+      ${invoiceResults(language)}
       ${contractsPanel(language)}
       <!--pt-comparison-->${comparison()}<!--/pt-comparison-->
       <!--decision-start-->${decisionPanel(language)}<!--decision-end-->
