@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { modes, readScenario, present, initial } from "../src/keyframe-view.ts";
 import { keyframePage } from "../scripts/keyframe.mjs";
+import auth from "../src/keyframe/auth-observed.json" with { type: "json" };
 import record from "../src/keyframe/lab/observed.json" with { type: "json" };
 import { workIndex } from "../scripts/exhibition.mjs";
 import { localizedPage } from "../scripts/localization.mjs";
@@ -101,4 +102,49 @@ test("missing and foreign fields are harmless, duplicate or malformed settings f
     "rollout=0&rollout=1",
   ])
     assert.equal(read(q), null, q);
+});
+
+test("the HTTP comparison reproduces both kind jobs independently of the model", () => {
+  for (const [policy, failures] of [
+    ["early", 5],
+    ["deferred", 0],
+  ]) {
+    const report = auth[policy];
+    assert.equal(report.mode, "kind");
+    assert.equal(report.policy, policy);
+    assert.ok(report.passed);
+    assert.deepEqual(report.totals, { attempts: 24, failures, errors: 0 });
+    const metrics = Object.values(report.metrics);
+    assert.equal(metrics.length, 4);
+    assert.equal(
+      metrics.reduce((sum, m) => sum + m.failures, 0),
+      failures,
+    );
+    for (const m of metrics) {
+      assert.equal(m.attempts, 6);
+      assert.equal(m.errors, 0);
+      if (m.failures)
+        assert.ok(Number.isInteger(m.recoveryMs) && m.recoveryMs > 0);
+      else assert.equal(m.recoveryMs, null);
+    }
+  }
+  for (const locale of ["en", "de"]) {
+    const page = localizedPage(keyframePage(locale), "/work/keyframe/", locale);
+    assert.ok(page.includes('href="#authentication"'));
+    const summary = page.split('id="authentication"')[1].split("</section>")[0];
+    assert.ok(summary.includes("/actions/runs/" + auth.run));
+    assert.deepEqual(
+      [...summary.matchAll(/<dd>(.*?)<\/dd>/g)].map((m) => m[1]),
+      ["5 / 24", "0 / 24"],
+    );
+    for (const m of Object.values(auth.early.metrics)) {
+      const ms =
+        m.recoveryMs === null
+          ? "—"
+          : m.recoveryMs.toLocaleString(locale) + " ms";
+      assert.ok(
+        summary.includes("<td>" + m.failures + "</td><td>" + ms + "</td>"),
+      );
+    }
+  }
 });

@@ -2,3 +2,4 @@
 import "../src/keyframe/model.test.mjs";
 import "../src/keyframe/cli.test.mjs";
 import "../src/keyframe/lab/probe.test.mjs";
+import "../src/keyframe/lab/auth.test.mjs";

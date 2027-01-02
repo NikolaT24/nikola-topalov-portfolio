@@ -26,7 +26,12 @@ const groups = [
   [
     "keyframe",
     "Keyframe",
-    [["keyframe.zip", "Secret rotation model, CLI and Kubernetes lab"]],
+    [
+      [
+        "keyframe.zip",
+        "Secret rotation model, Kubernetes lab and HTTP dashboards",
+      ],
+    ],
     ["Keyframe", "Keyframe on GitHub"],
   ],
   [

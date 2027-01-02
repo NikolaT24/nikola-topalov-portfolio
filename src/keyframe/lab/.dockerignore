@@ -1,3 +1,5 @@
 *
 !probe.mjs
 !Dockerfile
+!issuer.mjs
+!worker.mjs

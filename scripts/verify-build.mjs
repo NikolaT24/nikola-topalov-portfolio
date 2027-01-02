@@ -845,7 +845,18 @@ const sourceArchives = new Map([
       "lab/.dockerignore",
       "lab/Dockerfile",
       "lab/observed.json",
+      "auth-observed.json",
       "lab/probe.mjs",
+      "package.json",
+      "lab/auth.mjs",
+      "lab/auth.test.mjs",
+      "lab/dashboard.css",
+      "lab/dashboard.mjs",
+      "lab/dogstatsd.mjs",
+      "lab/drivers.mjs",
+      "lab/experiment.mjs",
+      "lab/issuer.mjs",
+      "lab/worker.mjs",
       "lab/probe.test.mjs",
       "lab/deployment.yaml",
       "keyframe.svg",
@@ -1007,6 +1018,18 @@ for (const [name, required] of sourceArchives) {
     assert.ok(!files["public/downloads/Nikola-Topalov-Resume-bg.pdf"]);
     assert.ok(!files["public/media/social-cover-bg.jpg"]);
     assert.ok(files[".github/workflows/ci.yml"]);
+    assert.ok(
+      !Object.keys(files).some((path) =>
+        path.startsWith("src/keyframe/lab/reports/"),
+      ),
+    );
+    for (const locale of ["en", "de"]) {
+      const file = "media/resume-" + locale + ".svg";
+      assert.deepEqual(
+        files["public/" + file],
+        new Uint8Array(await (await fetchPath("/" + file)).arrayBuffer()),
+      );
+    }
     assert.ok(!Object.keys(files).some((path) => path.endsWith(".patch")));
     for (const entry of [
       "SeatingPlan.cpp",

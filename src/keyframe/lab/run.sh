@@ -3,6 +3,20 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+usage() {
+  echo 'Usage: bash lab/run.sh [--auth [early|deferred] [--dogstatsd]]' >&2
+  exit 2
+}
+if (( $# )); then
+  [[ "$1" == --auth ]] || usage
+  case $# in
+    1) ;;
+    2) [[ "$2" == early || "$2" == deferred || "$2" == --dogstatsd ]] || usage ;;
+    3) [[ ( "$2" == early || "$2" == deferred ) && "$3" == --dogstatsd ]] || usage ;;
+    *) usage ;;
+  esac
+fi
+
 for binary in node kubectl kind docker; do
   command -v "$binary" >/dev/null || { echo "Missing $binary" >&2; exit 1; }
 done
@@ -66,6 +80,14 @@ observe() {
 
 # These two fixed fixture labels are the only inputs supported by the probe.
 k create secret generic rotation --from-literal=marker=demo-copper
+if [[ "${1:-}" == --auth ]]; then
+  shift
+  sed -e "s|keyframe-probe:local|$image|" \
+      -e '/- name: probe/a\
+          command: ["node", "worker.mjs"]' deployment.yaml | k create -f -
+  node auth.mjs --kind "$name" "$@"
+  exit
+fi
 sed "s|keyframe-probe:local|$image|" deployment.yaml | k create -f -
 k rollout status deployment/keyframe --timeout=120s
 initial=$(pods)

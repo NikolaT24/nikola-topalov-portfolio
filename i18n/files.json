@@ -42,7 +42,7 @@
   ["Open PDF", "Отворете PDF", "PDF öffnen"],
   ["Download", "Изтегляне", "Herunterladen"],
   ["E-invoice reference checks in Python", "Проверка на референциите в електронни фактури с Python", "Referenzprüfung für E-Rechnungen mit Python"],
-  ["Secret rotation model, CLI and Kubernetes lab", "", "Modell zur Secret-Rotation, CLI und Kubernetes-Labor"],
+  ["Secret rotation model, Kubernetes lab and HTTP dashboards", "", "Modell zur Secret-Rotation, Kubernetes-Labor und HTTP-Dashboards"],
   ["Portfolio on GitHub", "", "Portfolio auf GitHub"],
   ["Keyframe on GitHub", "", "Keyframe auf GitHub"],
   ["Trace checker, HTTP API and two-pod experiment", "", "Ablaufprüfung, HTTP-API und Experiment mit zwei Pods"],

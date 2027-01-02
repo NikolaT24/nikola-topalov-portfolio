@@ -104,5 +104,11 @@ test.describe("printed Keyframe example", () => {
     await expect(page.locator("#kf-bound")).toBeHidden();
     await expect(page.locator(".kf-run")).toHaveCount(2);
     await expect(page.locator(".kf-observations tbody tr")).toHaveCount(4);
+    await page.locator('a[href="#authentication"]').click();
+    await expect(page.locator("#authentication dd")).toHaveText([
+      "5 / 24",
+      "0 / 24",
+    ]);
+    await expect(page.locator("#authentication tbody tr")).toHaveCount(4);
   });
 });

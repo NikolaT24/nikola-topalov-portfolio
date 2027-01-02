@@ -636,3 +636,76 @@ main var + sub {
   line-height: 0;
   vertical-align: sub;
 }
+.kf-auth-results {
+  min-width: 0;
+  align-self: center;
+}
+.kf-auth-results dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: clamp(1rem, 3vw, 2rem);
+  margin: 0 0 1rem;
+  gap: 1.25rem;
+  border-radius: 1rem;
+  color: #faf8ff;
+  background: #211d2b;
+}
+.kf-auth-results dt {
+  font-size: 0.96rem;
+  line-height: 1.4;
+}
+.kf-auth-results dd {
+  margin: 0.45rem 0 0;
+  font: 520 clamp(1.7rem, 3.2vw, 3rem)/1.2 var(--mono);
+  color: var(--peach);
+  letter-spacing: -0.055em;
+}
+.kf-auth-results dl div + div dd {
+  color: var(--lilac);
+}
+.kf-auth-results table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.kf-auth-results td,
+.kf-auth-results th {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.94rem;
+}
+.kf-auth-results th {
+  font-weight: 560;
+}
+.kf-auth-results th:first-child {
+  text-align: left;
+}
+.kf-auth-results td:last-child {
+  white-space: nowrap;
+}
+.kf-auth-results caption {
+  padding: 0.5rem 0;
+  color: var(--violet);
+  font-size: 0.95rem;
+  text-align: left;
+}
+.kf-auth-results p {
+  font-size: 0.94rem;
+}
+@media (max-width: 420px) {
+  .kf-auth-results dl {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  .kf-auth-results dl div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .kf-auth-results dd {
+    margin: 0;
+    white-space: nowrap;
+  }
+}

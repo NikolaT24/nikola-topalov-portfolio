@@ -15,7 +15,8 @@ node cli.mjs poll 4
 node cli.mjs read 4
 node cli.mjs env 10
 node cli.mjs subpath 7 --rollout
-node --test model.test.mjs cli.test.mjs lab/probe.test.mjs
+npm test
+npm run auth
 ```
 
 The CLI prints a JSON report. Each row of a trace corresponds to pod A, B or C in order. `mount` is the first tick with v2 in the full diagnostic volume. `phase` gives the polling offset. `loaded` is the first tick a new request uses v2, or `null` if it never will. The histogram counts failing schedules for every cut from 0 to 10.
@@ -37,6 +38,12 @@ At tick 0 the issuer accepts v2 alongside v1. Each tick processes file delivery,
 - In `read` mode all pods reopen the full volume for each request. The last delivery is at tick 4. In `env` and `subpath`, only C changes its source and A and B keep polling. C's startup value or pinned file stays old until replacement.
 - With `--rollout`, A, B and C are replaced at ticks 5, 6 and 7. Each replacement starts with v2. The checker assumes successful, instantaneous replacement with no overlapping or draining pods.
 - The model aggregates the maximum load time across each triple and builds a cumulative count. The test oracle independently steps through time, checks counts across 360,448 schedule and cutover combinations and replays the reported witnesses. A missing witness means that outcome is impossible under the selected assumptions.
+
+## Measure authentication
+
+Run `npm run auth` on Linux or macOS to compare retiring the old generation after projection with waiting until the process is replaced. Open the printed HTML file to explore HTTP responses and observed recovery times. The adjacent JSON contains the six checkpoints for each policy. Both use a synthetic loopback issuer. No external account or agent is needed.
+
+For a disposable Kubernetes cluster on Linux, see [the lab guide](lab/README.md) and run `npm run lab:auth -- early` and `npm run lab:auth -- deferred`. The two policies issue 24 requests each. [The two cluster runs](https://github.com/NikolaT24/Keyframe/actions/runs/53230031049) recorded five rejections under early retirement and zero under deferred retirement. [The recorded results](auth-observed.json) include recovery times and the source revision.
 
 ## Where the model stops
 

@@ -1,0 +1,78 @@
+{
+  "run": 53230031049,
+  "commit": "b106d2440768b09ff62d75ff6fa40684fda2bb33",
+  "early": {
+    "job": 164840693011,
+    "mode": "kind",
+    "policy": "early",
+    "passed": true,
+    "totals": {
+      "attempts": 24,
+      "failures": 5,
+      "errors": 0
+    },
+    "metrics": {
+      "volume": {
+        "attempts": 6,
+        "failures": 0,
+        "errors": 0,
+        "recoveryMs": null
+      },
+      "loaded": {
+        "attempts": 6,
+        "failures": 1,
+        "errors": 0,
+        "recoveryMs": 727
+      },
+      "environment": {
+        "attempts": 6,
+        "failures": 2,
+        "errors": 0,
+        "recoveryMs": 5584
+      },
+      "subPath": {
+        "attempts": 6,
+        "failures": 2,
+        "errors": 0,
+        "recoveryMs": 5584
+      }
+    }
+  },
+  "deferred": {
+    "job": 164840692864,
+    "mode": "kind",
+    "policy": "deferred",
+    "passed": true,
+    "totals": {
+      "attempts": 24,
+      "failures": 0,
+      "errors": 0
+    },
+    "metrics": {
+      "volume": {
+        "attempts": 6,
+        "failures": 0,
+        "errors": 0,
+        "recoveryMs": null
+      },
+      "loaded": {
+        "attempts": 6,
+        "failures": 0,
+        "errors": 0,
+        "recoveryMs": null
+      },
+      "environment": {
+        "attempts": 6,
+        "failures": 0,
+        "errors": 0,
+        "recoveryMs": null
+      },
+      "subPath": {
+        "attempts": 6,
+        "failures": 0,
+        "errors": 0,
+        "recoveryMs": null
+      }
+    }
+  }
+}

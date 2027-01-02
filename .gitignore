@@ -22,3 +22,4 @@ coverage/
 .dev.vars.*
 .DS_Store
 Thumbs.db
+/src/keyframe/lab/reports/

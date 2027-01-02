@@ -1,3 +1,4 @@
+import auth from "../src/keyframe/auth-observed.json" with { type: "json" };
 import record from "../src/keyframe/lab/observed.json" with { type: "json" };
 import { page, externalHref } from "./layout.mjs";
 import { projectNavigation } from "./project-navigation.mjs";
@@ -37,6 +38,21 @@ export function keyframePage(language = "en") {
     t("C uses an environment variable", "C liest eine Umgebungsvariable"),
     t("C uses subPath", "C nutzt subPath"),
   ];
+  const labels = {
+    volume: t("File", "Datei"),
+    loaded: "Cache",
+    environment: t("Environment", "Umgebung"),
+    subPath: "subPath",
+  };
+  const authRows = Object.entries(labels)
+    .map(([key, label]) => {
+      const { failures, recoveryMs } = auth.early.metrics[key];
+      // The shared translator localizes English numeric strings exactly once.
+      const duration =
+        recoveryMs === null ? "—" : recoveryMs.toLocaleString("en") + " ms";
+      return `<tr><th scope="row">${label}</th><td>${failures}</td><td>${duration}</td></tr>`;
+    })
+    .join("");
   const title = t(
     "Keyframe · Kubernetes Secret rotation",
     "Keyframe · Rotation von Kubernetes-Secrets",
@@ -58,7 +74,7 @@ export function keyframePage(language = "en") {
         <h1>Key<em>frame</em></h1></div>
         <div class="kf-intro">
         <p><strong>${t("All three pods have the new file. Can we retire the old key?", "Alle drei Pods haben die neue Datei. Kann der alte Schlüssel weg?")}</strong> ${t("I built a model that changes one read to turn a successful login into a failure. Then I checked what a running container actually sees.", "Ich habe ein Modell gebaut, in dem ein einziger Lesezeitpunkt über die Anmeldung entscheidet. Dann habe ich geprüft, was ein laufender Container tatsächlich sieht.")}</p>
-        <div class="kf-links"><a ${externalHref(code)}>GitHub</a><a href="#cluster">${t("Cluster results", "Cluster-Ergebnisse")}</a><a href="/downloads/keyframe.zip" download>${t("Download ZIP", "ZIP herunterladen")}</a></div>
+        <div class="kf-links"><a ${externalHref(code)}>GitHub</a><a href="#cluster">${t("Cluster results", "Cluster-Ergebnisse")}</a><a href="#authentication">${t("Login results", "Anmeldetests")}</a><a href="/downloads/keyframe.zip" download>${t("Download ZIP", "ZIP herunterladen")}</a></div>
         </div></header>
       <section id="experiment" class="kf-lab" aria-labelledby="kf-heading">
         <div class="kf-top"><h2 id="kf-heading">${t("Rotate the key", "Schlüssel wechseln")}</h2><p>${t("Simulation · 3 pods · 4,096 schedules", "Simulation · 3 Pods · 4.096 Abläufe")}</p></div>
@@ -106,7 +122,28 @@ export function keyframePage(language = "en") {
         <div class="kf-observations">
         <table><caption class="sr">${t("Observed credential generations by reader", "Beobachtete Versionen nach Zugriff")}</caption><thead><tr><th scope="col">${t("Observation", "Beobachtung")}</th>${[t("File", "Datei"), "Cache", "Env", "subPath"].map((item) => `<th scope="col">${item}</th>`).join("")}</tr></thead>
         <tbody>${observations.map(([time, en, ger, ...values]) => `<tr><th scope="row"><span>+${time} s</span>${t(en, ger)}</th>${values.map((v) => `<td><span data-v="${v}"><var>v</var><sub>${v}</sub></span></td>`).join("")}</tr>`).join("")}</tbody></table>
-        <p>${t("Times show when this run observed each state. Kubernetes does not promise a fixed delivery time. The lab records versions only and never authenticates against a live service.", "Die Zeiten stammen aus diesem einen Versuch. Kubernetes garantiert keine feste Zustelldauer. Das Labor erfasst nur Versionen und meldet sich bei keinem externen Dienst an.")}</p></div>
+        <p>${t("Times show when this run observed each state. Kubernetes does not promise a fixed delivery time. This run tracked versions only.", "Die Zeiten stammen aus diesem einen Versuch. Kubernetes garantiert keine feste Zustelldauer. Dieser Lauf erfasste nur Versionen.")}</p></div>
+      </section>
+      <section id="authentication" class="kf-cluster" aria-labelledby="kf-auth-title">
+        <div>
+          <p class="kf-topic">HTTP · Kubernetes · kind</p>
+          <h2 id="kf-auth-title">${t("When did logins <em>fail?</em>", "Wann scheiterten die <em>Anmeldungen?</em>")}</h2>
+          <p>${prose("At six checkpoints, each reader tried to sign in to a local test service. When I retired v1 as soon as the file changed, three requests failed. SIGHUP fixed the cache. The environment and subPath still failed until the pod was replaced.", "An sechs Messpunkten versuchte jeder Leser, sich bei einem lokalen Testdienst anzumelden. Als ich v1 direkt nach dem Dateiwechsel sperrte, scheiterten drei Anfragen. Nach SIGHUP funktionierte der Cache wieder. Die Zugriffe über die Umgebungsvariable und subPath gelangen erst im neuen Pod.")}</p>
+          <p>${t("In a second cluster I waited until the new pod was ready. All 24 logins succeeded.", "Im zweiten Cluster habe ich gewartet, bis der neue Pod bereit war. Alle 24 Anmeldungen gelangen.")}</p>
+          <div class="kf-links">
+            <a ${externalHref(code + "/actions/runs/" + auth.run)}>${t("Both run logs", "Beide Laufprotokolle")}</a>
+            <a ${externalHref(code + "/blob/main/lab/README.md#authentication-experiment")}>${t("Reproduce the results", "Ergebnisse nachstellen")}</a>
+          </div>
+        </div>
+        <div class="kf-auth-results">
+          <dl>${[auth.early, auth.deferred].map(({ totals }, i) => `<div><dt>${i ? t("Rejected with deferred retirement", "Abgelehnt bei später Sperre") : t("Rejected with early retirement", "Abgelehnt bei früher Sperre")}</dt><dd>${totals.failures} / ${totals.attempts}</dd></div>`).join("")}</dl>
+          <table>
+            <caption>${t("Early retirement · four readers", "Frühe Sperre · vier Leser")}</caption>
+            <thead><tr><th scope="col">${t("Reader", "Leser")}</th><th scope="col">HTTP 401</th><th scope="col">${t("Recovery", "Bis zum Erfolg")}</th></tr></thead>
+            <tbody>${authRows}</tbody>
+          </table>
+          <p>${t("I measured recovery from the first HTTP 401 to the next 204. The times include the gaps between checks and the rollout. The simulation above uses its own clock.", "Gemessen wurde die Zeit vom ersten beobachteten HTTP 401 bis zum nächsten HTTP 204. Die Abstände zwischen den Messungen und der Pod-Wechsel zählen mit. Beide Läufe sind unabhängig von der Simulation oben.")}</p>
+        </div>
       </section>
       ${projectNavigation("keyframe")}
     </div></main>`,

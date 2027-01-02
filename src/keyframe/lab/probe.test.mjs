@@ -91,6 +91,30 @@ test("invalid input and missing files cannot displace the last valid cache", (t)
   assert.deepEqual(probe.sample(), reloaded);
 });
 
+test("recover a missing or unknown startup marker on reload", (t) => {
+  for (const [raw, state] of [
+    [undefined, "unavailable"],
+    ["not a marker", "unknown"],
+  ]) {
+    const { dir, project } = fixture(t);
+    project(raw);
+    const probe = createProbe(dir, OLD);
+    assert.deepEqual(probe.sample(), {
+      ...startup,
+      volume: state,
+      loaded: state,
+    });
+    assert.equal(probe.reload(), false);
+    project(NEW);
+    assert.deepEqual(probe.sample(), { ...projected, loaded: state });
+    assert.equal(probe.reload(), true);
+    assert.deepEqual(probe.sample(), reloaded);
+    project(undefined);
+    assert.equal(probe.reload(), false);
+    assert.deepEqual(probe.sample(), { ...reloaded, volume: "unavailable" });
+  }
+});
+
 test("the only fields emitted are fixed categorical observations", (t) => {
   const { dir, project, pin } = fixture(t);
   project("not a marker");

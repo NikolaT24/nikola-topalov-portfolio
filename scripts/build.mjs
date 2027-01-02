@@ -111,6 +111,7 @@ async function walk(dir, base = "") {
       continue;
     const rel = path.posix.join(base, entry.name),
       full = path.join(dir, entry.name);
+    if (rel === "keyframe/lab/reports") continue;
     if (entry.isDirectory()) out.push(...(await walk(full, rel)));
     else if (entry.isFile()) out.push(rel);
   }
@@ -527,8 +528,19 @@ const rotationFiles = [
   "lab/.dockerignore",
   "lab/Dockerfile",
   "lab/observed.json",
+  "auth-observed.json",
   "lab/deployment.yaml",
   "lab/probe.mjs",
+  "package.json",
+  "lab/auth.mjs",
+  "lab/auth.test.mjs",
+  "lab/dashboard.css",
+  "lab/dashboard.mjs",
+  "lab/dogstatsd.mjs",
+  "lab/drivers.mjs",
+  "lab/experiment.mjs",
+  "lab/issuer.mjs",
+  "lab/worker.mjs",
   "lab/probe.test.mjs",
   "lab/run.sh",
 ];
@@ -793,7 +805,7 @@ for (const dir of [
 // Reuse media and untransformed voice modules in the source ZIP. The Worker
 // already holds their exact bytes. Offsets and ETag describe the complete ZIP.
 const sharedFiles = sourceFiles.filter((file) =>
-  /^public\/(?:voice\/.*\.(?:mp3|bin|mjs)|accentmirror\.css|media\/.*\.(?:jpg|webp|png)|fonts\/.*\.woff2|downloads\/.*\.pdf)$/.test(
+  /^public\/(?:voice\/.*\.(?:mp3|bin|mjs)|accentmirror\.css|media\/resume-(?:en|de)\.svg|media\/.*\.(?:jpg|webp|png)|fonts\/.*\.woff2|downloads\/.*\.pdf)$/.test(
     file,
   ),
 );
